@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import ResponsiveImage from "@/components/ui/ResponsiveImage";
 import { useTranslations } from "next-intl";
 import PhoneFrame from "@/components/ui/PhoneFrame";
 import DeviceCanvas from "@/components/ui/DeviceCanvas";
@@ -30,7 +30,7 @@ const SCREENS = [
  * crossfades to the active step. The pin is CSS `position: sticky`, the
  * active step comes from an IntersectionObserver on a band around the
  * viewport centre, so there is nothing to tear down and reduced-motion
- * simply gets no crossfade. Under 900 px each step carries its own screen.
+ * simply gets no crossfade. Under 768 px each step carries its own screen.
  */
 export default function HowItWorksSection() {
   const t = useTranslations("HowItWorks");
@@ -98,7 +98,7 @@ export default function HowItWorksSection() {
                     tilt
                     chrome
                   >
-                    <Image
+                    <ResponsiveImage
                       src={step.screen.src}
                       alt={step.alt}
                       width={step.screen.width}
@@ -119,7 +119,8 @@ export default function HowItWorksSection() {
             <div className="sticky top-[14vh] w-[min(360px,86%)] self-start">
               <DeviceCanvas
                 screen={steps[active].screen.src}
-                poster={steps[0].screen.src}
+                poster={steps[active].screen.src}
+                alt={steps[active].alt}
                 entrance="settle"
                 className="w-full"
               />

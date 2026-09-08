@@ -14,7 +14,7 @@ export async function generateMetadata({
   return buildMetadata({
     locale,
     path: "/chat-with-your-health",
-    title: `${t("feature1Title")} | xHeal`,
+    title: "AI Health Assistant for Your Own Data | xHeal",
     description: t("feature1Description"),
     image: featureVisuals["chat-with-your-health"].images[0].src,
     translated: true,

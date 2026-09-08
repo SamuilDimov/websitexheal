@@ -5,6 +5,7 @@ import { APP_STORE_URL } from "@/lib/site";
 import Icon from "@/components/ui/Icon";
 import PhoneFrame from "@/components/ui/PhoneFrame";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import ResponsiveImage from "@/components/ui/ResponsiveImage";
 
 type Tile = {
   id: string;
@@ -36,33 +37,33 @@ export default function FeatureBentoSection() {
 
   const tiles: Tile[] = [
     {
-      id: "flare-ups",
-      href: "/flare-up-trigger-patterns",
-      icon: "warning",
-      title: t("feature2Title"),
-      line: b("flareUps"),
+      id: "timeline",
+      href: "/health-timeline",
+      icon: "timeline",
+      title: t("feature5Title"),
+      line: b("timeline"),
       large: {
-        src: "/images/screenshots/flare-up-insights.png",
-        width: 730,
-        height: 1583,
-        alt: t("feature2Alt"),
+        src: "/images/screenshots/timeline-dashboard.png",
+        width: 1290,
+        height: 2796,
+        alt: t("feature5Alt"),
       },
     },
     { id: "score", href: "/health-awareness", icon: "health_metrics", title: t("feature3Title"), line: b("score") },
-    { id: "timeline", href: "/health-timeline", icon: "timeline", title: t("feature5Title"), line: b("timeline") },
-    { id: "reports", href: "/specialist-ready-reports", icon: "clinical_notes", title: t("feature4Title"), line: b("reports") },
+    { id: "flare-ups", href: "/flare-up-trigger-patterns", icon: "warning", title: t("feature2Title"), line: b("flareUps") },
+    { id: "chat", href: "/chat-with-your-health", icon: "forum", title: t("feature1Title"), line: b("chat") },
     { id: "log", href: "/log-life-events", icon: "add_notes", title: t("feature6Title"), line: b("log") },
     {
-      id: "chat",
-      href: "/chat-with-your-health",
-      icon: "forum",
-      title: t("feature1Title"),
-      line: b("chat"),
+      id: "reports",
+      href: "/specialist-ready-reports",
+      icon: "clinical_notes",
+      title: t("feature4Title"),
+      line: b("reports"),
       large: {
-        src: "/images/screenshots/chat-flare-up.png",
+        src: "/images/screenshots/doctor-report.webp",
         width: 730,
         height: 1583,
-        alt: t("feature1Alt"),
+        alt: t("feature4Alt"),
       },
     },
     { id: "workouts", href: "/workouts", icon: "fitness_center", title: t("workoutsTitle"), line: b("workouts") },
@@ -119,7 +120,7 @@ export default function FeatureBentoSection() {
                         tilt
                         chrome
                       >
-                        <Image
+                        <ResponsiveImage
                           src={tile.large.src}
                           alt=""
                           width={tile.large.width}

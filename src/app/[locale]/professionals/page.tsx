@@ -1,9 +1,12 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { buildMetadata } from "@/lib/site";
+import { absoluteUrl, buildMetadata } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { organizationId } from "@/lib/structured-data";
 import ClientMessagesProvider from "@/components/ClientMessagesProvider";
 import ProHero from "@/components/professionals/ProHero";
 import ProBuiltFor from "@/components/professionals/ProBuiltFor";
 import ProBridge from "@/components/professionals/ProBridge";
+import ProContextWalkthrough from "@/components/professionals/ProContextWalkthrough";
 import ProStack from "@/components/professionals/ProStack";
 import ProAnalytics from "@/components/professionals/ProAnalytics";
 import ProConsent from "@/components/professionals/ProConsent";
@@ -61,38 +64,25 @@ export default async function ProfessionalsPage({
       "@type": "BusinessAudience",
       audienceType: "Clinics, practitioners and wellness studios",
     },
-    image: "/images/provider-workspace.webp",
+    "@id": absoluteUrl("/professionals#workspace-app"),
+    url: absoluteUrl("/professionals"),
+    publisher: { "@id": organizationId },
+    image: absoluteUrl("/images/provider-workspace.webp"),
   };
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      {/* The hero's laptop cannot start loading until the lazy three.js chunk
-          has parsed, so the model is fetched here in parallel with the
-          JavaScript instead of behind it. Route-scoped rather than in the
-          layout: no other page has a laptop on it.
-
-          `crossOrigin` is load-bearing and must match what three's FileLoader
-          asks for — see the same note in `[locale]/layout.tsx`, where the
-          first attempt without it downloaded the phone twice. */}
-      <link
-        rel="preload"
-        href="/models/laptop.glb"
-        as="fetch"
-        crossOrigin="anonymous"
-      />
+      <JsonLd data={jsonLd} />
       {/* `<html>` is `data-surface="light"` for the site as a whole, and an
           overscroll bounce paints the document ground, not the page. This
           route is dark end to end, so it repaints that ground for as long as
           it is mounted. Server-rendered, so there is no flash. */}
       <style>{`html[data-surface="light"]{background-color:#000e1b;}`}</style>
-      <div data-surface="dark" className="pro-view relative isolate bg-xbg">
+      <div data-surface="dark" data-nav-surface="dark" className="pro-view relative isolate bg-xbg">
         <ProHero />
         <ProBuiltFor />
         <ProBridge />
+        <ProContextWalkthrough />
         <ProStack />
         <ProAnalytics />
         <ProConsent />

@@ -8,6 +8,10 @@ import ScrollReveal from "@/components/ui/ScrollReveal";
 import CrossLinkSection from "@/components/feature-landing/CrossLinkSection";
 import ComparisonSection from "@/components/feature-landing/ComparisonSection";
 import ProofLine from "@/components/ui/ProofLine";
+import ExperienceStories from "@/components/ExperienceStories";
+import HealthSummaryExample from "@/components/HealthSummaryExample";
+import FeatureTaskWalkthrough from "@/components/feature-landing/FeatureTaskWalkthrough";
+import { Link } from "@/i18n/navigation";
 import Icon from "@/components/ui/Icon";
 import { APP_STORE_URL } from "@/lib/site";
 import {
@@ -42,6 +46,9 @@ interface Testimonial {
   name: string;
   age: number;
   image: string;
+  source?: string;
+  relationship?: string;
+  rating?: number;
 }
 
 interface TrustItem {
@@ -145,9 +152,9 @@ function FAQItem({ q, a }: { q: string; a: string }) {
   );
 }
 
-function StarRating() {
+function StarRating({ rating }: { rating: number }) {
   return (
-    <div className="flex gap-1.5 text-[#F6A724]">
+    <div className="flex gap-1.5 text-[#996000]" aria-label={`${rating} out of 5`}>
       {[...Array(5)].map((_, i) => (
         <svg
           key={i}
@@ -159,7 +166,8 @@ function StarRating() {
         >
           <path
             d="M8.16379 0.551109C8.47316 -0.183704 9.52684 -0.183703 9.83621 0.551111L11.6621 4.88811C11.7926 5.19789 12.0875 5.40955 12.426 5.43636L17.1654 5.81173C17.9684 5.87533 18.294 6.86532 17.6822 7.38306L14.0713 10.4388C13.8134 10.6571 13.7007 10.9996 13.7795 11.3259L14.8827 15.8949C15.0696 16.669 14.2172 17.2809 13.5297 16.8661L9.47208 14.4176C9.18225 14.2427 8.81775 14.2427 8.52793 14.4176L4.47029 16.8661C3.7828 17.2809 2.93036 16.669 3.11727 15.8949L4.22048 11.3259C4.29928 10.9996 4.18664 10.6571 3.92873 10.4388L0.317756 7.38306C-0.294046 6.86532 0.0315611 5.87533 0.834562 5.81173L5.57402 5.43636C5.91255 5.40955 6.20744 5.19789 6.33786 4.88811L8.16379 0.551109Z"
-            fill="currentColor"
+            fill={i < Math.round(rating) ? "currentColor" : "none"}
+            stroke="currentColor"
           />
         </svg>
       ))}
@@ -197,6 +205,7 @@ export default function FeatureLandingPage(props: FeatureLandingPageProps) {
   const t = useTranslations("FeatureLanding");
   const visualT = useTranslations("WhatYouGet");
   const visual = featureVisuals[props.pageSlug];
+  const sourcedTestimonials = props.testimonials.filter((testimonial) => testimonial.source);
   const heroImages = visual.images.map((image) => ({
     src: image.src,
     alt: visualT(image.altKey),
@@ -209,7 +218,7 @@ export default function FeatureLandingPage(props: FeatureLandingPageProps) {
       {/* ============================================================ */}
       {/* 1. HERO                                                       */}
       {/* ============================================================ */}
-      <section className="relative overflow-hidden bg-xbg">
+      <section data-marketing-surface="feature" className="relative overflow-hidden bg-xbg">
 
         <div className="relative z-10 x-container pt-[72px] pb-20"><div className="pt-12 md:pt-20">
           <div className="grid grid-cols-[1.4fr_1fr] gap-16 items-center max-[767px]:grid-cols-1 max-[767px]:gap-10">
@@ -272,6 +281,8 @@ export default function FeatureLandingPage(props: FeatureLandingPageProps) {
         </div>
       </div>
       </section>
+
+      {props.pageSlug === "specialist-ready-reports" && <HealthSummaryExample />}
 
       {/* ============================================================ */}
       {/* 2. PAIN POINTS                                                */}
@@ -374,7 +385,7 @@ export default function FeatureLandingPage(props: FeatureLandingPageProps) {
       {/* ============================================================ */}
       {/* COMPARISON TABLE                                              */}
       {/* ============================================================ */}
-      <ComparisonSection
+      {props.comparison.sources?.length ? <ComparisonSection
         heading={props.comparison.heading}
         headingAccent={props.comparison.headingAccent}
         intro={props.comparison.intro}
@@ -386,7 +397,7 @@ export default function FeatureLandingPage(props: FeatureLandingPageProps) {
         methodology={props.comparison.methodology}
         sources={props.comparison.sources}
         disclaimer={props.comparison.disclaimer}
-      />
+      /> : <FeatureTaskWalkthrough pageSlug={props.pageSlug} />}
 
       {/* ============================================================ */}
       {/* TESTIMONIALS                                                  */}
@@ -397,16 +408,17 @@ export default function FeatureLandingPage(props: FeatureLandingPageProps) {
         <div className="relative x-container x-section flex flex-col gap-12">
           <ScrollReveal>
             <h2 className="t-display2 text-xprimary max-w-[52rem]">
-              {props.testimonialsHeading}
+              {sourcedTestimonials.length ? props.testimonialsHeading : "From our team: stories and product walkthroughs"}
             </h2>
           </ScrollReveal>
 
+          {!sourcedTestimonials.length && <ExperienceStories />}
           <div className="grid grid-cols-3 gap-6 w-full max-[991px]:grid-cols-1">
-            {props.testimonials.map((tm, i) => (
+            {sourcedTestimonials.map((tm, i) => (
               <ScrollReveal key={tm.name} delay={i * 150}>
                 <div className="border border-xborder bg-xcard rounded-[20px] p-8 flex flex-col justify-between gap-7 h-full transition-all duration-300 hover:border-xborder-medium">
                   <div className="flex flex-col gap-4">
-                    <StarRating />
+                    {tm.rating !== undefined && <StarRating rating={tm.rating} />}
                     <p className="t-body1 text-xprimary">
                       &ldquo;{tm.quote}&rdquo;
                     </p>
@@ -420,8 +432,9 @@ export default function FeatureLandingPage(props: FeatureLandingPageProps) {
                       className="w-11 h-11 rounded-full object-cover ring-1 ring-xborder"
                     />
                     <span className="t-h6 text-xprimary">
-                      {tm.name}, {tm.age}
+                      {tm.name}, {tm.age}{tm.relationship ? ` · ${tm.relationship}` : ""}
                     </span>
+                    <a href={tm.source} className="underline t-caption">Source</a>
                   </div>
                 </div>
               </ScrollReveal>
@@ -435,6 +448,10 @@ export default function FeatureLandingPage(props: FeatureLandingPageProps) {
       {/* ============================================================ */}
       <section className="bg-xbg">
         <div className="x-container x-section">
+          <div className="flex flex-wrap gap-5 mb-8">
+            <Link href="/how-we-handle-data" className="x-link">How data and sharing work →</Link>
+            {props.pageSlug === "specialist-ready-reports" && <Link href="/clinics" prefetch={false} className="x-link">Find a clinic for your next visit →</Link>}
+          </div>
           <div className="grid grid-cols-[1.4fr_1fr] gap-16 items-center max-[991px]:gap-10 max-[767px]:grid-cols-1">
             <ScrollReveal>
               <div className="flex flex-col gap-8">

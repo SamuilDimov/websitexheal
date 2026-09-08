@@ -1,12 +1,22 @@
 # xHeal
 
-> xHeal is an AI-powered personal health intelligence platform that connects wearable data, lab results, and symptom patterns to help people understand their health before symptoms appear. Built for people managing chronic conditions, optimizing fitness and recovery, or navigating complex health data.
+> xHeal is an iOS health companion that brings together records, wearable trends and notes a member chooses to add. Members can review patterns, prepare for appointments and share health context with connected providers through a consent-based flow.
 
-xHeal was founded by Trifon Getsov after a 4-year personal health crisis. Its predictive AI has been validated against 5,000+ patient records and detects physiological changes — including early insulin resistance and pre-flare signals — before standard clinical markers become abnormal.
+xHeal was co-founded by Trifon Getsov following his four-year search for answers about his own health. Founder accounts describe individual experiences, not general clinical validation. xHeal does not diagnose, treat or prescribe. Pattern associations do not establish causation.
+
+## Availability and sharing
+
+- Check the App Store listing for regional availability. Current in-app purchase screens determine feature access, usage allowances, trial eligibility and subscription terms.
+- Provider Workspace is offered in early access. Members choose whether to share health context; public clinic discovery does not grant access.
+- The clinic map includes researched listings and separately identified connected providers. Coverage is incomplete and updated as records are researched. A listing or connection is not a clinical endorsement.
+- xHeal stores records and conversation history and uses service providers for processing. It is not an on-device-only store. Revoking live access cannot recall exported reports.
+- [Data and sharing explained](https://xheal.ai/how-we-handle-data)
+- [Clinic map](https://xheal.ai/clinics)
+- [Listing methodology](https://xheal.ai/clinics/methodology)
 
 ## Core Product Pages
 
-- [Home](https://xheal.ai/): Overview of xHeal's health intelligence platform
+- [Home](https://xheal.ai/): Bring health information together, understand what changed and prepare for an appointment
 - [About](https://xheal.ai/about): Founding story, team, and medical advisors
 - [For Professionals](https://xheal.ai/professionals): xHeal Provider Workspace for clinics, practitioners and studios — services, appointments, clients, documents and analytics, with client-consented health context. Early access.
 - [Workouts & Recovery](https://xheal.ai/workouts): Readiness-based workout guidance, session logging, and progress tracking
@@ -14,34 +24,41 @@ xHeal was founded by Trifon Getsov after a 4-year personal health crisis. Its pr
 - [Mindfulness & Wellbeing](https://xheal.ai/mindfulness): Contextual breathing practices, mood check-ins, and mindful activity
 - [Chat With Your Health](https://xheal.ai/chat-with-your-health): AI health assistant
 - [Health Timeline](https://xheal.ai/health-timeline): Unified view of health history across sources
-- [Flare-Up Trigger Patterns](https://xheal.ai/flare-up-trigger-patterns): Personalized trigger identification for chronic conditions
-- [Health Awareness](https://xheal.ai/health-awareness): Early detection and awareness tools
+- [Flare-Up Trigger Patterns](https://xheal.ai/flare-up-trigger-patterns): Symptom tracking and exploration of possible associations
+- [Health Awareness](https://xheal.ai/health-awareness): Understanding the information in a member's health profile
 - [Specialist-Ready Reports](https://xheal.ai/specialist-ready-reports): Appointment preparation and data summaries
 - [Log Life Events](https://xheal.ai/log-life-events): Contextual health event logging
 
+## Practical guides
+
+- [Example appointment summary](https://xheal.ai/specialist-ready-reports#example-summary): A fictional lab report, wearable trend and note shown alongside a readable summary; illustrative workflow, not a patient outcome
+- [Upload a record](https://xheal.ai/guides/advanced-features/document-upload): Timeline upload, processing status and checking the source information
+- [Health indicators explained](https://xheal.ai/guides/understanding-your-health/xheal-score): Read the definition in the installed app; awareness, readiness and clinical measurements are different
+- [Subscriptions](https://xheal.ai/guides/account-rewards/subscription-plans): Where to check current plan terms and manage an Apple-billed subscription
+
 ## Blog — Chronic Condition Management
 
-- [Chronic Condition Management: The Complete Data-Driven Guide](https://xheal.ai/blog/chronic-condition-management-guide): Pillar guide covering flare prediction, trigger identification, wearable signals, and care team communication
-- [Signs a Flare-Up Is Coming: What Your Body Shows 48 Hours Before](https://xheal.ai/blog/what-happens-48-hours-before-a-flare-up): 5 measurable physiological changes detectable 24–48 hours before symptom onset
-- [5 Hidden Flare-Up Triggers You're Probably Not Tracking](https://xheal.ai/blog/five-flare-up-triggers-hiding-in-plain-sight): Sleep efficiency, barometric pressure, cumulative stress, medication timing, supplement interactions
+- [Chronic Condition Management: The Complete Data-Driven Guide](https://xheal.ai/blog/chronic-condition-management-guide): Symptom histories, records, wearable research limits and care-team communication
+- [Flare-Up Warning Signs: What Wearable Research Can—and Cannot—Tell You](https://xheal.ai/blog/what-happens-48-hours-before-a-flare-up): Research observations around rheumatoid arthritis flares do not establish a universal prediction window or a validated xHeal alert
+- [Five Things to Record Around a Symptom Flare](https://xheal.ai/blog/five-flare-up-triggers-hiding-in-plain-sight): Context to discuss; timing and associations do not establish a cause
 
 ## Blog — Health Data & Wearables
 
 - [Understanding Your Health Data: A Complete Guide](https://xheal.ai/blog/understanding-your-health-data): Pillar guide connecting HRV, lab results, wearable blind spots, and sleep-stress-nutrition patterns
-- [What Does HRV Mean? Heart Rate Variability Explained](https://xheal.ai/blog/understanding-hrv-the-number-that-predicts-tomorrow): HRV basics, age-based reference ranges, 8 causes of HRV drops, how to improve baseline
-- [Your Apple Watch Tracks 47 Metrics. Here's What It Still Can't Tell You.](https://xheal.ai/blog/your-apple-watch-tracks-47-metrics): 5 wearable blind spots: blood chemistry, medications, nutrition, medical history, subjective experience
+- [What Does HRV Mean? Heart Rate Variability Explained](https://xheal.ai/blog/understanding-hrv-the-number-that-predicts-tomorrow): HRV measurement methods, individual context and the limits of using trends
+- [Apple Watch data and its limits](https://xheal.ai/blog/your-apple-watch-tracks-47-metrics): Wearable estimates alongside lab reports, medications, nutrition, history and subjective experience
 - [The Sleep-Stress-Nutrition Triangle](https://xheal.ai/blog/how-sleep-stress-nutrition-connect): Bidirectional cortisol-sleep-nutrition feedback loop and 5 entry points to break the cycle
 
 ## Blog — Lab Results & Medical Records
 
 - [6 Lab Tests Your Annual Checkup Misses](https://xheal.ai/blog/the-lab-tests-your-annual-checkup-misses): HOMA-IR, hs-CRP, ferritin, vitamin D, thyroid antibodies, HbA1c — why they matter and how to request them
 - [How to Organize Medical Records from Multiple Hospitals](https://xheal.ai/blog/from-four-hospitals-to-one-timeline): Step-by-step guide for consolidating records from MyChart, Epic, CommonWell, and PDF sources
-- [How to Know Which Lab Tests to Order](https://xheal.ai/blog/how-to-know-which-lab-tests-to-order): Case study on how xHeal identified non-standard tests that revealed a missed health story
+- [Questions about lab testing](https://xheal.ai/blog/how-to-know-which-lab-tests-to-order): A founder's personal account of discussing results and follow-up testing
 
 ## Blog — Doctor & Specialist Visits
 
 - [How to Prepare for a Doctor Appointment: The Complete Cheat Sheet](https://xheal.ai/blog/the-doctor-visit-cheat-sheet): One-page health summary template, top questions to ask, doorknob moment avoidance
-- [What Your Specialist Wishes You Brought](https://xheal.ai/blog/what-your-specialist-wishes-you-brought): Data, records, and communication strategies for specialist appointments
+- [What to Bring to a Specialist Appointment](https://xheal.ai/blog/what-your-specialist-wishes-you-brought): Editorial preparation guide; confirm the practice's requirements and keep source records available
 
 ## Blog — Fitness & Recovery
 
@@ -49,11 +66,11 @@ xHeal was founded by Trifon Getsov after a 4-year personal health crisis. Its pr
 
 ## Blog — Product Stories
 
-- [Early Insulin Resistance: I Had It With Zero Symptoms](https://xheal.ai/blog/case-study-how-xheal-helped-me-reduce-early-insulin-resistance): Founder case study — HOMA-IR detected at 3.83, reversed to 2.0 in 12 weeks
+- [A Lab Result I Wanted to Understand](https://xheal.ai/blog/case-study-how-xheal-helped-me-reduce-early-insulin-resistance): Trifon Getsov's personal beta-testing account; not a diagnosis, clinical validation or evidence of treatment effectiveness
 
 ## Author
 
-- [Trifon Getsov — Author Bio](https://xheal.ai/team/trifon-getsov): CEO & Co-founder. 3x CEO, personal chronic illness recovery, xHeal AI validated against 5,000+ patients. All content medically reviewed by Dr. Rayna Mihaylova, MD.
+- [Trifon Getsov — Author Bio](https://xheal.ai/team/trifon-getsov): CEO and co-founder, writing about his own experiences and the product. Articles identify their author and any named reviewer individually; product updates are not universally medically reviewed.
 
 ## Legal
 

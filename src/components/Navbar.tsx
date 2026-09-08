@@ -2,9 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
-import { routing } from "@/i18n/routing";
 import { APP_STORE_URL } from "@/lib/site";
 import Icon from "@/components/ui/Icon";
 import AppleLogo from "@/components/ui/AppleLogo";
@@ -30,19 +29,22 @@ import AudienceSwitch, {
 export default function Navbar() {
   const t = useTranslations("Navbar");
   const tPro = useTranslations("ProNavbar");
-  const locale = useLocale();
   const pathname = usePathname();
   const isPro = isProfessionalPath(pathname);
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [overDark, setOverDark] = useState(false);
+  const [surface, setSurface] = useState<{ path: string; dark: boolean } | null>(null);
   const shellRef = useRef<HTMLElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const overDark = surface?.path === pathname ? surface.dark : isPro;
 
   const consumerLinks = [
     { href: "/#features", label: t("features") },
     { href: "/#how-it-works", label: t("howItWorks") },
     { href: "/blog", label: t("blog") },
     { href: "/about", label: t("about") },
+    { href: "/clinics", label: "Find clinics" },
   ];
   // Three anchors on the professional side: the capsule also carries the
   // switch there, and a fourth link pushes the early-access pill off the row
@@ -51,56 +53,42 @@ export default function Navbar() {
     { href: `${PROFESSIONAL_PATH}#workspace`, label: tPro("workspace") },
     { href: `${PROFESSIONAL_PATH}#consent`, label: tPro("consent") },
     { href: `${PROFESSIONAL_PATH}#faq`, label: tPro("faq") },
+    { href: "/clinics", label: "Find clinics" },
   ];
   const links = isPro ? professionalLinks : consumerLinks;
 
-  // Scroll state: 48 px threshold, the same trigger Bright uses.
+  // Observe page surfaces only. Observing the capsule or the hidden mobile
+  // sheet made the header detect its own dark state and stay dark on light pages.
   useEffect(() => {
     let frame = 0;
     const update = () => {
       frame = 0;
       setScrolled(window.scrollY > 48);
+      const sampleY = (shellRef.current?.getBoundingClientRect().height ?? 72) / 2;
+      const dark = isPro || Array.from(
+        document.querySelectorAll<HTMLElement>("[data-nav-surface='dark']"),
+      ).some((section) => {
+        const rect = section.getBoundingClientRect();
+        return rect.top <= sampleY && rect.bottom > sampleY;
+      });
+      setSurface((previous) =>
+        previous?.path === pathname && previous.dark === dark
+          ? previous
+          : { path: pathname, dark },
+      );
     };
     const onScroll = () => {
       if (!frame) frame = window.requestAnimationFrame(update);
     };
-    update();
+    onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
     return () => {
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, []);
-
-  // Surface detection: is a dark section under the capsule right now?
-  useEffect(() => {
-    const shell = shellRef.current;
-    if (!shell || !("IntersectionObserver" in window)) return;
-
-    const darkSections = Array.from(
-      document.querySelectorAll<HTMLElement>('[data-surface="dark"]'),
-    );
-    if (darkSections.length === 0) return;
-
-    const intersecting = new Set<Element>();
-    const bandHeight = shell.getBoundingClientRect().height || 72;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) intersecting.add(entry.target);
-          else intersecting.delete(entry.target);
-        }
-        setOverDark(intersecting.size > 0);
-      },
-      {
-        // Only the band the capsule occupies counts.
-        rootMargin: `0px 0px -${Math.max(0, window.innerHeight - bandHeight)}px 0px`,
-        threshold: 0,
-      },
-    );
-    darkSections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, [pathname]);
+  }, [pathname, isPro]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -111,13 +99,29 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    document.body.style.overflow = isOpen ? "hidden" : "";
+    if (!isOpen) return;
+    const overflow = document.body.style.overflow;
+    const background = Array.from(
+      document.querySelectorAll<HTMLElement>("main, main + [data-nav-surface]"),
+    ).map((element) => ({ element, inert: element.inert }));
+    document.body.style.overflow = "hidden";
+    background.forEach(({ element }) => { element.inert = true; });
+    const button = menuButtonRef.current;
+    const frame = requestAnimationFrame(() => {
+      menuRef.current?.querySelector<HTMLElement>("a")?.focus();
+    });
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const closeOnDesktop = () => { if (desktop.matches) setIsOpen(false); };
+    desktop.addEventListener("change", closeOnDesktop);
     return () => {
-      document.body.style.overflow = "";
+      cancelAnimationFrame(frame);
+      desktop.removeEventListener("change", closeOnDesktop);
+      document.body.style.overflow = overflow;
+      background.forEach(({ element, inert }) => { element.inert = inert; });
+      button?.focus();
     };
   }, [isOpen]);
 
-  const otherLocale = routing.locales.find((l) => l !== locale) ?? locale;
   // The open sheet paints its own ground, so the capsule matches the sheet
   // rather than whatever section is scrolled under it. On the professional
   // view that ground is dark end to end.
@@ -154,7 +158,7 @@ export default function Navbar() {
             <ul className="nav-capsule__links hidden md:flex" role="list">
               {links.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="nav-capsule__link t-nav">
+                  <Link href={item.href} prefetch={false} className="nav-capsule__link t-nav">
                     {item.label}
                   </Link>
                 </li>
@@ -162,16 +166,6 @@ export default function Navbar() {
             </ul>
 
             <div className="ml-auto flex items-center gap-1.5 md:ml-1">
-              <Link
-                href={pathname || "/"}
-                locale={otherLocale}
-                className="nav-capsule__locale t-eyebrow hidden md:inline-flex"
-                aria-label={t("switchLocale", { locale: otherLocale.toUpperCase() })}
-                hrefLang={otherLocale}
-              >
-                {otherLocale.toUpperCase()}
-              </Link>
-
               {isPro ? (
                 <Link
                   href={`${PROFESSIONAL_PATH}#early-access`}
@@ -201,6 +195,7 @@ export default function Navbar() {
               )}
 
               <button
+                ref={menuButtonRef}
                 type="button"
                 className="nav-capsule__menu md:hidden"
                 onClick={() => setIsOpen((open) => !open)}
@@ -217,10 +212,12 @@ export default function Navbar() {
 
       {/* Mobile sheet */}
       <div
+        ref={menuRef}
         id="mobile-menu"
         data-surface={sheetSurface}
         className={`nav-sheet md:hidden ${isOpen ? "is-open" : ""}`}
         aria-hidden={!isOpen}
+        inert={!isOpen}
       >
         <nav aria-label={t("primaryNavigation")} className="nav-sheet__inner">
           <AudienceSwitch
@@ -233,6 +230,7 @@ export default function Navbar() {
               <li key={item.href}>
                 <Link
                   href={item.href}
+                  prefetch={false}
                   onClick={() => setIsOpen(false)}
                   className="nav-sheet__link t-h3"
                   tabIndex={isOpen ? 0 : -1}
@@ -254,15 +252,6 @@ export default function Navbar() {
           </ul>
 
           <div className="nav-sheet__footer">
-            <Link
-              href={pathname || "/"}
-              locale={otherLocale}
-              onClick={() => setIsOpen(false)}
-              className="nav-sheet__locale t-eyebrow"
-              tabIndex={isOpen ? 0 : -1}
-            >
-              {t("switchLocale", { locale: otherLocale.toUpperCase() })}
-            </Link>
             {isPro ? (
               <Link
                 href={`${PROFESSIONAL_PATH}#early-access`}

@@ -1,0 +1,28 @@
+{
+  "latitude": 51.5100389,
+  "longitude": -0.136602,
+  "display_name": "Creed, 80, Regent Street, St. James's, East Marylebone, Mayfair, City of Westminster, Greater London, England, W1B 5RW, United Kingdom",
+  "bounding_box": {
+    "south": 51.5099889,
+    "north": 51.5100889,
+    "west": -0.136652,
+    "east": -0.136552
+  },
+  "place_type": "perfumery",
+  "importance_score": 0.00009307927061870783,
+  "input_address": "80 Regent Street London W1B 5HH United Kingdom",
+  "found": true,
+  "_meta": {
+    "capability": "address-geocode",
+    "latency_ms": 405,
+    "provenance": {
+      "source": "openstreetmap-nominatim",
+      "fetched_at": "2026-09-07T21:31:11.784Z"
+    },
+    "payment": {
+      "method": "x402",
+      "settlement_id": "0xfc82fdfd046566d35a76c14839efef67134b5cbe3ad6ecb66120d33fd6158a3c",
+      "price_usd": 0.0216
+    }
+  }
+}

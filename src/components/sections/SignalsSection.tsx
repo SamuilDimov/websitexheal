@@ -82,6 +82,7 @@ export default function SignalsSection() {
         {/* Hides itself at md, where the same list is a three-column grid and
             there is nothing to scroll. */}
         <SnapDots target="#signals-row" count={signals.length} label={t("heading")} className="-mt-6" />
+        <p className="t-caption text-xtertiary">{t("exampleNote")}</p>
       </div>
     </section>
   );

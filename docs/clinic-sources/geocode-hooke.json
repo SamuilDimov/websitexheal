@@ -1,0 +1,28 @@
+{
+  "latitude": 51.5126089,
+  "longitude": -0.1500904,
+  "display_name": "86, Brook Street, East Marylebone, Mayfair, City of Westminster, Greater London, England, W1K 4HY, United Kingdom",
+  "bounding_box": {
+    "south": 51.5124189,
+    "north": 51.5127615,
+    "west": -0.1502112,
+    "east": -0.1498887
+  },
+  "place_type": "yes",
+  "importance_score": 0.00009307927061870783,
+  "input_address": "86 Brook Street London W1K 5AY United Kingdom",
+  "found": true,
+  "_meta": {
+    "capability": "address-geocode",
+    "latency_ms": 632,
+    "provenance": {
+      "source": "openstreetmap-nominatim",
+      "fetched_at": "2026-09-07T21:31:08.111Z"
+    },
+    "payment": {
+      "method": "x402",
+      "settlement_id": "0xde181f511383bc41674917cba25d3792b9be96de03a12317c573ae7df33d8973",
+      "price_usd": 0.0216
+    }
+  }
+}

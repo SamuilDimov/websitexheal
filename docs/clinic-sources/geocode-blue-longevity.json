@@ -1,0 +1,28 @@
+{
+  "latitude": 42.6580278,
+  "longitude": 23.3179941,
+  "display_name": "Office X, 51, бул. Черни връх, Промишлена зона Хладилника, София, Лозенец, Столична, София-град, 1407, България",
+  "bounding_box": {
+    "south": 42.6578607,
+    "north": 42.6581949,
+    "west": 23.3176216,
+    "east": 23.3183667
+  },
+  "place_type": "office",
+  "importance_score": 0.00006891660944528905,
+  "input_address": "51 Cherni Vrah Sofia Bulgaria",
+  "found": true,
+  "_meta": {
+    "capability": "address-geocode",
+    "latency_ms": 456,
+    "provenance": {
+      "source": "openstreetmap-nominatim",
+      "fetched_at": "2026-09-07T21:31:15.568Z"
+    },
+    "payment": {
+      "method": "x402",
+      "settlement_id": "0x0b170513b80d4559ea096c81ccbd616cdf5c98f30d63a9a21b55a9c2ca9e89bd",
+      "price_usd": 0.0216
+    }
+  }
+}

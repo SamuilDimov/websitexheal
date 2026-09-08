@@ -1,0 +1,35 @@
+{
+  "type": "keyword_metrics",
+  "data": {
+    "search_volume": 170,
+    "cpc": 450,
+    "keyword_difficulty": 53,
+    "competitive_density": 37,
+    "number_of_results": 155,
+    "intents": [
+      "INFORMATIONAL"
+    ],
+    "trends": [
+      81,
+      81,
+      81,
+      100,
+      100,
+      81,
+      66,
+      81,
+      66,
+      66,
+      66,
+      100
+    ],
+    "serp_features": [
+      "PEOPLE_ALSO_ASK",
+      "REVIEWS",
+      "VIDEO",
+      "RELATED_SEARCHES",
+      "DISCUSSIONS_AND_FORUMS",
+      "AI_OVERVIEW"
+    ]
+  }
+}

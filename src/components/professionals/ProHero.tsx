@@ -59,6 +59,8 @@ export default function ProHero() {
                 entrance="open"
                 screen="/images/provider-workspace.webp"
                 poster="/images/provider-workspace-laptop.webp"
+                alt={t("heroShotAlt")}
+                priority
                 aspect="1.3 / 1"
                 fill={0.79}
                 envIntensity={0.45}
@@ -67,7 +69,6 @@ export default function ProHero() {
                 className="w-full"
               />
             </div>
-            <span className="sr-only">{t("heroShotAlt")}</span>
           </div>
 
           <div className="flex flex-col items-start gap-6 pb-2 md:col-span-6 md:col-start-1 md:row-start-2 md:self-start md:pb-16">
@@ -75,7 +76,7 @@ export default function ProHero() {
               <Link href="#early-access" className="x-btn x-btn--primary" data-magnetic>
                 <span data-magnetic-inner>{t("heroCta")}</span>
               </Link>
-              <Link href="#workspace" className="x-link t-button-sm" data-magnetic>
+               <Link href="#shared-context" className="x-link t-button-sm" data-magnetic>
                 <span data-magnetic-inner>
                   {t("heroSecondary")}
                   <Icon name="arrow_forward" size={16} />

@@ -3,6 +3,27 @@
 This runbook moves `xheal.ai` from Netlify to CloudFront while keeping the
 authoritative Route 53 zone in its current AWS account.
 
+## V3 public build configuration
+
+The English-only redesign and clinic directory remain a static export. Public
+HubSpot form identifiers, custom lead endpoint URLs, the xHeal consumer web-app
+origin and an optional map style URL are read at **build time**. The workflow
+passes their GitHub Actions variables into the build. See `.env.example`,
+[form delivery](form-delivery.md) and [clinic map operations](clinic-map-implementation.md).
+
+`prebuild` generates clinic shards and matching MapLibre 6 module workers. The
+workflow explicitly serves the worker `.mjs` files as `text/javascript` and
+caches their versioned URLs immutably. JSON shards and index documents use
+revalidation so rebuilt connection/closure changes can propagate. MapLibre
+uses OpenFreeMap by default and preserves its attribution. Keep vendor display
+and storage terms in view when switching tile services or importing sources.
+
+Source/infra checks and the Chromium production-export suite run before AWS
+uploads. `npm run test:forms` is a separate intercepted integration suite, also
+run in Chromium before uploads;
+live HubSpot receipt and actual authenticated sharing need designated accounts
+in the configured environments.
+
 ## Account Boundaries
 
 | Purpose | AWS account | Local profile | Region |

@@ -1,13 +1,12 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import DeviceCanvas from "@/components/ui/DeviceCanvas";
 import { useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 import { isProfessionalPath } from "@/components/ui/AudienceSwitch";
 import { APP_STORE_URL } from "@/lib/site";
-import Icon from "@/components/ui/Icon";
+import LeadForm from "@/components/LeadForm";
 
 /**
  * Closing chapter and footer (redesign phase 2).
@@ -23,10 +22,11 @@ import Icon from "@/components/ui/Icon";
  * The sitemap footer below it is the same on both views.
  */
 export default function Footer() {
-  const isPro = isProfessionalPath(usePathname());
+  const pathname = usePathname();
+  const isPro = isProfessionalPath(pathname) || pathname.startsWith("/clinics");
 
   return (
-    <div data-surface="dark" className="relative z-[1] bg-xbg text-xprimary">
+    <div data-surface="dark" data-nav-surface="dark" data-marketing-surface="footer" className="relative z-[1] bg-xbg text-xprimary">
       {isPro ? null : <ClosingSection />}
       <SiteFooter />
     </div>
@@ -115,6 +115,8 @@ function SiteFooter() {
       heading: t("colCompany"),
       links: [
         { href: "/professionals", label: t("linkProfessionals") },
+        { href: "/clinics", label: "Find clinics" },
+        { href: "/how-we-handle-data", label: "How sharing works" },
         { href: "/about", label: t("linkAbout") },
         { href: "/blog", label: t("linkBlog") },
         { href: "/support", label: t("linkSupport") },
@@ -142,6 +144,7 @@ function SiteFooter() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
+                      prefetch={false}
                       className="t-body3 text-xsecondary transition-colors duration-200 hover:text-xprimary"
                     >
                       {link.label}
@@ -171,45 +174,11 @@ function SiteFooter() {
 
 function NewsletterField() {
   const t = useTranslations("Newsletter");
-  const [email, setEmail] = useState("");
-  const [submitted, setSubmitted] = useState(false);
 
   return (
     <div id="sign-up" className="flex flex-col gap-4">
-      {submitted ? (
-        <p className="t-body3 text-xsecondary">{t("successHeading")}</p>
-      ) : (
-        <form
-          className="flex flex-col gap-3"
-          onSubmit={(event) => {
-            event.preventDefault();
-            if (email) setSubmitted(true);
-          }}
-        >
-          <label className="sr-only" htmlFor="footer-email">
-            {t("emailPlaceholder")}
-          </label>
-          <div className="flex items-center gap-2 rounded-full border x-hairline bg-xbg-2 p-1 pl-4 focus-within:border-xbrand transition-colors">
-            <input
-              id="footer-email"
-              type="email"
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              placeholder={t("emailPlaceholder")}
-              required
-              className="min-w-0 flex-1 bg-transparent text-[15px] text-xprimary outline-none placeholder:text-xtertiary"
-            />
-            <button
-              type="submit"
-              aria-label={t("subscribe")}
-              className="inline-flex h-9 w-9 flex-none items-center justify-center rounded-full bg-xbrand text-white transition-colors hover:bg-[color-mix(in_srgb,var(--accent)_88%,#000)]"
-            >
-              <Icon name="arrow_forward" size={16} />
-            </button>
-          </div>
-          <p className="t-caption text-xtertiary">{t("shortDescription")}</p>
-        </form>
-      )}
+      <p className="t-body3 text-xsecondary">{t("shortDescription")}</p>
+      <LeadForm kind="newsletter" compact />
     </div>
   );
 }

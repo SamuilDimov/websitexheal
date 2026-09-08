@@ -5,15 +5,15 @@ import { useTranslations } from "next-intl";
 import Icon from "@/components/ui/Icon";
 
 /**
- * The real xHeal chat exchange from the app, rendered as UI so it stays
- * crisp and translates. Messages reveal one at a time the first time the
+ * An explicitly illustrative appointment-preparation exchange. Messages reveal
+ * one at a time the first time the
  * transcript enters the viewport, and never replay. Reduced motion shows
  * everything at once.
  */
 export default function ChatTranscript() {
   const t = useTranslations("AI.chat");
   const ref = useRef<HTMLDivElement>(null);
-  const [shown, setShown] = useState(0);
+  const [shown, setShown] = useState(3);
   const total = 3;
 
   useEffect(() => {
@@ -44,7 +44,7 @@ export default function ChatTranscript() {
   }, []);
 
   return (
-    <div ref={ref} className="chat flex h-full flex-col bg-[#000e1b] text-[#f0f2fd]" aria-hidden="true">
+    <div ref={ref} className="chat flex h-full flex-col bg-[#000e1b] text-[#f0f2fd]" aria-label="Illustrative appointment-preparation conversation">
       <div className="chat__bar">
         <span className="chat__bar-dot" />
         <span className="chat__bar-title">{t("title")}</span>
@@ -59,7 +59,7 @@ export default function ChatTranscript() {
         <div className="chat__card" data-shown={shown >= 3}>
           <div className="chat__card-head">
             <span className="chat__card-icon">
-              <Icon name="warning" size={14} />
+              <Icon name="description" size={14} />
             </span>
             <div>
               <div className="chat__card-title">{t("cardTitle")}</div>
@@ -68,20 +68,8 @@ export default function ChatTranscript() {
           </div>
           <p className="chat__card-text">{t("cardText")}</p>
           <div className="chat__card-row">
-            <span className="chat__card-label">{t("severity")}</span>
-            <div className="chat__chips">
-              <span className="chat__chip">{t("mild")}</span>
-              <span className="chat__chip chat__chip--on">{t("moderate")}</span>
-              <span className="chat__chip">{t("severe")}</span>
-            </div>
-          </div>
-          <div className="chat__card-row">
             <span className="chat__card-label">{t("symptom")}</span>
             <span className="chat__card-value">{t("symptomValue")}</span>
-          </div>
-          <div className="chat__card-actions">
-            <span className="chat__btn chat__btn--primary">{t("log")}</span>
-            <span className="chat__btn">{t("dismiss")}</span>
           </div>
         </div>
       </div>

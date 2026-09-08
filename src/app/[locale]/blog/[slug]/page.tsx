@@ -11,7 +11,10 @@ import ArticleCTA from "@/components/blog/ArticleCTA";
 import ChatScreenshotSlider from "@/components/blog/ChatScreenshotSlider";
 import RelatedPosts from "@/components/blog/RelatedPosts";
 import MedicalDisclaimer from "@/components/blog/MedicalDisclaimer";
-import { buildMetadata } from "@/lib/site";
+import { absoluteUrl, buildMetadata } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbs, organizationId } from "@/lib/structured-data";
+import ResponsiveImage from "@/components/ui/ResponsiveImage";
 
 import Icon from "@/components/ui/Icon";
 import PageHeader from "@/components/ui/PageHeader";
@@ -81,6 +84,20 @@ export default async function BlogPostPage({
 
   return (
     <>
+      <JsonLd data={{
+        "@context": "https://schema.org", "@type": "BlogPosting",
+        "@id": absoluteUrl(`/blog/${post.slug}#article`),
+        headline: post.title, description: post.metaDescription || post.excerpt,
+        mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`), image: absoluteUrl(post.image),
+        inLanguage: "en", datePublished: new Date(post.publishAt || post.date).toISOString(),
+        dateModified: new Date(post.lastUpdated || post.publishAt || post.date).toISOString(),
+        author: post.author.name === "xHeal Team" ? { "@id": organizationId } : {
+          "@type": "Person", name: post.author.name,
+          ...(post.author.name === "Trifon Getsov" ? { url: absoluteUrl("/team/trifon-getsov") } : {}),
+        },
+        publisher: { "@id": organizationId },
+      }} />
+      <JsonLd data={breadcrumbs([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }, { name: post.title, path: `/blog/${post.slug}` }])} />
       <PageHeader title={post.title} />
 
       {/* Content */}
@@ -88,11 +105,12 @@ export default async function BlogPostPage({
         <div className="x-container pb-20 pt-2">
           <div className="w-full max-w-[760px] flex flex-col gap-6">
             {/* Cover image */}
-            <Image
+            <ResponsiveImage
               src={post.image}
               alt={post.title}
-              width={800}
-              height={400}
+              sizes="(max-width: 807px) calc(100vw - 48px), 760px"
+              loading="eager"
+              fetchPriority="high"
               className="w-full object-cover rounded-[16px] max-h-[28rem] ring-1 ring-xborder"
             />
 
@@ -100,11 +118,12 @@ export default async function BlogPostPage({
             <div className="flex items-center gap-4 flex-wrap pb-3 border-b border-xborder">
               {/* Author */}
               <div className="flex items-center gap-2">
-                <Image
+                <ResponsiveImage
                   src={post.author.image}
                   alt={post.author.name}
                   width={36}
                   height={36}
+                  sizes="36px"
                   className="rounded-full object-cover ring-1 ring-xborder"
                   style={{ width: 36, height: 36 }}
                 />
@@ -117,9 +136,9 @@ export default async function BlogPostPage({
                       {post.author.role}
                     </span>
                   )}
-                  {post.reviewedBy && (
+                  {post.reviewedBy && post.reviewedAt && post.reviewScope && (
                     <span className="t-caption text-xtertiary block">
-                      Reviewed by {post.reviewedBy}
+                      Reviewed by {post.reviewedBy} · {post.reviewScope} · <time dateTime={post.reviewedAt}>{new Date(`${post.reviewedAt}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time>
                     </span>
                   )}
                 </div>
@@ -133,7 +152,7 @@ export default async function BlogPostPage({
                 <span className="t-body3">
                   {post.date}
                   {post.lastUpdated && (
-                    <span className="t-caption ml-1 opacity-60">
+                    <span className="t-caption ml-1">
                       (Updated {post.lastUpdated})
                     </span>
                   )}
@@ -206,7 +225,7 @@ export default async function BlogPostPage({
                     </span>
                   )}
                   <p className="t-body3 text-xsecondary">
-                    3x CEO and co-founder of xHeal. After a 4-year personal health crisis, he built xHeal to help people understand their health data before symptoms appear. xHeal AI validated against 5,000+ patients.
+                    CEO and co-founder of xHeal. His four-year search for answers about his own health led him to build a clearer way to connect health records, wearable trends and everyday observations. He writes from his experience as a founder and xHeal user.
                   </p>
                   <Link
                     href="/team/trifon-getsov"
@@ -227,7 +246,7 @@ export default async function BlogPostPage({
             </Link>
 
             {/* CTA */}
-            <ArticleCTA />
+            <ArticleCTA category={post.category} />
 
             {/* Related posts */}
             <RelatedPosts currentSlug={slug} />

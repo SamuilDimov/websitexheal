@@ -198,7 +198,6 @@ const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 export default function DeviceModel({
   screen,
-  poster,
   device = "phone",
   entrance = "settle",
   fill = 0.9,
@@ -207,14 +206,13 @@ export default function DeviceModel({
   parallax = 0.06,
   tilt = 12,
   scrollScope,
+  onReady,
   className = "",
 }: {
   /** Screenshot to hang on the display. */
   screen: string;
   /** Which geometry to load. `laptop` is the only one with a hinge. */
   device?: DeviceName;
-  /** Shown if WebGL or the model is unavailable. Defaults to the screenshot. */
-  poster?: string;
   entrance?: EntranceName;
   /** Fraction of the fitted dimension the device fills at rest. */
   fill?: number;
@@ -254,6 +252,7 @@ export default function DeviceModel({
   tilt?: number;
   /** CSS selector whose scroll drives the exit; only `flip` has one. */
   scrollScope?: string;
+  onReady?: (ready: boolean) => void;
   className?: string;
 }) {
   const hostRef = useRef<HTMLDivElement>(null);
@@ -270,15 +269,11 @@ export default function DeviceModel({
   useEffect(() => {
     const host = hostRef.current;
     if (!host) return;
+    let disposed = false;
 
-    /** No WebGL, or a model that will not load, falls back to a flat still. */
+    /** The server-rendered poster remains visible if the live model fails. */
     const fallback = () => {
-      const img = document.createElement("img");
-      img.src = poster ?? screen;
-      img.alt = "";
-      img.style.width = "100%";
-      img.style.height = "auto";
-      host.replaceChildren(img);
+      if (!disposed) onReady?.(false);
     };
 
     let renderer: THREE.WebGLRenderer;
@@ -326,7 +321,6 @@ export default function DeviceModel({
     /** The dimension the camera frames, which is not always that height. */
     let fitSpan = 15.7;
     let raf = 0;
-    let disposed = false;
     let needsRender = true;
     const owned: Array<{ dispose: () => void }> = [];
 
@@ -417,7 +411,7 @@ export default function DeviceModel({
      * that mockup is drawn.
      */
     const onScroll = () => {
-      if (!parallax) return;
+      if (!parallax || reduced) return;
       const rect = host.getBoundingClientRect();
       const vh = window.innerHeight || 1;
       const centre = rect.top + rect.height / 2;
@@ -467,7 +461,10 @@ export default function DeviceModel({
       ),
     ])
       .then(([template, texture]) => {
-        if (disposed) return;
+        if (disposed) {
+          texture.dispose();
+          return;
+        }
         // glTF UVs put v = 0 at the top of the image, which is why GLTFLoader
         // turns flipY off for its own textures; a runtime one has to match.
         texture.flipY = false;
@@ -517,9 +514,11 @@ export default function DeviceModel({
         const material = display as THREE.MeshStandardMaterial | null;
         if (material) {
           let pending: THREE.Texture | null = null;
+          let screenVersion = 0;
           swapRef.current = (src: string) => {
+            const version = ++screenVersion;
             new THREE.TextureLoader().load(src, (next) => {
-              if (disposed) {
+              if (disposed || version !== screenVersion) {
                 next.dispose();
                 return;
               }
@@ -528,6 +527,7 @@ export default function DeviceModel({
               next.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
               pending = next;
               owned.push(next);
+              gsap.killTweensOf(material);
               if (reduced) {
                 // No dip under reduced motion; every texture this instance
                 // loaded is in `owned` and disposed together at teardown.
@@ -582,7 +582,17 @@ export default function DeviceModel({
         renderFrame();
         raf = requestAnimationFrame(tick);
 
-        if (reduced) return;
+        if (reduced) {
+          onReady?.(true);
+          return;
+        }
+
+        let revealed = false;
+        const reveal = () => {
+          if (revealed || disposed) return;
+          revealed = true;
+          onReady?.(true);
+        };
 
         const play = () => {
           introTween = gsap.to(
@@ -592,9 +602,14 @@ export default function DeviceModel({
               duration: config.duration,
               delay: config.delay,
               ease: config.ease,
+              onStart: () => { if (entrance !== "flip") reveal(); },
               onUpdate() {
-                setPose(config.from, config.to, this.targets()[0].t as number);
+                const progress = this.targets()[0].t as number;
+                setPose(config.from, config.to, progress);
+                // Keep the poster until the flipping phone has entered its slot.
+                if (progress >= 0.25) reveal();
               },
+              onComplete: reveal,
             },
           );
         };
@@ -645,15 +660,17 @@ export default function DeviceModel({
       trigger?.kill();
       // Only this instance's own texture and material; the geometry and the
       // template's materials are shared and outlive it.
-      for (const item of owned) item.dispose();
+      for (const item of owned) {
+        gsap.killTweensOf(item);
+        item.dispose();
+      }
       scene.environment?.dispose();
       renderer.dispose();
       renderer.domElement.remove();
     };
     // `screen` is deliberately not a dependency: it is read through a ref and
     // changes are handled by the swap below, without a rebuild.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [poster, device, entrance, fill, fitBy, envIntensity, parallax, tilt, scrollScope]);
+  }, [device, entrance, fill, fitBy, envIntensity, parallax, tilt, scrollScope, onReady]);
 
   useEffect(() => {
     swapRef.current?.(screen);

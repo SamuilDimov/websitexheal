@@ -122,6 +122,7 @@ export default function AudienceSwitch({
         <Link
           key={option.href}
           href={option.href}
+          prefetch={false}
           ref={(node) => {
             optionRefs.current[index] = node;
           }}

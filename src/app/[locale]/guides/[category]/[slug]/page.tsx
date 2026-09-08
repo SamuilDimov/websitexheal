@@ -15,6 +15,8 @@ import GuidesSidebar from "@/components/guides/GuidesSidebar";
 import GuideBreadcrumb from "@/components/guides/GuideBreadcrumb";
 import GuideNav from "@/components/guides/GuideNav";
 import { buildMetadata } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbs } from "@/lib/structured-data";
 
 import Icon from "@/components/ui/Icon";
 // Generate static params for all guides. Slugs are locale-invariant, so the
@@ -73,6 +75,7 @@ export default async function GuidePage({
 
   return (
     <div className="bg-xbg min-h-screen">
+      <JsonLd data={breadcrumbs([{ name: "Guides", path: "/guides" }, { name: guide.title, path: `/guides/${category}/${slug}` }])} />
       {/* Spacer for fixed navbar */}
       <div className="h-[64px]" />
 
@@ -135,6 +138,8 @@ export default async function GuidePage({
                   </>
                 )}
               </div>
+              <p className="t-caption text-xsecondary mt-4">Product documentation · <Link href="/about" className="underline">xHeal team</Link>{guide.updatedAt && <> · Editorial update <time dateTime={guide.updatedAt}>{new Date(`${guide.updatedAt}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time></>}</p>
+              <p className="t-caption text-xsecondary mt-2">{guide.productScope ?? "For xHeal on iOS. Controls and availability can vary by app release; use the explanations and terms shown in your installed version."}</p>
             </header>
 
             {/* Prerequisites notice */}

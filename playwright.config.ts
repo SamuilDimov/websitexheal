@@ -4,6 +4,8 @@ const externalBaseUrl = process.env.PLAYWRIGHT_BASE_URL;
 
 export default defineConfig({
   testDir: "./tests",
+  testMatch: "**/*.spec.ts",
+  testIgnore: "**/*.configured.spec.ts",
   fullyParallel: false,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 2 : 0,
@@ -11,7 +13,7 @@ export default defineConfig({
   timeout: 60_000,
   reporter: process.env.CI ? "github" : "list",
   use: {
-    baseURL: externalBaseUrl ?? "http://localhost:3100",
+    baseURL: externalBaseUrl ?? "http://127.0.0.1:3100",
     trace: "retain-on-failure",
   },
   projects: [
@@ -27,8 +29,8 @@ export default defineConfig({
   webServer: externalBaseUrl
     ? undefined
     : {
-        command: "HOST=localhost PORT=3100 npm run start",
-        url: "http://localhost:3100",
+        command: "HOST=127.0.0.1 PORT=3100 npm run start",
+        url: "http://127.0.0.1:3100",
         reuseExistingServer: false,
         timeout: 120_000,
       },

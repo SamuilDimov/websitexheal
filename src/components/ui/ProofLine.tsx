@@ -6,13 +6,11 @@ import { useTranslations } from "next-intl";
  * `ComplianceBadges`) on the feature pages, per the redesign brief.
  */
 export default function ProofLine({ className = "" }: { className?: string }) {
-  const s = useTranslations("MedicalStandards");
-  const c = useTranslations("Compliance");
+  const t = useTranslations("FeatureLanding");
   const items = [
-    s("standards"),
-    s("label"),
-    `${c("hipaa")} ${c("compliant")}`,
-    `${c("gdpr")} ${c("compliant")}`,
+    t("proofSources"),
+    t("proofSharing"),
+    t("proofCare"),
   ];
   return (
     <ul role="list" className={`flex flex-wrap items-center gap-x-6 gap-y-2 ${className}`}>

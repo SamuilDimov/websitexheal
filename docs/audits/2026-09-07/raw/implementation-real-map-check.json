@@ -1,0 +1,25 @@
+{
+  "observedAt": "2026-09-07T22:26:18.684Z",
+  "origin": "http://127.0.0.1:4178",
+  "method": "Real OpenFreeMap style/tiles and MapLibre workers. Locate rendered indigo circles from canvas pixels, expand the London cluster, search the area and select a rendered individual pin; assert matching list selection and URL.",
+  "results": [
+    {
+      "browser": "chromium",
+      "initialPinGroups": 5,
+      "clusters": 2,
+      "areaResults": 4,
+      "selected": "holosophy-london",
+      "successfulTileAndGlyphResponses": 73,
+      "errors": []
+    },
+    {
+      "browser": "webkit",
+      "initialPinGroups": 5,
+      "clusters": 2,
+      "areaResults": 4,
+      "selected": "holosophy-london",
+      "successfulTileAndGlyphResponses": 77,
+      "errors": []
+    }
+  ]
+}

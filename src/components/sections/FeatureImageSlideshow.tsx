@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import ResponsiveImage from "@/components/ui/ResponsiveImage";
 import { useEffect, useRef, useState } from "react";
 import DeviceCanvas from "@/components/ui/DeviceCanvas";
 
@@ -84,21 +84,20 @@ export default function FeatureImageSlideshow({
     const isActive = index === activeIndex;
 
     return (
-      <Image
+      <ResponsiveImage
         key={image.src}
         src={image.src}
         alt={isActive ? image.alt : ""}
-        fill
         sizes={
           isLanding
             ? "(max-width: 767px) 300px, 420px"
             : "(min-width: 768px) and (min-height: 800px) 230px, 150px"
         }
-        className={`feature-showcase-slideshow-image ${deviceFrame ? "object-cover" : "object-contain"}`}
+        className={`absolute inset-0 h-full w-full feature-showcase-slideshow-image ${deviceFrame ? "object-cover" : "object-contain"}`}
         style={{ opacity: isActive ? 1 : 0 }}
         aria-hidden={!isActive}
-        loading={isLanding ? "eager" : undefined}
-        priority={priority && index === 0}
+        loading={priority && index === 0 ? "eager" : "lazy"}
+        fetchPriority={priority && index === 0 ? "high" : "auto"}
       />
     );
   });
@@ -120,11 +119,12 @@ export default function FeatureImageSlideshow({
       >
         <DeviceCanvas
           screen={images[activeIndex].src}
-          poster={firstImage.src}
+          poster={images[activeIndex].src}
+          alt={images[activeIndex].alt}
+          priority={priority}
           entrance="settle"
           className="w-full"
         />
-        <span className="sr-only">{images[activeIndex].alt}</span>
       </div>
     );
   }

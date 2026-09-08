@@ -26,15 +26,14 @@ function route(uri, options) {
 test("maps public pages to exported locale objects", () => {
   assert.equal(route("/").output.uri, "/en.html");
   assert.equal(route("/about").output.uri, "/en/about.html");
-  assert.equal(route("/bg").output.uri, "/bg.html");
-  assert.equal(route("/bg/about").output.uri, "/bg/about.html");
+  assert.equal(route("/professionals").output.uri, "/en/professionals.html");
   assert.equal(route("/smart-devices").output.uri, "/en/smart-devices.html");
 });
 
 test("maps Next client-navigation payloads", () => {
   assert.equal(route("/index.txt").output.uri, "/en.txt");
   assert.equal(route("/about.txt").output.uri, "/en/about.txt");
-  assert.equal(route("/bg/about.txt").output.uri, "/bg/about.txt");
+  assert.equal(route("/professionals.txt").output.uri, "/en/professionals.txt");
 });
 
 test("leaves public files and Next assets unchanged", () => {
@@ -97,7 +96,7 @@ test("redirects the error document away from an indexable 200", () => {
   for (const uri of ["/bg/404.html", "/bg/404", "/bg/404/"]) {
     const result = route(uri);
     assert.equal(result.output.statusCode, 308, uri);
-    assert.equal(result.output.headers.location.value, "/bg", uri);
+    assert.equal(result.output.headers.location.value, "/", uri);
   }
 });
 
@@ -124,6 +123,23 @@ test("redirects the historical blog route", () => {
     result.output.headers.location.value,
     "/blog/how-to-know-which-lab-tests-to-order?source=email",
   );
+});
+
+test("redirects retired Bulgarian URLs to English without losing queries", () => {
+  for (const [source, destination] of [
+    ["/bg", "/"],
+    ["/bg/", "/"],
+    ["/bg.html", "/"],
+    ["/bg/about/", "/about"],
+    ["/bg/professionals.html", "/professionals"],
+    ["/bg/guides/getting-started/welcome", "/guides/getting-started/welcome"],
+    ["/bg/blog/how-xheal-guided-me-to-the-right-lab-tests", "/blog/how-to-know-which-lab-tests-to-order"],
+    ["/bg/about.txt", "/about.txt"],
+  ]) {
+    const result = route(source, { querystring: { source: { value: "old-link" } } });
+    assert.equal(result.output.statusCode, 308, source);
+    assert.equal(result.output.headers.location.value, `${destination}?source=old-link`, source);
+  }
 });
 
 test("redirects www to the canonical apex domain", () => {

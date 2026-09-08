@@ -1,0 +1,66 @@
+{
+  "query": "xheal",
+  "results": [
+    {
+      "position": 1,
+      "title": "xHeal | Welcome to 360° Healthcare",
+      "url": "https://xheal.ai/",
+      "snippet": "xHeal builds a Digital Twin of your health, connecting your medical records, lab results, wearables, and daily habits into one AI that actually knows you.",
+      "date": null,
+      "sitelinks": null
+    },
+    {
+      "position": 2,
+      "title": "xHeal: AI Health Companion - App Store - Apple",
+      "url": "https://apps.apple.com/us/app/xheal-ai-health-companion/id6748074977",
+      "snippet": "xHeal is an AI health companion that brings your health records, lab results, Apple Health data, workouts, nutrition, mindfulness, and daily health metrics ...",
+      "date": null,
+      "sitelinks": null
+    },
+    {
+      "position": 3,
+      "title": "xHeal.ai - LinkedIn",
+      "url": "https://www.linkedin.com/company/xheal-ai",
+      "snippet": "xHeal is the first-ever AI Wellness Companion. A mobile platform that gives you a complete view of your health. It brings together your medical, fitness, ...",
+      "date": null,
+      "sitelinks": null
+    },
+    {
+      "position": 4,
+      "title": "xHeal - Crunchbase Company Profile & Funding",
+      "url": "https://www.crunchbase.com/organization/xheal",
+      "snippet": "xHeal provides a wellness platform that combines medical records, wearable data, and AI-based personalized health routines.",
+      "date": null,
+      "sitelinks": null
+    },
+    {
+      "position": 5,
+      "title": "Xheal – Non-invasive Sampling of the Lungs",
+      "url": "https://xheal.nl/",
+      "snippet": "Xheal has ceased all activities per December 2025. However, trials with the Aerocep will continue. Please contact us via info[a]xheal.nl",
+      "date": null,
+      "sitelinks": null
+    }
+  ],
+  "result_count": 5,
+  "knowledge_graph": null,
+  "answer_box": null,
+  "people_also_ask": [],
+  "search_parameters": {
+    "language": "en",
+    "country": "gb"
+  },
+  "_meta": {
+    "capability": "google-search",
+    "latency_ms": 722,
+    "provenance": {
+      "source": "google-serper",
+      "fetched_at": "2026-09-07T21:00:11.091Z"
+    },
+    "payment": {
+      "method": "x402",
+      "settlement_id": "0x82cde35e5a45a8e65d929e74020d4714542d7e4a812386310448138709e5c7d2",
+      "price_usd": 0.108
+    }
+  }
+}

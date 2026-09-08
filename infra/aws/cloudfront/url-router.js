@@ -4,7 +4,7 @@ var HISTORICAL_REDIRECTS = {
   "/en/blog/how-xheal-guided-me-to-the-right-lab-tests":
     "/blog/how-to-know-which-lab-tests-to-order",
   "/bg/blog/how-xheal-guided-me-to-the-right-lab-tests":
-    "/bg/blog/how-to-know-which-lab-tests-to-order",
+    "/blog/how-to-know-which-lab-tests-to-order",
 };
 
 function querySuffix(querystring) {
@@ -79,12 +79,22 @@ function handler(event) {
   // a real page keeps `/404.html` from being indexed as an HTTP 200.
   var errorDocument = normalizedUri.replace(/\.html$/, "");
 
-  if (errorDocument === "/404" || errorDocument === "/en/404") {
+  if (errorDocument === "/404" || errorDocument === "/en/404" || errorDocument === "/bg/404") {
     return redirect("/" + query);
   }
 
-  if (errorDocument === "/bg/404") {
-    return redirect("/bg" + query);
+  // Retired Bulgarian URLs resolve to the corresponding English page.
+  if (normalizedUri === "/bg" || normalizedUri === "/bg.html") {
+    return redirect("/" + query);
+  }
+
+  if (normalizedUri === "/bg.txt") {
+    return redirect("/en.txt" + query);
+  }
+
+  if (normalizedUri.indexOf("/bg/") === 0) {
+    var englishUri = normalizedUri.slice(3).replace(/\.html$/, "");
+    return redirect((englishUri === "/index" ? "/" : englishUri) + query);
   }
 
   if (normalizedUri === "/en") {
@@ -132,9 +142,7 @@ function handler(event) {
 
     if (
       uri === "/en.txt" ||
-      uri === "/bg.txt" ||
-      uri.indexOf("/en/") === 0 ||
-      uri.indexOf("/bg/") === 0
+      uri.indexOf("/en/") === 0
     ) {
       return request;
     }
@@ -149,8 +157,6 @@ function handler(event) {
 
   if (uri === "/") {
     request.uri = "/en.html";
-  } else if (uri === "/bg" || uri.indexOf("/bg/") === 0) {
-    request.uri = uri + ".html";
   } else {
     request.uri = "/en" + uri + ".html";
   }

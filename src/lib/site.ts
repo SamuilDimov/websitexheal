@@ -64,14 +64,7 @@ export function buildMetadata({
     description,
     url,
     siteName: "xHeal",
-    locale: locale === "bg" ? "bg_BG" : "en_US",
-    alternateLocale: translated
-      ? routing.locales
-          .filter((supportedLocale) => supportedLocale !== locale)
-          .map((supportedLocale) =>
-            supportedLocale === "bg" ? "bg_BG" : "en_US"
-          )
-      : undefined,
+    locale: "en_US",
     images: [{ url: imageUrl, alt: title }],
   };
 

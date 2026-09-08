@@ -1,0 +1,124 @@
+{
+  "observedAt": "2026-09-08T21:41:42.413Z",
+  "origin": "http://127.0.0.1:4178",
+  "method": "390px/DPR2/reduced-motion captures in Chromium and WebKit, plus desktop summary, shared-context and About captures. No horizontal overflow or page errors. The mobile hero picked a 512px poster.",
+  "checks": [
+    {
+      "engine": "chromium",
+      "path": "/",
+      "overflow": false,
+      "errors": [],
+      "poster": [
+        {
+          "src": "http://127.0.0.1:4178/images/optimized/closing-phone-512.webp",
+          "sizes": "(max-width: 536px) calc(59vw - 28px), (max-width: 767px) 288px, 330px",
+          "width": 294.109375
+        }
+      ]
+    },
+    {
+      "engine": "chromium",
+      "path": "/specialist-ready-reports#example-summary",
+      "overflow": false,
+      "errors": [],
+      "poster": []
+    },
+    {
+      "engine": "chromium",
+      "path": "/professionals#shared-context",
+      "overflow": false,
+      "errors": [],
+      "poster": []
+    },
+    {
+      "engine": "chromium",
+      "path": "/clinics/united-kingdom/london",
+      "overflow": false,
+      "errors": [],
+      "poster": []
+    },
+    {
+      "engine": "chromium",
+      "path": "/clinics/submit",
+      "overflow": false,
+      "errors": [],
+      "poster": []
+    },
+    {
+      "engine": "chromium",
+      "path": "/blog/the-doctor-visit-cheat-sheet",
+      "overflow": false,
+      "errors": [],
+      "poster": []
+    },
+    {
+      "engine": "chromium",
+      "path": "/#example-summary",
+      "viewport": "desktop",
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "path": "/professionals#shared-context",
+      "viewport": "desktop",
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "engine": "chromium",
+      "path": "/about",
+      "viewport": "desktop",
+      "overflow": false,
+      "errors": []
+    },
+    {
+      "engine": "webkit",
+      "path": "/",
+      "overflow": false,
+      "errors": [],
+      "poster": [
+        {
+          "src": "http://127.0.0.1:4178/images/optimized/closing-phone-512.webp",
+          "sizes": "(max-width: 536px) calc(59vw - 28px), (max-width: 767px) 288px, 330px",
+          "width": 287.234375
+        }
+      ]
+    },
+    {
+      "engine": "webkit",
+      "path": "/specialist-ready-reports#example-summary",
+      "overflow": false,
+      "errors": [],
+      "poster": []
+    },
+    {
+      "engine": "webkit",
+      "path": "/professionals#shared-context",
+      "overflow": false,
+      "errors": [],
+      "poster": []
+    },
+    {
+      "engine": "webkit",
+      "path": "/clinics/united-kingdom/london",
+      "overflow": false,
+      "errors": [],
+      "poster": []
+    },
+    {
+      "engine": "webkit",
+      "path": "/clinics/submit",
+      "overflow": false,
+      "errors": [],
+      "poster": []
+    },
+    {
+      "engine": "webkit",
+      "path": "/blog/the-doctor-visit-cheat-sheet",
+      "overflow": false,
+      "errors": [],
+      "poster": []
+    }
+  ]
+}

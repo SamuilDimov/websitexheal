@@ -1,0 +1,23 @@
+{
+  "latitude": null,
+  "longitude": null,
+  "display_name": null,
+  "bounding_box": null,
+  "place_type": null,
+  "importance_score": null,
+  "input_address": "Carrer del Verderol 5 Albir Spain",
+  "found": false,
+  "_meta": {
+    "capability": "address-geocode",
+    "latency_ms": 395,
+    "provenance": {
+      "source": "openstreetmap-nominatim",
+      "fetched_at": "2026-09-07T21:31:29.717Z"
+    },
+    "payment": {
+      "method": "x402",
+      "settlement_id": "0xed43f881ef344563278b72a4da4be6cac2a52b9bb3242cfcce6b659e2db678e7",
+      "price_usd": 0.0216
+    }
+  }
+}

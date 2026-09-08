@@ -1,12 +1,14 @@
 import { defineRouting } from "next-intl/routing";
 
 export const routing = defineRouting({
-  // All supported locales
-  locales: ["en", "bg"],
+  // The v3 site publishes English only. Keep the catalog-backed components.
+  locales: ["en"],
 
   // Default locale — no prefix in URL
   defaultLocale: "en",
 
-  // Only show locale prefix for non-default locales (e.g., /bg/about but /about for English)
-  localePrefix: "as-needed",
+  // Public links must also be unprefixed in the server-rendered static export.
+  localePrefix: "never",
+  localeDetection: false,
+  localeCookie: false,
 });

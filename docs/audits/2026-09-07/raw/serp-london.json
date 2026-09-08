@@ -1,0 +1,66 @@
+{
+  "query": "longevity clinic london",
+  "results": [
+    {
+      "position": 1,
+      "title": "Longevity Clinic London - Harley Street Physicians",
+      "url": "https://harleystreetphysicians.co.uk/longevity-clinic-london-harley-street/",
+      "snippet": "Our Longevity Clinic offers cutting-edge diagnostics and personalised treatments designed to optimise health and extend vitality. From NAD⁺ testing and vitamin ...",
+      "date": null,
+      "sitelinks": null
+    },
+    {
+      "position": 2,
+      "title": "Longevity Clinic London - LV8 Health",
+      "url": "https://lv8.health/uk/longevity-clinic-london",
+      "snippet": "Longevity clinic in London: precision diagnostics, longevity medicine and Medicine 3.0 from our Wimpole Street clinic in Marylebone.",
+      "date": null,
+      "sitelinks": null
+    },
+    {
+      "position": 3,
+      "title": "HUM2N Longevity Clinic London - The New Era of Health ...",
+      "url": "https://www.hum2n.com/",
+      "snippet": "Longevity Clinic Location: ‍35 Ixworth Place, Chelsea, London SW3 3QX. Sign up today to receive your FREE guide to discovering your best HUM2N potential. Thank ...",
+      "date": null,
+      "sitelinks": null
+    },
+    {
+      "position": 4,
+      "title": "London Regenerative Institute: Longevity Clinic",
+      "url": "https://london-regenerative.com/",
+      "snippet": "London Regenerative Institute (LRI) stands at the forefront of longevity and regenerative treatments through cutting-edge, personalised protocols.",
+      "date": null,
+      "sitelinks": null
+    },
+    {
+      "position": 5,
+      "title": "Longevity Medicine at Harpal Clinic in London, UK",
+      "url": "https://www.harpalclinic.co.uk/longevity-medicine/overview/",
+      "snippet": "Longevity medicine is personalised preventive medicine used to combat the effects of ageing. Learn more about emerging longevity treatments.",
+      "date": null,
+      "sitelinks": null
+    }
+  ],
+  "result_count": 5,
+  "knowledge_graph": null,
+  "answer_box": null,
+  "people_also_ask": [],
+  "search_parameters": {
+    "language": "en",
+    "country": "gb"
+  },
+  "_meta": {
+    "capability": "google-search",
+    "latency_ms": 833,
+    "provenance": {
+      "source": "google-serper",
+      "fetched_at": "2026-09-07T20:59:23.201Z"
+    },
+    "payment": {
+      "method": "x402",
+      "settlement_id": "0xef9c511ed735cf6f422d7dc22aad5ec0c49f205a22a1c03283f8685da157a4a2",
+      "price_usd": 0.108
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "latitude": 51.4919211,
+  "longitude": -0.168463,
+  "display_name": "Sonder – Chelsea Green, 35, Ixworth Place, Chelsea, Royal Borough of Kensington and Chelsea, Greater London, England, SW3 3QX, United Kingdom",
+  "bounding_box": {
+    "south": 51.4917412,
+    "north": 51.4920867,
+    "west": -0.1686911,
+    "east": -0.1682484
+  },
+  "place_type": "hotel",
+  "importance_score": 0.00009307927061870783,
+  "input_address": "35 Ixworth Place London SW3 3QX United Kingdom",
+  "found": true,
+  "_meta": {
+    "capability": "address-geocode",
+    "latency_ms": 377,
+    "provenance": {
+      "source": "openstreetmap-nominatim",
+      "fetched_at": "2026-09-07T21:31:00.370Z"
+    },
+    "payment": {
+      "method": "x402",
+      "settlement_id": "0xb877acef00d4873262aab47641e036e7e9e4c428d582c9a797dc6b197b9a7ee2",
+      "price_usd": 0.0216
+    }
+  }
+}

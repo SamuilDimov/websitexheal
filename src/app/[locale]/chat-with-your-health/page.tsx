@@ -90,23 +90,20 @@ export default function ChatWithYourHealthPage() {
         },
       ]}
       comparison={{
-        heading: t("compHeading"),
-        headingAccent: t("compHeadingAccent"),
+        heading: "Compare the context",
+        headingAccent: "behind the answer.",
         intro: t("compIntro"),
-        columns: [t("compCol1"), t("compCol2"), t("compCol3"), t("compCol4")],
+        columns: ["WHOOP AI", "xHeal"],
         rows: [
-          { feature: t("compRow1Feature"), values: [t("compRow1Val1"), t("compRow1Val2"), t("compRow1Val3"), t("compRow1Val4")] },
-          { feature: t("compRow2Feature"), values: ["no", t("compRow2Val2"), t("compRow2Val3"), "yes"] },
-          { feature: t("compRow3Feature"), values: ["no", "no", t("compRow3Val3"), "yes"] },
-          { feature: t("compRow4Feature"), values: ["no", "yes", "yes", "yes"] },
-          { feature: t("compRow5Feature"), values: ["no", "no", "no", "yes"] },
-          { feature: t("compRow6Feature"), values: ["no", "no", "no", "yes"] },
-          { feature: t("compRow7Feature"), values: ["no", "no", "no", "yes"] },
-          { feature: t("compRow8Feature"), values: ["no", t("compRow8Val2"), "yes", "yes"] },
-          { feature: t("compRow9Feature"), values: ["no", "no", "no", t("compRow9Val4")] },
+          { feature: "Ask questions about your data", values: ["yes", "yes"] },
+          { feature: "Personalized explanations", values: ["WHOOP data and available health context", "Records, wearable trends and daily logs you add"] },
+          { feature: "Lab context", values: ["Advanced Labs where available; check eligibility", "Uploaded lab reports"] },
+          { feature: "Before choosing a plan", values: ["Check current membership, regions and supported sources", "Check current in-app access and subscription details"] },
         ],
         closingLine: t("compClosingLine"),
-        highlightColumn: 3,
+        highlightColumn: 1,
+        methodology: "WHOOP question-answering and personalized guidance checked against its official April/May 2026 documentation. Other capabilities vary by product, region and plan; confirm current details with each provider.",
+        sources: [{ label: "WHOOP AI guidance", url: "https://www.whoop.com/us/en/thelocker/new-ai-guidance-from-whoop/" }, { label: "Questions you can ask WHOOP AI", url: "https://www.whoop.com/us/en/thelocker/7-ways-to-use-whoop-coach/" }],
       }}
       testimonialsHeading={plain("testimonialsHeading")}
       testimonials={[

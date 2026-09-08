@@ -1,0 +1,28 @@
+{
+  "latitude": 41.397219,
+  "longitude": 2.1305716,
+  "display_name": "65-67, Carrer del Doctor Roux, les Tres Torres, Sarrià - Sant Gervasi, Barcelona, Barcelonès, Barcelona, Catalunya, 08021, España",
+  "bounding_box": {
+    "south": 41.397169,
+    "north": 41.397269,
+    "west": 2.1305216,
+    "east": 2.1306216
+  },
+  "place_type": "house",
+  "importance_score": 0.00008435721370255616,
+  "input_address": "Carrer del Doctor Roux 67 Barcelona Spain",
+  "found": true,
+  "_meta": {
+    "capability": "address-geocode",
+    "latency_ms": 437,
+    "provenance": {
+      "source": "openstreetmap-nominatim",
+      "fetched_at": "2026-09-07T21:31:33.265Z"
+    },
+    "payment": {
+      "method": "x402",
+      "settlement_id": "0x300654c8f543a066555c5da43c2bb34773deeb206aa890023f8080e00fa5de5a",
+      "price_usd": 0.0216
+    }
+  }
+}

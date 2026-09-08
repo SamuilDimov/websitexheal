@@ -1,5 +1,6 @@
 import { use } from "react";
-import Image from "next/image";
+import ResponsiveImage from "@/components/ui/ResponsiveImage";
+import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { buildMetadata } from "@/lib/site";
@@ -53,23 +54,7 @@ export default function AboutPage({
     <>
       <PageHeader title={t("heroTitle")} lead={t("heroSubtitle")} />
 
-      {/* Timeline */}
-      <section className="bg-xbg" aria-labelledby="timeline-heading">
-        <div className="x-container x-section flex flex-col gap-12 md:gap-16">
-          <div className="flex flex-col gap-4">
-            <h2 id="timeline-heading" className="t-display2 text-xprimary max-w-[18ch]">{t("timelineHeading")}</h2>
-          </div>
-          <MilestoneTimeline
-            ariaLabel={t("timelineAriaLabel")}
-            events={timelineKeys.map((eventKey) => ({
-              key: eventKey,
-              date: t(`timeline.${eventKey}.date`),
-              title: t(`timeline.${eventKey}.title`),
-              description: t(`timeline.${eventKey}.description`),
-            }))}
-          />
-        </div>
-      </section>
+      <section className="x-container pb-16 md:pb-24" aria-labelledby="purpose-heading"><h2 id="purpose-heading" className="t-display2 max-w-[26ch]">Make your health history easier to use.</h2><p className="t-lead text-xsecondary mt-5 max-w-[62ch]">We build xHeal so people can bring records, wearable trends and everyday notes together, understand what changed and take useful context into their next appointment.</p><p className="t-body2 text-xsecondary mt-4 max-w-[68ch]">Personal experiences shaped the product. Our responsibility is to make its sources, sharing choices and limits clear. Founder stories describe individual experiences; they are not clinical validation.</p><div className="flex flex-wrap gap-6 mt-6"><Link href="/specialist-ready-reports#example-summary" className="x-link">See the health-summary example →</Link><Link href="/how-we-handle-data" className="x-link">How we handle data →</Link></div></section>
 
       {/* Team */}
       <section className="bg-xbg-2">
@@ -84,11 +69,12 @@ export default function AboutPage({
                 key={member.key}
                 className="grid grid-cols-[auto_1fr] gap-6 max-[767px]:grid-cols-1"
               >
-                <Image
+                 <ResponsiveImage
                   src={member.image}
                   alt={t(`team.${member.key}.name`)}
                   width={200}
                   height={280}
+                  sizes="(max-width: 767px) 280px, 160px"
                   className="w-[160px] h-[224px] object-cover rounded-[16px] ring-1 ring-xborder max-[767px]:w-full max-[767px]:h-auto max-[767px]:max-w-[280px]"
                 />
                 <div className="flex flex-col gap-2">
@@ -121,11 +107,12 @@ export default function AboutPage({
                 key={advisor.key}
                 className="grid grid-cols-[auto_1fr] gap-6 max-[767px]:grid-cols-1"
               >
-                <Image
+                 <ResponsiveImage
                   src={advisor.image}
                   alt={t(`advisors.${advisor.key}.name`)}
                   width={200}
                   height={280}
+                  sizes="(max-width: 767px) 280px, 160px"
                   className="w-[160px] h-[224px] object-cover rounded-[16px] ring-1 ring-xborder max-[767px]:w-full max-[767px]:h-auto max-[767px]:max-w-[280px]"
                 />
                 <div className="flex flex-col gap-2">
@@ -142,6 +129,12 @@ export default function AboutPage({
               </div>
             ))}
           </div>
+        </div>
+      </section>
+      <section className="bg-xbg-2" aria-labelledby="timeline-heading">
+        <div className="x-container x-section flex flex-col gap-12 md:gap-16">
+          <h2 id="timeline-heading" className="t-display2 text-xprimary max-w-[18ch]">{t("timelineHeading")}</h2>
+          <MilestoneTimeline ariaLabel={t("timelineAriaLabel")} events={timelineKeys.map((eventKey) => ({ key: eventKey, date: t(`timeline.${eventKey}.date`), title: t(`timeline.${eventKey}.title`), description: t(`timeline.${eventKey}.description`) }))} />
         </div>
       </section>
     </>

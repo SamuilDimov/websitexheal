@@ -20,7 +20,6 @@ async function fileExists(filePath) {
 
 function internalRoute(publicPath) {
   if (publicPath === "/") return "/en";
-  if (publicPath === "/bg" || publicPath.startsWith("/bg/")) return publicPath;
   return `/en${publicPath}`;
 }
 
@@ -40,14 +39,18 @@ for (const requiredFile of [
   "404.html",
   "en.html",
   "en.txt",
-  "bg.html",
-  "bg.txt",
   "google9d80d9bffb68e2b1.html",
   "robots.txt",
   "sitemap.xml",
 ]) {
   if (!(await fileExists(path.join(exportRoot, requiredFile)))) {
     fail(`missing ${requiredFile}`);
+  }
+}
+
+for (const retired of ["bg.html", "bg.txt", "bg"]) {
+  if (await fileExists(path.join(exportRoot, retired))) {
+    fail(`English-only export contains ${retired}`);
   }
 }
 
@@ -76,6 +79,9 @@ if (await fileExists(sitemapPath)) {
 
   for (const sitemapUrl of sitemapUrls) {
     const url = new URL(sitemapUrl);
+    if (/^\/(en|bg)(?:\/|$)/.test(url.pathname)) {
+      fail(`${url.pathname} must use the public English URL`);
+    }
     const route = internalRoute(url.pathname);
 
     for (const extension of [".html", ".txt"]) {

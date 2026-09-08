@@ -1,13 +1,12 @@
 import { expect, test } from "@playwright/test";
 
-test("serves localized pages and Next navigation payloads", async ({ request }) => {
+test("serves English pages and Next navigation payloads", async ({ request }) => {
   for (const path of [
     "/",
     "/about",
     "/about.txt",
-    "/bg",
-    "/bg/about",
-    "/bg/about.txt",
+    "/professionals",
+    "/professionals.txt",
     "/google9d80d9bffb68e2b1.html",
   ]) {
     const response = await request.get(path);
@@ -47,4 +46,14 @@ test("canonicalizes English and historical URLs", async ({ request }) => {
   expect(historical.headers().location).toBe(
     "/blog/how-to-know-which-lab-tests-to-order?source=test",
   );
+});
+
+test("retires Bulgarian URLs and publishes an English-only sitemap", async ({ request }) => {
+  const legacy = await request.get("/bg/professionals?source=legacy", { maxRedirects: 0 });
+  expect(legacy.status()).toBe(308);
+  expect(legacy.headers().location).toBe("/professionals?source=legacy");
+  const sitemap = await request.get("/sitemap.xml");
+  const xml = await sitemap.text();
+  expect(xml).toContain("https://xheal.ai/professionals");
+  expect(xml).not.toMatch(/https:\/\/xheal\.ai\/(en|bg)(?:\/|<)/);
 });

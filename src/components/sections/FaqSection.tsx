@@ -1,6 +1,8 @@
 import { useTranslations } from "next-intl";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import Icon from "@/components/ui/Icon";
+import { Link } from "@/i18n/navigation";
+import JsonLd from "@/components/JsonLd";
 
 /** Five objections from the brand kit, answered. Native disclosure, no JS. */
 export default function FaqSection() {
@@ -19,7 +21,7 @@ export default function FaqSection() {
 
   return (
     <section id="faq" aria-labelledby="faq-heading" className="bg-xbg-2">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <JsonLd data={jsonLd} />
       <div className="x-container x-section grid gap-10 md:grid-cols-12 md:gap-8">
         <ScrollReveal className="md:col-span-4">
           <div className="flex flex-col gap-4 md:sticky md:top-[14vh]">
@@ -40,7 +42,8 @@ export default function FaqSection() {
                   </span>
                 </summary>
                 <div className="faq__body">
-                  <p className="t-body1 text-xsecondary max-w-[60ch] pb-6">{item.a}</p>
+                   <p className="t-body1 text-xsecondary max-w-[60ch] pb-6">{item.a}</p>
+                   {index === 3 && <Link href="/how-we-handle-data" className="x-link mb-6">How data and sharing work →</Link>}
                 </div>
               </details>
             </ScrollReveal>

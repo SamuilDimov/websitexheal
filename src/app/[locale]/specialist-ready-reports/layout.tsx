@@ -14,7 +14,7 @@ export async function generateMetadata({
   return buildMetadata({
     locale,
     path: "/specialist-ready-reports",
-    title: `${t("feature4Title")} | xHeal`,
+    title: "Health Summary Reports for Appointments | xHeal",
     description: t("feature4Description"),
     image: featureVisuals["specialist-ready-reports"].images[0].src,
     translated: true,

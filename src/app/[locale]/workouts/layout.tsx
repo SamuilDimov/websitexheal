@@ -14,7 +14,7 @@ export async function generateMetadata({
   return buildMetadata({
     locale,
     path: "/workouts",
-    title: `${t("workoutsTitle")} | xHeal`,
+    title: "Readiness-Based Workout Planner & Log | xHeal",
     description: t("workoutsDescription"),
     image: featureVisuals.workouts.images[0].src,
     translated: true,

@@ -3,10 +3,11 @@ import { getBlogPosts } from "@/data/blog-posts";
 import { getAllGuides } from "@/data/guides";
 import { routing } from "@/i18n/routing";
 import { absoluteUrl, localizedPath } from "@/lib/site";
+import { getCities, getClinics, getCountries } from "@/data/clinic-catalog";
 
 const LOCALES = routing.locales;
 const ENGLISH_LOCALE = routing.defaultLocale;
-const LAST_MODIFIED = new Date("2026-07-13");
+const LAST_MODIFIED = new Date("2026-09-09");
 
 export const dynamic = "force-static";
 
@@ -16,10 +17,13 @@ type StaticPage = {
   priority: number;
 };
 
-const TRANSLATED_STATIC_PAGES: StaticPage[] = [
+const STATIC_PAGES: StaticPage[] = [
   { path: "/", changeFrequency: "weekly", priority: 1.0 },
   { path: "/about", changeFrequency: "monthly", priority: 0.8 },
   { path: "/professionals", changeFrequency: "monthly", priority: 0.9 },
+  { path: "/clinics", changeFrequency: "weekly", priority: 0.9 },
+  { path: "/clinics/methodology", changeFrequency: "monthly", priority: 0.5 },
+  { path: "/how-we-handle-data", changeFrequency: "monthly", priority: 0.6 },
   { path: "/blog", changeFrequency: "weekly", priority: 0.9 },
   { path: "/support", changeFrequency: "monthly", priority: 0.5 },
   { path: "/privacy-policy", changeFrequency: "yearly", priority: 0.3 },
@@ -38,8 +42,6 @@ const TRANSLATED_STATIC_PAGES: StaticPage[] = [
   { path: "/team/trifon-getsov", changeFrequency: "monthly", priority: 0.7 },
 ];
 
-// Every indexable route is now translated, so there is no English-only set.
-
 function staticEntry(
   page: StaticPage,
   locale: string
@@ -53,7 +55,7 @@ function staticEntry(
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPages = TRANSLATED_STATIC_PAGES.flatMap((page) =>
+  const staticPages = STATIC_PAGES.flatMap((page) =>
     LOCALES.map((locale) => staticEntry(page, locale))
   );
 
@@ -70,7 +72,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }));
   });
 
-  // Guide slugs are locale-invariant, so the English set drives both locales.
+  // Published routes follow the enabled locale set.
   const guidePages: MetadataRoute.Sitemap = getAllGuides(
     ENGLISH_LOCALE
   ).flatMap((guide) =>
@@ -78,11 +80,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: absoluteUrl(
         localizedPath(locale, `/guides/${guide.category}/${guide.slug}`)
       ),
-      lastModified: LAST_MODIFIED,
+      lastModified: guide.updatedAt ? new Date(guide.updatedAt) : new Date("2026-09-07"),
       changeFrequency: "monthly" as const,
       priority: 0.7,
     }))
   );
 
-  return [...staticPages, ...blogPages, ...guidePages];
+  const clinicPages: MetadataRoute.Sitemap = [
+    ...getClinics().map((clinic) => ({ url: absoluteUrl(`/clinics/providers/${clinic.slug}`), lastModified: new Date(clinic.checkedAt), changeFrequency: "monthly" as const, priority: 0.6 })),
+    ...getCountries().filter((c) => c.indexable).map((c) => staticEntry({ path: `/clinics/${c.slug}`, changeFrequency: "monthly", priority: 0.7 }, ENGLISH_LOCALE)),
+    ...getCities().filter((c) => c.indexable).map((c) => staticEntry({ path: `/clinics/${c.country}/${c.slug}`, changeFrequency: "monthly", priority: 0.7 }, ENGLISH_LOCALE)),
+  ];
+  return [...staticPages, ...blogPages, ...guidePages, ...clinicPages];
 }

@@ -1,0 +1,63 @@
+{
+  "observedAt": "2026-09-07T22:29:09.781Z",
+  "origin": "http://127.0.0.1:4178",
+  "screenshotDirectory": "/private/var/folders/c4/tqkmrjwn67l0hj148qg0yxzm0000gn/T/opencode",
+  "results": [
+    {
+      "mode": "desktop",
+      "route": "/",
+      "deviceReady": "true",
+      "overflow": false,
+      "errors": [],
+      "screenshot": "xheal-final-home-desktop.png"
+    },
+    {
+      "mode": "desktop",
+      "route": "/professionals",
+      "deviceReady": "true",
+      "overflow": false,
+      "errors": [],
+      "screenshot": "xheal-final-professionals-desktop.png"
+    },
+    {
+      "mode": "mobile",
+      "route": "/",
+      "deviceReady": "false",
+      "overflow": false,
+      "errors": [],
+      "screenshot": "xheal-final-home-mobile.png"
+    },
+    {
+      "mode": "mobile",
+      "route": "/professionals",
+      "deviceReady": "false",
+      "overflow": false,
+      "errors": [],
+      "screenshot": "xheal-final-professionals-mobile.png"
+    },
+    {
+      "mode": "no-js",
+      "route": "/",
+      "deviceReady": "false",
+      "overflow": false,
+      "errors": [],
+      "screenshot": "xheal-final-home-no-js.png"
+    },
+    {
+      "mode": "no-js",
+      "route": "/professionals",
+      "deviceReady": "false",
+      "overflow": false,
+      "errors": [],
+      "screenshot": "xheal-final-professionals-no-js.png"
+    },
+    {
+      "mode": "mobile-webkit",
+      "route": "/clinics",
+      "countrySelectHeight": 44,
+      "overflow": false,
+      "errors": [],
+      "screenshot": "xheal-final-map-mobile.png"
+    }
+  ]
+}

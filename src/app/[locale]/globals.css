@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ===== FONTS ===== */
-/* Manrope (400–600, latin + cyrillic) is loaded via next/font/google in
+/* Manrope (400–600, latin) is loaded via next/font/google in
    layout.tsx and exposed as --font-manrope. It is the only face on the site:
    the eyebrows and data lines ran on IBM Plex Mono until Samuil pointed out
    that a borrowed mono is not our type, so `--font-data-stack` is Manrope too
@@ -122,7 +122,7 @@
   --hairline: #e1e4f0;
   --ink: #141933;
   --ink-2: #505573;
-  --ink-3: #878ca8;
+  --ink-3: #656b85;
   --accent: #4764ff;
   --accent-ink: #2f47c9;
   --accent-tint: #edf0ff;
@@ -1662,10 +1662,10 @@ blockquote {
   color: var(--text-primary);
 }
 /* The logo SVG is a fixed light fill; on the light surface it is inverted to ink. */
-[data-surface="light"] .nav-logo {
+.nav-capsule[data-surface="light"] .nav-logo {
   filter: invert(1) brightness(0.16) sepia(0.4) hue-rotate(200deg) saturate(1.6);
 }
-[data-surface="dark"] .nav-logo {
+.nav-capsule[data-surface="dark"] .nav-logo {
   filter: none;
 }
 .nav-capsule__links {
@@ -1686,7 +1686,7 @@ blockquote {
   transition: color 0.2s ease, background-color 0.2s ease;
 }
 /* Between the breakpoint and 1024 px the capsule carries the switch, four
-   links, the locale and the pill on a narrow row. Everything tightens rather
+   links and the pill on a narrow row. Everything tightens rather
    than wrapping — "How it works" broke over three lines before this. */
 @media (min-width: 48rem) and (max-width: 63.99rem) {
   .nav-capsule {
@@ -1697,10 +1697,8 @@ blockquote {
     margin-right: 4px;
   }
   .nav-capsule__link {
-    padding: 0 9px;
-  }
-  .nav-capsule__locale {
-    padding: 0 8px;
+    padding: 0 6px;
+    font-size: 12px;
   }
   .nav-capsule__cta {
     padding: 0 14px 0 12px;
@@ -1711,19 +1709,6 @@ blockquote {
   color: var(--text-primary);
   background-color: color-mix(in srgb, var(--text-primary) 6%, transparent);
   text-decoration: none;
-}
-.nav-capsule__locale {
-  align-items: center;
-  height: 40px;
-  padding: 0 12px;
-  border-radius: 999px;
-  color: var(--text-tertiary);
-  transition: color 0.2s ease, background-color 0.2s ease;
-}
-.nav-capsule__locale:hover,
-.nav-capsule__locale:focus-visible {
-  color: var(--text-primary);
-  background-color: color-mix(in srgb, var(--text-primary) 6%, transparent);
 }
 .nav-capsule__cta {
   display: inline-flex;
@@ -1791,6 +1776,8 @@ blockquote {
   flex-direction: column;
   height: 100%;
   padding: 96px 24px 32px;
+  overflow-y: auto;
+  gap: 16px;
 }
 .nav-sheet__links {
   list-style: none;
@@ -1810,9 +1797,6 @@ blockquote {
   display: flex;
   flex-direction: column;
   gap: 16px;
-}
-.nav-sheet__locale {
-  color: var(--text-tertiary);
 }
 .nav-sheet__cta {
   display: inline-flex;

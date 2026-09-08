@@ -14,7 +14,7 @@ export async function generateMetadata({
   return buildMetadata({
     locale,
     path: "/nutrition",
-    title: `${t("nutritionTitle")} | xHeal`,
+    title: "Meal Planning & Calorie Tracking App | xHeal",
     description: t("nutritionDescription"),
     image: featureVisuals.nutrition.images[0].src,
     translated: true,

@@ -10,6 +10,10 @@ import ProofSection from "@/components/sections/ProofSection";
 import FaqSection from "@/components/sections/FaqSection";
 import ClientMessagesProvider from "@/components/ClientMessagesProvider";
 import DotDome from "@/components/ui/DotDome";
+import JsonLd from "@/components/JsonLd";
+import { consumerAppIdentity } from "@/lib/structured-data";
+import SharingSection from "@/components/sections/SharingSection";
+import HealthSummaryExample from "@/components/HealthSummaryExample";
 
 export default async function Home({
   params,
@@ -23,10 +27,7 @@ export default async function Home({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name:
-      locale === "bg"
-        ? "xHeal Дигитален здравен двойник"
-        : "xHeal Digital Health Twin",
+    name: "xHeal Digital Health Twin",
     applicationCategory: "HealthApplication",
     operatingSystem: "iOS",
     description: metadata("home.description"),
@@ -47,15 +48,12 @@ export default async function Home({
       features("nutritionTitle"),
       features("mindfulnessTitle"),
     ],
-    image: "/images/logo.svg",
+    ...consumerAppIdentity,
   };
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
       {/* The dome is a fixed layer behind the whole page; `.home-dome` lets
           the light sections show it through (see globals.css). */}
       <div className="home-dome relative isolate">
@@ -69,15 +67,17 @@ export default async function Home({
           <ProblemSection />
           <div id="how-it-works" className="scroll-mt-[88px]">
             <HowItWorksSection />
-        </div>
-        <SignalsSection />
-        <div id="features" className="scroll-mt-[88px]">
-          <FeatureBentoSection />
-        </div>
-        <AISection />
-        <ProofSection />
-        <FaqSection />
-      </ClientMessagesProvider>
+          </div>
+          <HealthSummaryExample />
+          <SignalsSection />
+          <div id="features" className="scroll-mt-[88px]">
+            <FeatureBentoSection />
+          </div>
+          <AISection />
+          <SharingSection />
+          <ProofSection />
+          <FaqSection />
+        </ClientMessagesProvider>
       </div>
     </>
   );

@@ -22,35 +22,15 @@ export default function HeroSection() {
   const t = useTranslations("Hero");
 
   return (
-    <section id="hero" className="hero-panel relative overflow-hidden pt-[72px]">
+    <section id="hero" data-marketing-surface="hero" className="hero-panel relative overflow-hidden pt-[72px]">
       <div className="x-container relative">
         <div className="relative">
-          {/* Three items rather than two columns, because the phone sits
-              between the copy and the call to action on a phone and beside
-              both of them on a desktop. Stacked, the DOM order is what runs:
-              headline, device, buttons — the device earns the scroll to the
-              App Store button instead of appearing after it. On md the two
-              text blocks are placed back into one column by row, and the
-              device spans both rows on the right. The rows are pinned
-              `auto 1fr` because a row-spanning item otherwise shares its
-              height out across the rows it spans, and the device is tall
-              enough to push the buttons halfway down the column. */}
+          {/* Copy and actions precede the device on mobile. On desktop the
+              device spans both rows, preserving the original two-column hero. */}
           <div className="grid gap-10 pt-14 md:grid-cols-12 md:grid-rows-[auto_1fr] md:gap-x-8 md:gap-y-6 md:pt-24">
             <div className="flex flex-col items-start gap-6 md:col-span-7 md:col-start-1 md:row-start-1">
               <h1 className="t-display1 text-xprimary max-w-[13ch]">{t("heading")}</h1>
               <p className="t-lead text-xsecondary max-w-[46ch]">{t("lead")}</p>
-            </div>
-
-            <div className="relative flex items-end justify-center md:col-span-5 md:col-start-8 md:row-span-2 md:row-start-1 md:justify-end">
-              {/* Live GLB of the Blender phone, lit and animated in three.js. */}
-              <DeviceCanvas
-                screen="/images/screens-hero.webp"
-                entrance="flip"
-                scrollScope="#hero"
-                parallax={0}
-                className="w-[86%] max-w-[420px] md:w-full md:max-w-[480px]"
-              />
-              <span className="sr-only">{t("phoneAlt")}</span>
             </div>
 
             <div className="flex flex-col items-start gap-6 pb-2 md:col-span-7 md:col-start-1 md:row-start-2 md:self-start md:pb-24">
@@ -70,7 +50,7 @@ export default function HeroSection() {
                     priority
                   />
                 </a>
-                <a href="#how-it-works" className="x-link t-button-sm" data-magnetic>
+                <a href="#example-summary" className="x-link t-button-sm" data-magnetic data-marketing-action="summary-example">
                   <span data-magnetic-inner>
                     <RollText>{t("secondaryCta")}</RollText>
                     <Icon name="arrow_forward" size={16} />
@@ -79,6 +59,19 @@ export default function HeroSection() {
               </div>
 
               <p className="t-caption text-xtertiary max-w-[52ch]">{t("disclaimer")}</p>
+            </div>
+            <div className="relative flex items-end justify-center md:col-span-5 md:col-start-8 md:row-span-2 md:row-start-1 md:justify-end">
+              <DeviceCanvas
+                screen="/images/screens-hero.webp"
+                poster="/images/closing-phone.webp"
+                alt={t("phoneAlt")}
+                posterSizes="(max-width: 536px) calc(59vw - 28px), (max-width: 767px) 288px, 330px"
+                priority
+                entrance="flip"
+                scrollScope="#hero"
+                parallax={0}
+                className="w-[86%] max-w-[420px] md:w-full md:max-w-[480px]"
+              />
             </div>
           </div>
         </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import ResponsiveImage from "@/components/ui/ResponsiveImage";
 import { Link } from "@/i18n/navigation";
 import type { BlogCategory, BlogSummary } from "@/types/content";
 
@@ -27,11 +28,10 @@ export default function BlogCard({
 
       {/* Cover image */}
       <div className="overflow-hidden bg-xbg-2">
-        <Image
+        <ResponsiveImage
           src={post.image}
           alt=""
-          width={featured ? 1200 : 600}
-          height={featured ? 500 : 400}
+          sizes={featured ? "(max-width: 767px) 90vw, 580px" : "(max-width: 767px) 90vw, 380px"}
           className={`w-full object-cover ${
             featured ? "h-full min-h-[16rem] md:min-h-[24rem]" : "aspect-[3/2] h-auto"
           }`}
