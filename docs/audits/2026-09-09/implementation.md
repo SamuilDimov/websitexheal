@@ -96,6 +96,13 @@ the automated map-failure/area tests use deterministic intercepted responses.
 Configured-form receipts and app destinations are intercepted, not live HubSpot
 or a real product appointment.
 
+The first GitHub runner exposed an npm-version lockfile difference at clean
+install: next-intl's optional `@swc/helpers >=0.5.17` peer was absent, while Next's
+exact `0.5.15` helper was present. Regenerating with the runner's npm 10.9.8 adds
+the nested `0.5.23` peer and npm 10 lock metadata without changing application
+package versions. A clean `npx --yes npm@10.9.8 ci --no-audit --no-fund` passed.
+The PR's GitHub check is the authoritative CI result for the corrected commit.
+
 Evidence: [rendered crawl](rendered-audit.json), [real map](real-map-check.json),
 [responsive checks](visual-check.json). Representative captures:
 

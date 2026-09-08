@@ -28,6 +28,9 @@ lead to relevant guides. See the [September 9 refinement notes](docs/audits/2026
 
 For browser checks, install the test engines once with
 `npx playwright install chromium webkit`, then run `npm run test:e2e`.
+CI uses Node.js 22 and npm 10. Verify a clean `npm ci` when changing dependencies;
+the lockfile includes next-intl's optional SWC peer separately from Next's pinned
+helper version. Regenerate it with the CI npm version if peer resolution differs.
 To check an already-running static preview, use
 `PLAYWRIGHT_BASE_URL=http://127.0.0.1:4178 npx playwright test`.
 Use `VALIDATION_PORT` to select a free port for `npm run validate:production`.
