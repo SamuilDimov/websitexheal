@@ -7,7 +7,6 @@ import { Link } from "@/i18n/navigation";
 import { APP_STORE_URL } from "@/lib/site";
 import Icon from "@/components/ui/Icon";
 import AppleLogo from "@/components/ui/AppleLogo";
-import RollText from "@/components/ui/RollText";
 import AudienceSwitch from "@/components/ui/AudienceSwitch";
 import { useAudience } from "@/components/AudienceProvider";
 import { PROFESSIONAL_PATH } from "@/lib/audience";
@@ -160,12 +159,9 @@ export default function Navbar() {
                   href={`${PROFESSIONAL_PATH}#early-access`}
                   onClick={() => setIsOpen(false)}
                   className="nav-capsule__cta"
-                  data-magnetic
                 >
-                  <span data-magnetic-inner>
-                    <RollText>{tPro("cta")}</RollText>
-                    <Icon name="arrow_forward" size={15} />
-                  </span>
+                  <span>{tPro("cta")}</span>
+                  <Icon name="arrow_forward" size={15} />
                 </Link>
               ) : (
                 <a
@@ -173,14 +169,9 @@ export default function Navbar() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="nav-capsule__cta"
-                  data-magnetic
                 >
-                  <span data-magnetic-inner>
-                    <AppleLogo size={15} className="nav-capsule__cta-icon" />
-                    <span className="max-[359px]:sr-only">
-                      <RollText>{t("getApp")}</RollText>
-                    </span>
-                  </span>
+                  <AppleLogo size={15} className="nav-capsule__cta-icon" />
+                  <span className="max-[359px]:sr-only">{t("getApp")}</span>
                 </a>
               )}
 
@@ -239,12 +230,9 @@ export default function Navbar() {
                 onClick={() => setIsOpen(false)}
                 className="nav-sheet__cta"
                 tabIndex={isOpen ? 0 : -1}
-                data-magnetic
               >
-                <span data-magnetic-inner>
-                  <RollText>{tPro("cta")}</RollText>
-                  <Icon name="arrow_forward" size={18} />
-                </span>
+                <span>{tPro("cta")}</span>
+                <Icon name="arrow_forward" size={18} />
               </Link>
             ) : (
               <a
@@ -253,12 +241,9 @@ export default function Navbar() {
                 rel="noopener noreferrer"
                 className="nav-sheet__cta"
                 tabIndex={isOpen ? 0 : -1}
-                data-magnetic
               >
-                <span data-magnetic-inner>
-                  <AppleLogo size={18} />
-                  <RollText>{t("getApp")}</RollText>
-                </span>
+                <AppleLogo size={18} />
+                <span>{t("getApp")}</span>
               </a>
             )}
           </div>

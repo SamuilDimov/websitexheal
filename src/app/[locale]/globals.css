@@ -1705,13 +1705,10 @@ blockquote {
   font-weight: 600;
   line-height: 1;
   white-space: nowrap;
-  transition: background-color 0.2s ease, transform 0.15s ease;
+  transition: background-color 0.2s ease;
 }
 .nav-capsule__cta:hover {
   background-color: color-mix(in srgb, var(--accent) 88%, #000000);
-}
-.nav-capsule__cta:active {
-  transform: scale(0.98);
 }
 .nav-capsule__menu {
   display: inline-flex;
