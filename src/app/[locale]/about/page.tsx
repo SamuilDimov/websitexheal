@@ -54,13 +54,38 @@ export default function AboutPage({
     <>
       <PageHeader title={t("heroTitle")} lead={t("heroSubtitle")} />
 
-      <section className="x-container pb-16 md:pb-24" aria-labelledby="purpose-heading"><h2 id="purpose-heading" className="t-display2 max-w-[26ch]">Make your health history easier to use.</h2><p className="t-lead text-xsecondary mt-5 max-w-[62ch]">We build xHeal so people can bring records, wearable trends and everyday notes together, understand what changed and take useful context into their next appointment.</p><p className="t-body2 text-xsecondary mt-4 max-w-[68ch]">Personal experiences shaped the product. Our responsibility is to make its sources, sharing choices and limits clear. Founder stories describe individual experiences; they are not clinical validation.</p><div className="flex flex-wrap gap-6 mt-6"><Link href="/specialist-ready-reports#example-summary" className="x-link">See the health-summary example →</Link><Link href="/how-we-handle-data" className="x-link">How we handle data →</Link></div></section>
+      <section className="x-container pb-16 md:pb-24" aria-labelledby="purpose-heading">
+        <div className="flex flex-col gap-5">
+          <h2 id="purpose-heading" className="t-display2 max-w-[26ch]">{t("purposeHeading")}</h2>
+          <p className="t-lead text-xsecondary max-w-[62ch]">{t("purposeBody")}</p>
+        </div>
+        <div className="grid gap-5 mt-10 md:grid-cols-2">
+          {[
+            { key: "individual", audience: "you", href: "/#how-it-works" },
+            { key: "practice", audience: "practices", href: "/professionals#how-it-works" },
+          ].map(({ key, audience, href }) => (
+            <article key={key} data-about-audience={audience} className="about-purpose x-card flex flex-col items-start gap-4 p-7 md:p-9">
+              <p className="t-eyebrow text-xtertiary">{t(`${key}Label`)}</p>
+              <h3 className="t-h2">{t(`${key}Heading`)}</h3>
+              <p className="t-body1 text-xsecondary">{t(`${key}Body`)}</p>
+              <Link href={href} prefetch={false} className="x-link mt-auto pt-3">{t(`${key}Action`)} →</Link>
+            </article>
+          ))}
+        </div>
+        <div className="mt-8 flex flex-col gap-6">
+          <p className="t-body2 text-xsecondary max-w-[72ch]">{t("purposeNote")}</p>
+          <div className="flex flex-wrap gap-6">
+            <Link href="/specialist-ready-reports#example-summary" className="x-link">See the health-summary example →</Link>
+            <Link href="/how-we-handle-data" className="x-link">How we handle data →</Link>
+          </div>
+        </div>
+      </section>
 
       {/* Team */}
-      <section className="bg-xbg-2">
+      <section id="team" className="bg-xbg-2 scroll-mt-24" aria-labelledby="team-heading">
         <div className="x-container x-section flex flex-col gap-12">
           <div className="flex flex-col gap-4">
-            <h2 className="t-display2 text-xprimary max-w-[20ch]">{t("teamHeading")}</h2>
+            <h2 id="team-heading" className="t-display2 text-xprimary max-w-[20ch]">{t("teamHeading")}</h2>
           </div>
 
           <div className="grid grid-cols-2 gap-10 w-full max-[767px]:grid-cols-1">
@@ -95,10 +120,10 @@ export default function AboutPage({
       </section>
 
       {/* Advisors */}
-      <section className="bg-xbg">
+      <section id="advisors" className="bg-xbg scroll-mt-24" aria-labelledby="advisors-heading">
         <div className="x-container x-section flex flex-col gap-12">
           <div className="flex flex-col gap-4">
-            <h2 className="t-display2 text-xprimary max-w-[20ch]">{t("advisorsHeading")}</h2>
+            <h2 id="advisors-heading" className="t-display2 text-xprimary max-w-[20ch]">{t("advisorsHeading")}</h2>
           </div>
 
           <div className="grid grid-cols-2 gap-10 w-full max-[767px]:grid-cols-1">
@@ -131,7 +156,7 @@ export default function AboutPage({
           </div>
         </div>
       </section>
-      <section className="bg-xbg-2" aria-labelledby="timeline-heading">
+      <section id="history" className="bg-xbg-2 scroll-mt-24" aria-labelledby="timeline-heading">
         <div className="x-container x-section flex flex-col gap-12 md:gap-16">
           <h2 id="timeline-heading" className="t-display2 text-xprimary max-w-[18ch]">{t("timelineHeading")}</h2>
           <MilestoneTimeline ariaLabel={t("timelineAriaLabel")} events={timelineKeys.map((eventKey) => ({ key: eventKey, date: t(`timeline.${eventKey}.date`), title: t(`timeline.${eventKey}.title`), description: t(`timeline.${eventKey}.description`) }))} />

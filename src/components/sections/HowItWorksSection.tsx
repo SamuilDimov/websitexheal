@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import PhoneFrame from "@/components/ui/PhoneFrame";
 import DeviceCanvas from "@/components/ui/DeviceCanvas";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import WorkflowStepHeading from "@/components/ui/WorkflowStepHeading";
 
 const SCREENS = [
   {
@@ -19,7 +20,7 @@ const SCREENS = [
     height: 1583,
   },
   {
-    src: "/images/screenshots/flare-up-insights.png",
+    src: "/images/screenshots/doctor-report.webp",
     width: 730,
     height: 1583,
   },
@@ -87,8 +88,7 @@ export default function HowItWorksSection() {
                 className="how-step flex flex-col gap-5 border-t x-hairline py-10 md:min-h-[56vh] md:justify-center md:py-14"
                 data-active={active === index ? "true" : "false"}
               >
-                <h3 className="t-h2 text-xprimary max-w-[20ch]">{step.title}</h3>
-                <p className="t-body1 text-xsecondary max-w-[46ch]">{step.text}</p>
+                <WorkflowStepHeading number={index + 1} label={step.label} title={step.title} text={step.text} />
 
                 {/* Mobile: each step carries its own screen */}
                 <div className="mt-4 md:hidden">

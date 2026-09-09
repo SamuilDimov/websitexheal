@@ -13,6 +13,7 @@ import { buildMetadata } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import { siteIdentity } from "@/lib/structured-data";
 import MarketingInteractions from "@/components/MarketingInteractions";
+import AudienceProvider from "@/components/AudienceProvider";
 
 // One typeface and three weights throughout the English-only site.
 const manrope = Manrope({
@@ -106,11 +107,11 @@ export default async function LocaleLayout({ children, params }: Props) {
             "Compliance",
           ]}
         >
-          <div className="page-wrapper w-full relative overflow-x-clip">
+          <AudienceProvider>
             <Navbar />
             <main className="main-wrapper">{children}</main>
             <Footer />
-          </div>
+          </AudienceProvider>
         </ClientMessagesProvider>
       </body>
     </html>

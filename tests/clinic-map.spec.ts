@@ -27,14 +27,33 @@ test("search, selection, Back and connected-only empty states", async ({ page })
 });
 
 test("unconnected profile has sourced contact details and preserves correction identity", async ({ page }) => {
-  await page.goto("/clinics/providers/holosophy-london");
+  await page.goto("/clinics/providers/holosophy-london?audience=practices");
   await expect(page.locator("h1")).toHaveText("Holosophy");
   await expect(page.getByRole("heading", { name: "Contact this provider directly." })).toBeVisible();
   await expect(page.getByRole("link", { name: "Continue in xHeal" })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Visit official website" })).toHaveAttribute("href", "https://holosophy.co.uk/");
   await page.getByRole("link", { name: "Claim this profile or suggest a correction" }).click();
   await expect(page).toHaveURL(/listing=holosophy-london/);
+  await expect(page).toHaveURL(/audience=practices/);
   await expect(page.getByText("About listing: holosophy-london")).toBeVisible();
+});
+
+test("switching audiences retains clinic filters and the selected provider", async ({ page }) => {
+  await page.route("https://tiles.openfreemap.org/**", (route) => route.abort());
+  await page.goto("/clinics?audience=practices&country=united-kingdom&selected=holosophy-london");
+  await expect(page.locator(".clinic-preview")).toContainText("Holosophy");
+  await expect(page.locator(".clinic-result")).toHaveCount(4);
+  await page.locator(".nav-capsule").getByRole("link", { name: "For you", exact: true }).click();
+  await expect(page).toHaveURL("/clinics?country=united-kingdom&selected=holosophy-london");
+  await expect(page.getByLabel("Country", { exact: true })).toHaveValue("united-kingdom");
+  await expect(page.locator(".clinic-preview")).toContainText("Holosophy");
+  await expect(page.locator(".clinic-result")).toHaveCount(4);
+  await page.goBack();
+  await expect(page.locator(".page-wrapper")).toHaveAttribute("data-audience", "practices");
+  await expect(page.locator(".clinic-preview")).toContainText("Holosophy");
+  await page.getByLabel("Country", { exact: true }).selectOption("germany");
+  await expect(page).toHaveURL(/audience=practices/);
+  await expect(page.locator(".clinic-result")).toHaveCount(1);
 });
 
 test("filters expose available services and recover from a connected-only empty view", async ({ page }) => {

@@ -2,7 +2,9 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Link, usePathname } from "@/i18n/navigation";
+import { Link } from "@/i18n/navigation";
+import { useAudience } from "@/components/AudienceProvider";
+import { audienceSwitchHref } from "@/lib/audience";
 
 /**
  * Audience switch — the site has two views of the same company: the consumer
@@ -13,8 +15,8 @@ import { Link, usePathname } from "@/i18n/navigation";
  * side is a real page with its own URL, so the browser's back button, a
  * middle-click and a shared link all behave the way people expect.
  *
- * The thumb is measured rather than assumed. "Consumer" and "Professionals"
- * are different lengths in English and further apart in Bulgarian, so the
+ * The thumb is measured rather than assumed. The audience labels have
+ * different lengths, so the
  * thumb reads the active anchor's box and animates both `translateX` and
  * `width`. Transition is withheld until after the first measurement,
  * otherwise the thumb slides in from the left edge on every page load.
@@ -25,16 +27,6 @@ import { Link, usePathname } from "@/i18n/navigation";
    the effect variant is the right no-op there. */
 const useIsomorphicLayoutEffect =
   typeof window !== "undefined" ? useLayoutEffect : useEffect;
-
-export const PROFESSIONAL_PATH = "/professionals";
-
-export function isProfessionalPath(pathname: string | null | undefined) {
-  return Boolean(
-    pathname &&
-      (pathname === PROFESSIONAL_PATH ||
-        pathname.startsWith(`${PROFESSIONAL_PATH}/`)),
-  );
-}
 
 type Props = {
   /** `sheet` is the full-width variant inside the mobile menu. */
@@ -49,8 +41,7 @@ export default function AudienceSwitch({
   className = "",
 }: Props) {
   const t = useTranslations("AudienceSwitch");
-  const pathname = usePathname();
-  const isPro = isProfessionalPath(pathname);
+  const { pathname, search, hash, isPro } = useAudience();
 
   const trackRef = useRef<HTMLDivElement>(null);
   const optionRefs = useRef<Array<HTMLAnchorElement | null>>([]);
@@ -91,9 +82,9 @@ export default function AudienceSwitch({
   }, [measure]);
 
   const options = [
-    { href: "/", label: t("consumer"), hint: t("consumerHint"), active: !isPro },
+    { href: audienceSwitchHref(pathname, search, hash, "you"), label: t("consumer"), hint: t("consumerHint"), active: !isPro },
     {
-      href: PROFESSIONAL_PATH,
+      href: audienceSwitchHref(pathname, search, hash, "practices"),
       label: t("professional"),
       hint: t("professionalHint"),
       active: isPro,
@@ -122,6 +113,8 @@ export default function AudienceSwitch({
         <Link
           key={option.href}
           href={option.href}
+          preserveAudience={false}
+          scroll={pathname === "/" || pathname === "/professionals"}
           prefetch={false}
           ref={(node) => {
             optionRefs.current[index] = node;

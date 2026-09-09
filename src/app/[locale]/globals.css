@@ -1649,7 +1649,7 @@ blockquote {
   -webkit-backdrop-filter: blur(12px) saturate(1.2);
   backdrop-filter: blur(12px) saturate(1.2);
 }
-@media (min-width: 768px) {
+@media (min-width: 1200px) {
   .nav-capsule {
     width: auto;
     padding-left: 16px;
@@ -1685,27 +1685,9 @@ blockquote {
   color: var(--text-secondary);
   transition: color 0.2s ease, background-color 0.2s ease;
 }
-/* Between the breakpoint and 1024 px the capsule carries the switch, four
-   links and the pill on a narrow row. Everything tightens rather
-   than wrapping — "How it works" broke over three lines before this. */
-@media (min-width: 48rem) and (max-width: 63.99rem) {
-  .nav-capsule {
-    gap: 0;
-    padding-left: 12px;
-  }
-  .nav-capsule__logo {
-    margin-right: 4px;
-  }
-  .nav-capsule__link {
-    padding: 0 6px;
-    font-size: 12px;
-  }
-  .nav-capsule__cta {
-    padding: 0 14px 0 12px;
-  }
-}
 .nav-capsule__link:hover,
-.nav-capsule__link:focus-visible {
+.nav-capsule__link:focus-visible,
+.nav-capsule__link[aria-current] {
   color: var(--text-primary);
   background-color: color-mix(in srgb, var(--text-primary) 6%, transparent);
   text-decoration: none;
@@ -1744,9 +1726,8 @@ blockquote {
 .nav-capsule__menu:hover {
   background-color: color-mix(in srgb, var(--text-primary) 6%, transparent);
 }
-/* The menu button and sheet are mobile-only. Their `md:hidden` utilities lose
-   to these unlayered rules' `display`, so the breakpoint is restated here. */
-@media (min-width: 48rem) {
+/* Keep all five topics readable; compact desktop uses the same sheet as mobile. */
+@media (min-width: 75rem) {
   .nav-capsule__menu,
   .nav-sheet {
     display: none;
@@ -1791,6 +1772,9 @@ blockquote {
   padding: 16px 0;
   border-bottom: 1px solid var(--border-default);
   color: var(--text-primary);
+}
+.nav-sheet__link[aria-current] {
+  color: var(--text-link);
 }
 .nav-sheet__footer {
   margin-top: auto;
@@ -2526,6 +2510,11 @@ blockquote {
    `display` is declared per variant inside this unlayered block because
    unlayered rules beat Tailwind's layered `hidden` / `md:inline-flex` — the
    same trap the nav menu button hit above. */
+[data-audience="you"] [data-about-audience="you"],
+[data-audience="practices"] [data-about-audience="practices"] {
+  border-color: var(--border-focus);
+}
+
 .aud-switch {
   position: relative;
   align-items: center;

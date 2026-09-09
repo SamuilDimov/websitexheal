@@ -12,3 +12,16 @@ test("the milestone rail exposes the full company history on desktop and mobile"
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
 });
+
+test.describe("static About content", () => {
+  test.use({ javaScriptEnabled: false });
+  test("both purposes, the team and history are readable before hydration", async ({ page }) => {
+    await page.goto("/about?audience=practices");
+    await expect(page.locator("h1")).toHaveText("About xHeal");
+    await expect(page.getByRole("heading", { name: "Keep your story together." })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Start with the context." })).toBeVisible();
+    await expect(page.locator("#team-heading")).toBeVisible();
+    await expect(page.locator(".timeline__item")).toHaveCount(22);
+    await expect(page.getByRole("link", { name: "See the practice workflow" })).toHaveAttribute("href", "/professionals#how-it-works");
+  });
+});

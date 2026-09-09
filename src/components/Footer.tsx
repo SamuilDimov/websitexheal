@@ -3,8 +3,9 @@
 import Image from "next/image";
 import DeviceCanvas from "@/components/ui/DeviceCanvas";
 import { useTranslations } from "next-intl";
-import { Link, usePathname } from "@/i18n/navigation";
-import { isProfessionalPath } from "@/components/ui/AudienceSwitch";
+import { Link } from "@/i18n/navigation";
+import { isProfessionalPath, PROFESSIONAL_PATH } from "@/lib/audience";
+import { useAudience } from "@/components/AudienceProvider";
 import { APP_STORE_URL } from "@/lib/site";
 import LeadForm from "@/components/LeadForm";
 
@@ -16,20 +17,37 @@ import LeadForm from "@/components/LeadForm";
  * footer holds the sitemap, a one-field newsletter, socials, the compliance
  * disclaimer and the wordmark.
  *
- * The professional view ends on its own ask instead — the page renders
- * `ProClosing` (early access) as its last section, so the App Store closing
- * is dropped there rather than asking a clinic to download a consumer app.
- * The sitemap footer below it is the same on both views.
+ * The professional homepage has its own early-access form. Shared pages in
+ * that view end with a link back to it and retain the practice sitemap.
  */
 export default function Footer() {
-  const pathname = usePathname();
-  const isPro = isProfessionalPath(pathname) || pathname.startsWith("/clinics");
+  const { pathname, isPro } = useAudience();
 
   return (
     <div data-surface="dark" data-nav-surface="dark" data-marketing-surface="footer" className="relative z-[1] bg-xbg text-xprimary">
-      {isPro ? null : <ClosingSection />}
+      {isPro
+        ? !isProfessionalPath(pathname) && <PracticeClosing />
+        : !pathname.startsWith("/clinics") && <ClosingSection />}
       <SiteFooter />
     </div>
+  );
+}
+
+function PracticeClosing() {
+  return (
+    <section aria-labelledby="practice-next-heading" className="x-container x-section">
+      <div className="grid gap-8 md:grid-cols-[3fr_2fr] md:items-end md:gap-16">
+        <div className="flex flex-col gap-5">
+          <p className="t-eyebrow text-xtertiary">For practices · Early access</p>
+          <h2 id="practice-next-heading" className="t-display2 max-w-[20ch]">Bring the context into your practice.</h2>
+          <p className="t-lead text-xsecondary max-w-[48ch]">Explore how client-shared records, trends and notes could fit your appointment workflow.</p>
+        </div>
+        <div className="flex flex-col items-start gap-5 md:pb-1">
+          <Link href={`${PROFESSIONAL_PATH}#early-access`} className="x-btn x-btn--primary">Request early access →</Link>
+          <Link href={`${PROFESSIONAL_PATH}#how-it-works`} className="x-link">See how it works →</Link>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -89,11 +107,18 @@ function ClosingSection() {
 
 function SiteFooter() {
   const t = useTranslations("Footer");
+  const { isPro, homeHref } = useAudience();
 
   const columns = [
     {
-      heading: t("colProduct"),
-      links: [
+      heading: isPro ? "For practices" : t("colProduct"),
+      links: isPro ? [
+        { href: `${PROFESSIONAL_PATH}#workspace`, label: "Workspace" },
+        { href: `${PROFESSIONAL_PATH}#how-it-works`, label: "How it works" },
+        { href: `${PROFESSIONAL_PATH}#consent`, label: "Consent" },
+        { href: `${PROFESSIONAL_PATH}#faq`, label: "FAQ" },
+        { href: `${PROFESSIONAL_PATH}#early-access`, label: "Request early access" },
+      ] : [
         { href: "/flare-up-trigger-patterns", label: t("linkFlareUps") },
         { href: "/chat-with-your-health", label: t("linkChat") },
         { href: "/health-awareness", label: t("linkScore") },
@@ -118,6 +143,7 @@ function SiteFooter() {
         { href: "/clinics", label: "Find clinics" },
         { href: "/how-we-handle-data", label: "How sharing works" },
         { href: "/about", label: t("linkAbout") },
+        { href: `${homeHref}#how-it-works`, label: "How it works" },
         { href: "/blog", label: t("linkBlog") },
         { href: "/support", label: t("linkSupport") },
       ],

@@ -1,0 +1,62 @@
+"use client";
+
+import { createContext, Suspense, useContext, useLayoutEffect, useState, type ReactNode } from "react";
+import { useSearchParams } from "next/navigation";
+import { usePathname } from "@/i18n/base-navigation";
+import { audienceForLocation, PROFESSIONAL_PATH, type Audience } from "@/lib/audience";
+
+type Location = { pathname: string; search: string; hash: string };
+const AudienceContext = createContext({
+  audience: "you" as Audience,
+  isPro: false,
+  pathname: "/",
+  search: "",
+  hash: "",
+  homeHref: "/",
+});
+
+export function useAudience() {
+  return useContext(AudienceContext);
+}
+
+/**
+ * The URL owns audience state: no cookie, storage or last-visited-page heuristic.
+ * Only this observer suspends during static export. Page content and navigation
+ * remain server-rendered, with a consumer default on unqualified shared URLs.
+ */
+function AudienceLocation({ onChange }: { onChange: (location: Location) => void }) {
+  const pathname = usePathname();
+  const params = useSearchParams();
+  const search = params.toString();
+
+  useLayoutEffect(() => {
+    const sync = () => onChange({ pathname, search, hash: window.location.hash });
+    sync();
+    window.addEventListener("hashchange", sync);
+    window.addEventListener("popstate", sync);
+    return () => {
+      window.removeEventListener("hashchange", sync);
+      window.removeEventListener("popstate", sync);
+    };
+  }, [pathname, params, search, onChange]);
+  return null;
+}
+
+export default function AudienceProvider({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
+  const [location, setLocation] = useState<Location | null>(null);
+  const search = location?.pathname === pathname ? location.search : "";
+  const hash = location?.pathname === pathname ? location.hash : "";
+  const audience = audienceForLocation(pathname, search);
+  const isPro = audience === "practices";
+
+  return (
+    <AudienceContext.Provider value={{ audience, isPro, pathname, search, hash, homeHref: isPro ? PROFESSIONAL_PATH : "/" }}>
+      <Suspense fallback={null}><AudienceLocation onChange={setLocation} /></Suspense>
+      {isPro && <style>{`html[data-surface="light"]{background-color:#000e1b;}`}</style>}
+      <div data-audience={audience} data-surface={isPro ? "dark" : "light"} className="page-wrapper w-full relative overflow-x-clip">
+        {children}
+      </div>
+    </AudienceContext.Provider>
+  );
+}

@@ -3,15 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { Link, usePathname } from "@/i18n/navigation";
+import { Link } from "@/i18n/navigation";
 import { APP_STORE_URL } from "@/lib/site";
 import Icon from "@/components/ui/Icon";
 import AppleLogo from "@/components/ui/AppleLogo";
 import RollText from "@/components/ui/RollText";
-import AudienceSwitch, {
-  PROFESSIONAL_PATH,
-  isProfessionalPath,
-} from "@/components/ui/AudienceSwitch";
+import AudienceSwitch from "@/components/ui/AudienceSwitch";
+import { useAudience } from "@/components/AudienceProvider";
+import { PROFESSIONAL_PATH } from "@/lib/audience";
 
 /**
  * Capsule navigation (redesign phase 2).
@@ -24,38 +23,31 @@ import AudienceSwitch, {
  * The capsule is audience-aware. `/professionals` is the same company seen
  * from the buying side, so the switch, the links and the call to action all
  * change with it: the consumer view asks for a download, the professional
- * view asks for early access. Only the switch itself stays in both.
+ * view asks for early access. Shared topics keep that audience in the URL.
  */
 export default function Navbar() {
   const t = useTranslations("Navbar");
   const tPro = useTranslations("ProNavbar");
-  const pathname = usePathname();
-  const isPro = isProfessionalPath(pathname);
+  const { pathname, hash, isPro, homeHref } = useAudience();
+  const surfaceKey = `${pathname}:${isPro}`;
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [surface, setSurface] = useState<{ path: string; dark: boolean } | null>(null);
   const shellRef = useRef<HTMLElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const overDark = surface?.path === pathname ? surface.dark : isPro;
+  const overDark = surface?.path === surfaceKey ? surface.dark : isPro;
 
-  const consumerLinks = [
-    { href: "/#features", label: t("features") },
-    { href: "/#how-it-works", label: t("howItWorks") },
+  const links = [
+    { href: isPro ? `${PROFESSIONAL_PATH}#workspace` : "/#features", label: isPro ? tPro("workspace") : t("features") },
+    { href: `${homeHref}#how-it-works`, label: t("howItWorks") },
     { href: "/blog", label: t("blog") },
     { href: "/about", label: t("about") },
     { href: "/clinics", label: "Find clinics" },
   ];
-  // Three anchors on the professional side: the capsule also carries the
-  // switch there, and a fourth link pushes the early-access pill off the row
-  // on a 13-inch laptop.
-  const professionalLinks = [
-    { href: `${PROFESSIONAL_PATH}#workspace`, label: tPro("workspace") },
-    { href: `${PROFESSIONAL_PATH}#consent`, label: tPro("consent") },
-    { href: `${PROFESSIONAL_PATH}#faq`, label: tPro("faq") },
-    { href: "/clinics", label: "Find clinics" },
-  ];
-  const links = isPro ? professionalLinks : consumerLinks;
+  const isCurrent = (href: string) => href.includes("#")
+    ? href === `${pathname}${hash === "#shared-context" ? "#how-it-works" : hash}`
+    : pathname === href || pathname.startsWith(`${href}/`);
 
   // Observe page surfaces only. Observing the capsule or the hidden mobile
   // sheet made the header detect its own dark state and stay dark on light pages.
@@ -72,9 +64,9 @@ export default function Navbar() {
         return rect.top <= sampleY && rect.bottom > sampleY;
       });
       setSurface((previous) =>
-        previous?.path === pathname && previous.dark === dark
+        previous?.path === surfaceKey && previous.dark === dark
           ? previous
-          : { path: pathname, dark },
+          : { path: surfaceKey, dark },
       );
     };
     const onScroll = () => {
@@ -88,7 +80,7 @@ export default function Navbar() {
       window.removeEventListener("resize", onScroll);
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, [pathname, isPro]);
+  }, [surfaceKey, isPro]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -110,7 +102,7 @@ export default function Navbar() {
     const frame = requestAnimationFrame(() => {
       menuRef.current?.querySelector<HTMLElement>("a")?.focus();
     });
-    const desktop = window.matchMedia("(min-width: 768px)");
+    const desktop = window.matchMedia("(min-width: 1200px)");
     const closeOnDesktop = () => { if (desktop.matches) setIsOpen(false); };
     desktop.addEventListener("change", closeOnDesktop);
     return () => {
@@ -142,7 +134,7 @@ export default function Navbar() {
             data-scrolled={scrolled || isOpen ? "true" : "false"}
             className="nav-capsule pointer-events-auto"
           >
-            <Link href="/" className="nav-capsule__logo" aria-label="xHeal">
+            <Link href={homeHref} onClick={() => setIsOpen(false)} className="nav-capsule__logo" aria-label="xHeal">
               <Image
                 src="/images/logo.svg"
                 alt=""
@@ -153,22 +145,23 @@ export default function Navbar() {
               />
             </Link>
 
-            <AudienceSwitch />
+            <AudienceSwitch onNavigate={() => setIsOpen(false)} />
 
-            <ul className="nav-capsule__links hidden md:flex" role="list">
+            <ul className="nav-capsule__links hidden min-[1200px]:flex" role="list">
               {links.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} prefetch={false} className="nav-capsule__link t-nav">
+                  <Link href={item.href} prefetch={false} aria-current={isCurrent(item.href) ? (item.href.includes("#") ? "location" : "page") : undefined} className="nav-capsule__link t-nav">
                     {item.label}
                   </Link>
                 </li>
               ))}
             </ul>
 
-            <div className="ml-auto flex items-center gap-1.5 md:ml-1">
+            <div className="ml-auto flex items-center gap-1.5 min-[1200px]:ml-1">
               {isPro ? (
                 <Link
                   href={`${PROFESSIONAL_PATH}#early-access`}
+                  onClick={() => setIsOpen(false)}
                   className="nav-capsule__cta"
                   data-magnetic
                 >
@@ -197,7 +190,7 @@ export default function Navbar() {
               <button
                 ref={menuButtonRef}
                 type="button"
-                className="nav-capsule__menu md:hidden"
+                className="nav-capsule__menu min-[1200px]:hidden"
                 onClick={() => setIsOpen((open) => !open)}
                 aria-label={isOpen ? t("closeMenu") : t("toggleMenu")}
                 aria-expanded={isOpen}
@@ -215,7 +208,7 @@ export default function Navbar() {
         ref={menuRef}
         id="mobile-menu"
         data-surface={sheetSurface}
-        className={`nav-sheet md:hidden ${isOpen ? "is-open" : ""}`}
+        className={`nav-sheet min-[1200px]:hidden ${isOpen ? "is-open" : ""}`}
         aria-hidden={!isOpen}
         inert={!isOpen}
       >
@@ -233,6 +226,7 @@ export default function Navbar() {
                   prefetch={false}
                   onClick={() => setIsOpen(false)}
                   className="nav-sheet__link t-h3"
+                  aria-current={isCurrent(item.href) ? (item.href.includes("#") ? "location" : "page") : undefined}
                   tabIndex={isOpen ? 0 : -1}
                 >
                   {item.label}

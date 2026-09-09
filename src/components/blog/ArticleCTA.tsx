@@ -1,9 +1,8 @@
-import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { BlogCategory } from "@/types/content";
+import ArticleAudienceAction from "@/components/blog/ArticleAudienceAction";
 
-import { APP_STORE_URL } from "@/lib/site";
 const nextSteps: Partial<Record<BlogCategory, { title: string; text: string; href: string; action: string }>> = {
   "doctor-specialist-visits": { title: "Put your next appointment in context.", text: "See how a record, a wearable trend and a dated note can become a useful summary. Start with the information you already have.", href: "/specialist-ready-reports#example-summary", action: "Read the example summary" },
   "lab-results-records": { title: "Start with one report.", text: "Add a record to your health timeline, check the extracted details and keep the original source in view.", href: "/guides/advanced-features/document-upload", action: "Follow the record-upload guide" },
@@ -23,21 +22,7 @@ export default async function ArticleCTA({ category }: { category: BlogCategory 
         {step.text}
       </p>
       <Link href={step.href} className="x-link" data-marketing-action="article-next-step">{step.action} →</Link>
-      <a
-        href={APP_STORE_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        data-magnetic
-        className="mt-2"
-      >
-        <Image
-          src="/images/app-store-badge.svg"
-          alt={t("ctaAppStoreAlt")}
-          width={160}
-          height={53}
-          className="hover:opacity-90 transition-opacity"
-        />
-      </a>
+      <ArticleAudienceAction appStoreAlt={t("ctaAppStoreAlt")} />
       <Link href="/how-we-handle-data" className="t-caption text-xsecondary underline underline-offset-4">How your information and sharing choices work</Link>
     </aside>
   );

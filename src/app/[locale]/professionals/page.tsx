@@ -73,16 +73,13 @@ export default async function ProfessionalsPage({
   return (
     <>
       <JsonLd data={jsonLd} />
-      {/* `<html>` is `data-surface="light"` for the site as a whole, and an
-          overscroll bounce paints the document ground, not the page. This
-          route is dark end to end, so it repaints that ground for as long as
-          it is mounted. Server-rendered, so there is no flash. */}
-      <style>{`html[data-surface="light"]{background-color:#000e1b;}`}</style>
       <div data-surface="dark" data-nav-surface="dark" className="pro-view relative isolate bg-xbg">
         <ProHero />
         <ProBuiltFor />
         <ProBridge />
-        <ProContextWalkthrough />
+        <div id="how-it-works" className="scroll-mt-[88px]">
+          <ProContextWalkthrough />
+        </div>
         <ProStack />
         <ProAnalytics />
         <ProConsent />
