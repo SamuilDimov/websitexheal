@@ -1,4 +1,41 @@
 import { expect, test } from "@playwright/test";
+import sharp from "sharp";
+
+test("the hero starts and moves without input or an idle callback", async ({ page }) => {
+  await page.addInitScript(() => {
+    // Visible animation must start even while the browser defers background work.
+    window.requestIdleCallback = () => 0;
+    window.cancelIdleCallback = () => {};
+    for (const event of ["pointermove", "pointerdown", "keydown", "wheel"]) {
+      window.addEventListener(event, () => {
+        document.documentElement.dataset.deviceInput = "true";
+      });
+    }
+  });
+  await page.goto("/");
+  const device = page.locator("#hero [data-device]");
+  await expect(device).toHaveAttribute("data-device-ready", "true", { timeout: 15_000 });
+
+  const clip = await device.boundingBox();
+  expect(clip).not.toBeNull();
+  // Page screenshots do not scroll the device into view or send pointer input.
+  const first = await page.screenshot({ clip: clip! });
+  // Sample two different moments of the 1.8-second entrance, before pointer tilt.
+  await page.waitForTimeout(350);
+  const second = await page.screenshot({ clip: clip! });
+  const a = await sharp(first).removeAlpha().raw().toBuffer();
+  const b = await sharp(second).removeAlpha().raw().toBuffer();
+  let changedPhonePixels = 0;
+  for (let i = 0; i < a.length; i += 3) {
+    // Follow the dark phone silhouette, excluding the pale animated backdrop.
+    const darkA = Math.max(a[i], a[i + 1], a[i + 2]) < 100;
+    const darkB = Math.max(b[i], b[i + 1], b[i + 2]) < 100;
+    if (darkA !== darkB) changedPhonePixels++;
+  }
+  expect(changedPhonePixels).toBeGreaterThan(100);
+  await expect(page.locator("html")).not.toHaveAttribute("data-device-input", "true");
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+});
 
 test("the hero hands off to the animated phone without overlapping the still", async ({ page }) => {
   await page.goto("/");

@@ -92,6 +92,13 @@ export default function DeviceCanvas({
         return;
       }
       if (activated || !intersecting || document.visibilityState !== "visible") return;
+      // The above-the-fold entrance is foreground work. Waiting for a timer
+      // and then an idle slot leaves the still on screen while the user waits
+      // for the phone to move. Start loading as soon as the hero is visible.
+      if (priority) {
+        activate();
+        return;
+      }
       timer = window.setTimeout(() => {
         timer = 0;
         if ("requestIdleCallback" in window) {
@@ -99,7 +106,7 @@ export default function DeviceCanvas({
         } else {
           activate();
         }
-      }, priority ? 1800 : 250);
+      }, 250);
     };
     const observer = new IntersectionObserver(([entry]) => {
       intersecting = entry.isIntersecting;

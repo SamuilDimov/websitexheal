@@ -77,22 +77,9 @@ export const ENTRANCES = {
   flip: {
     from: { y: -1.15, rot: [6 * R, -360 * R, -8 * R] },
     to: { y: 0, rot: [0, 0, 0] },
-    /**
-     * 2.8 s was the frame sequence's length, 1.4x the render's own 2 s, given
-     * room because the flip is the hero moment. As a live model it starts
-     * after a lazy chunk, a GLB and a texture have landed, so the visitor has
-     * already been waiting about a second and a half before the first frame —
-     * the animation is not the whole wait, it is the tail of it.
-     */
+    // Play as soon as the model is prepared, without another still-image hold.
     duration: 1.8,
-    /**
-     * The frame sequence waited 0.35 s so the flip did not start during
-     * hydration. The model is lazy-loaded, so by the time it can play the
-     * page has long settled and that beat is only an empty slot — the phone
-     * starts below the frame, so every millisecond of it is a hole where the
-     * hero's phone should be.
-     */
-    delay: 0.1,
+    delay: 0,
     ease: "power2.out",
     /** Scroll-scrubbed exit, hero only. */
     exit: { y: -1.45, rot: [-6 * R, 52 * R, 5 * R] },
@@ -320,7 +307,6 @@ export default function DeviceModel({
     let height = 15.7;
     /** The dimension the camera frames, which is not always that height. */
     let fitSpan = 15.7;
-    let raf = 0;
     let needsRender = true;
     const owned: Array<{ dispose: () => void }> = [];
 
@@ -400,7 +386,6 @@ export default function DeviceModel({
       const ny = (event.clientY / (window.innerHeight || 1)) * 2 - 1;
       aimYaw = nx * tilt * R;
       aimPitch = -ny * tilt * 0.66 * R;
-      wake();
     };
 
     /**
@@ -424,6 +409,8 @@ export default function DeviceModel({
       renderer.render(scene, camera);
       needsRender = false;
     };
+    // Run after GSAP updates the pose, on the same clock as the entrance.
+    // Pointer events only change the aim; they never start the render loop.
     const tick = () => {
       if (disposed) return;
       // Ease the pointer tilt here rather than in the pointer handler, so the
@@ -437,10 +424,6 @@ export default function DeviceModel({
         place();
       }
       if (needsRender) renderFrame();
-      raf = requestAnimationFrame(tick);
-    };
-    const wake = () => {
-      if (!raf && !disposed) raf = requestAnimationFrame(tick);
     };
 
     const observer = new ResizeObserver(resize);
@@ -571,16 +554,20 @@ export default function DeviceModel({
         fitSpan = fitBy === "width" ? box.max.x - box.min.x : height;
 
         resize();
-        // The first painted frame has to be wherever the entrance starts, not
-        // the resting pose. Painting at rest and then jumping to the start
-        // pose showed the finished phone for a frame, blanked it, and only
-        // then played the entrance — a flash on every refresh, and the flip's
-        // 0.35 s lead-in made the gap long enough to read as a bug.
+        // Prepare shaders, geometry and textures while the poster still owns
+        // the visible layer. Starting below the canvas skipped this work until
+        // the phone entered view, stalling the first frames of the animation.
+        setPose(config.to, config.to, 0);
+        renderer.compile(scene, camera);
+        renderFrame();
+
+        // Reset to the opening pose before revealing the live layer so the
+        // preparation frame can never flash ahead of the entrance.
         const opening = reduced ? config.to : config.from;
         setPose(opening, config.to, 0);
         onScroll();
         renderFrame();
-        raf = requestAnimationFrame(tick);
+        gsap.ticker.add(tick);
 
         if (reduced) {
           onReady?.(true);
@@ -651,7 +638,7 @@ export default function DeviceModel({
     return () => {
       disposed = true;
       swapRef.current = null;
-      if (raf) cancelAnimationFrame(raf);
+      gsap.ticker.remove(tick);
       observer.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointermove", onPointer);
