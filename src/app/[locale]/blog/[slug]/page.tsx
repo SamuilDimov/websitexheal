@@ -93,7 +93,7 @@ export default async function BlogPostPage({
         dateModified: new Date(post.lastUpdated || post.publishAt || post.date).toISOString(),
         author: post.author.name === "xHeal Team" ? { "@id": organizationId } : {
           "@type": "Person", name: post.author.name,
-          ...(post.author.name === "Trifon Getsov" ? { url: absoluteUrl("/team/trifon-getsov") } : {}),
+          ...(post.author.name === "Trifon Getsov" ? { "@id": absoluteUrl("/team/trifon-getsov#person"), url: absoluteUrl("/team/trifon-getsov") } : {}),
         },
         publisher: { "@id": organizationId },
       }} />

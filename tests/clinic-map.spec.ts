@@ -66,7 +66,7 @@ test("filters expose available services and recover from a connected-only empty 
   await services.selectOption("Health screening");
   await page.getByLabel("xHeal-connected", { exact: true }).check();
   await expect(page.getByRole("heading", { name: "No listings match this search." })).toBeVisible();
-  await page.getByRole("button", { name: "Include providers without an xHeal connection" }).click();
+  await page.getByRole("button", { name: "Show all matching providers" }).click();
   await expect(page.locator(".clinic-result")).toHaveCount(1);
   await expect(services).toHaveValue("Health screening");
   await page.getByLabel("Country", { exact: true }).selectOption("united-kingdom");

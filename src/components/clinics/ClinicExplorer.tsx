@@ -12,7 +12,7 @@ const ClinicMap = dynamic(() => import("@/components/clinics/ClinicMap"), { ssr:
 type Filters = { query: string; country: string; type: string; service: string; connected: boolean; bounds: Bounds | null; selected: string };
 const EMPTY: Filters = { query: "", country: "", type: "", service: "", connected: false, bounds: null, selected: "" };
 
-export default function ClinicExplorer({ initial, regions, total, services, defaultCountry = "", defaultQuery = "", connectedOnly = false }: { initial: ClinicSummary[]; regions: ClinicRegion[]; total: number; services: string[]; defaultCountry?: string; defaultQuery?: string; connectedOnly?: boolean }) {
+export default function ClinicExplorer({ initial, regions, services, defaultCountry = "", defaultQuery = "", connectedOnly = false }: { initial: ClinicSummary[]; regions: ClinicRegion[]; services: string[]; defaultCountry?: string; defaultQuery?: string; connectedOnly?: boolean }) {
   const defaults = useMemo(() => ({ ...EMPTY, country: defaultCountry, query: defaultQuery, connected: connectedOnly }), [defaultCountry, defaultQuery, connectedOnly]);
   const [filters, setFilters] = useState<Filters>(defaults);
   const [query, setQuery] = useState(defaultQuery);
@@ -160,7 +160,7 @@ export default function ClinicExplorer({ initial, regions, total, services, defa
       </div>
     </form>
     <div className="clinic-result-bar">
-      <p role="status" aria-live="polite">{loading ? "Updating results…" : `${results.length} ${filters.bounds ? "in this area" : "matching"} · ${connectedCount} connected · ${total} in catalogue`}</p>
+      <p role="status" aria-live="polite">{loading ? "Updating results…" : `${results.length} ${filters.bounds ? "providers in this area" : "matching providers"} · ${connectedCount} xHeal-connected`}</p>
       <div className="clinic-view-switch" role="group" aria-label="Results view">
         <button type="button" aria-pressed={!mapVisible} onClick={() => setMapVisible(false)}><List size={16} /> List</button>
         <button type="button" aria-pressed={mapVisible} onClick={() => { setMapVisible(true); setMapEnabled(true); }}><MapIcon size={16} /> Map</button>
@@ -171,7 +171,7 @@ export default function ClinicExplorer({ initial, regions, total, services, defa
     <div className="clinic-workspace" data-view={mapVisible ? "map" : "list"}>
       <div className="clinic-results" aria-label="Provider results" aria-busy={loading}>
         <p className="t-caption text-xsecondary px-5 pt-4">Alphabetical within your filters. A connection is not a quality ranking.</p>
-        {!results.length && !loading && <div className="clinic-empty"><MapPin size={32} aria-hidden="true" /><h2 className="t-h4">No listings match this search.</h2><p className="t-body2 text-xsecondary">{filters.connected ? "There are no confirmed xHeal connections matching these filters. You can still contact listed providers directly." : "Try a wider area or fewer filters. Our initial selection does not cover every provider."}</p>{filters.connected && <button type="button" className="x-link" onClick={() => update({ connected: false })}>Include providers without an xHeal connection</button>}{filters.bounds && <button type="button" className="x-link" onClick={() => update({ bounds: null })}>Remove the area boundary</button>}<button type="button" className="x-btn x-btn--primary" onClick={reset}>Clear filters & widen area</button><Link href="/clinics/submit">Suggest a provider →</Link></div>}
+        {!results.length && !loading && <div className="clinic-empty"><MapPin size={32} aria-hidden="true" /><h2 className="t-h4">No listings match this search.</h2><p className="t-body2 text-xsecondary">{filters.connected ? "There are no confirmed xHeal connections matching these filters. You can still contact listed providers directly." : "Try a wider area or fewer filters. Our initial selection does not cover every provider."}</p>{filters.connected && <button type="button" className="x-link" onClick={() => update({ connected: false })}>Show all matching providers</button>}{filters.bounds && <button type="button" className="x-link" onClick={() => update({ bounds: null })}>Remove the area boundary</button>}<button type="button" className="x-btn x-btn--primary" onClick={reset}>Clear filters & widen area</button><Link href="/clinics/submit">Suggest a provider →</Link></div>}
         <ul>{results.slice(0, visibleCount).map((clinic) => <li key={clinic.id} className="clinic-result" data-clinic-slug={clinic.slug} data-selected={clinic.slug === filters.selected}>
           <p className="t-data text-xsecondary">{clinicTypes[clinic.type]} · {clinic.city}</p>
           <h2 className="t-h4 mt-2"><Link href={clinicPath(clinic)} prefetch={false}>{clinic.name}</Link></h2>
@@ -193,7 +193,7 @@ export default function ClinicExplorer({ initial, regions, total, services, defa
         <button type="button" className="clinic-preview-close" onClick={closePreview} aria-label="Close preview"><X size={20} /></button>
         <p className="t-data text-xsecondary">{selected.city}, {selected.country}</p><h2 className="t-h3 mt-2 pr-8">{selected.name}</h2>
         <div className="mt-3"><ClinicStatus clinic={selected} /></div><p className="t-body3 text-xsecondary mt-4">{selected.summary}</p>
-        <Link href={clinicPath(selected)} prefetch={false} className="x-btn x-btn--primary mt-5">Full profile & contact <ArrowUpRight size={17} /></Link>
+        <Link href={clinicPath(selected)} prefetch={false} className="x-btn x-btn--primary mt-5">View services and contact details <ArrowUpRight size={17} /></Link>
       </aside>}
     </div>
     <noscript><p className="clinic-notice">Browse the profiles below or choose a country from the links beneath the directory. Interactive search and the map use JavaScript.</p></noscript>

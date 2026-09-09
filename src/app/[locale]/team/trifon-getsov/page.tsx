@@ -3,7 +3,9 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getBlogPosts } from "@/data/blog-posts";
-import { buildMetadata } from "@/lib/site";
+import { absoluteUrl, buildMetadata } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { organizationId, websiteId } from "@/lib/structured-data";
 
 import PageHeader from "@/components/ui/PageHeader";
 export async function generateMetadata({
@@ -51,6 +53,24 @@ export default async function TrifonBioPage({
 
   return (
     <>
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "@id": absoluteUrl("/team/trifon-getsov#profile"),
+        url: absoluteUrl("/team/trifon-getsov"),
+        name: t("name"),
+        isPartOf: { "@id": websiteId },
+        mainEntity: {
+          "@type": "Person",
+          "@id": absoluteUrl("/team/trifon-getsov#person"),
+          name: t("name"),
+          url: absoluteUrl("/team/trifon-getsov"),
+          image: absoluteUrl("/images/trifon.png"),
+          jobTitle: "CEO & Co-founder",
+          description: t("aboutParagraph1"),
+          worksFor: { "@id": organizationId },
+        },
+      }} />
       <PageHeader title={t("name")} lead={t("role")}>
         <Image
           src="/images/trifon.png"

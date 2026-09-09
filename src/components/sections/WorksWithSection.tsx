@@ -1,10 +1,10 @@
 import { useTranslations } from "next-intl";
-import Icon from "@/components/ui/Icon";
+import Image from "next/image";
+import { Camera, FilePlus2, NotebookPen } from "lucide-react";
 
 /**
  * Works-with strip: where the data comes from. Sits directly under the hero
- * (Bevel's pattern). Monochrome marks, one line of copy, hairlines above and
- * below, no marquee.
+ * Original brand artwork and consistent source tiles, with balanced rows.
  */
 export default function WorksWithSection() {
   const t = useTranslations("Integrations");
@@ -23,20 +23,22 @@ export default function WorksWithSection() {
       aria-labelledby="works-with-heading"
       className="border-y x-hairline bg-xbg"
     >
-      <div className="x-container flex flex-col gap-5 py-8 md:flex-row md:items-center md:gap-10 md:py-7">
-        <div className="flex flex-col gap-1 md:min-w-[220px]">
+      <div className="x-container flex flex-col gap-5 py-8 lg:flex-row lg:items-center lg:gap-10 lg:py-7">
+        <div className="lg:w-[220px] lg:shrink-0">
           <h2 id="works-with-heading" className="t-body2 text-xsecondary">
             {t("importText")}
           </h2>
         </div>
         <ul
           role="list"
-          className="grid grid-cols-2 gap-x-6 gap-y-3 text-xsecondary sm:grid-cols-3 md:flex md:flex-wrap md:items-center md:gap-x-8"
+          className="grid min-w-0 flex-1 grid-cols-2 gap-x-4 gap-y-4 sm:grid-cols-3 sm:gap-x-6"
         >
           {sources.map((source) => (
-            <li key={source.icon} className="flex items-center gap-2.5">
-              <SourceMark kind={source.icon} />
-              <span className="text-[15px] font-medium text-xprimary">
+            <li key={source.icon} className="flex min-w-0 items-center gap-3">
+              <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-xborder-subtle bg-white shadow-[0_1px_2px_rgba(20,24,45,0.04)]">
+                <SourceMark kind={source.icon} />
+              </span>
+              <span className="min-w-0 text-[15px] leading-5 font-medium text-xprimary">
                 {source.label}
               </span>
             </li>
@@ -59,8 +61,8 @@ function SourceMark({
     | "manual_logs";
 }) {
   const common = {
-    width: 20,
-    height: 20,
+    width: 24,
+    height: 24,
     viewBox: "0 0 24 24",
     fill: "none",
     stroke: "currentColor",
@@ -68,40 +70,30 @@ function SourceMark({
     strokeLinecap: "round" as const,
     strokeLinejoin: "round" as const,
     "aria-hidden": true,
-    className: "text-xtertiary",
+    className: "text-xsecondary",
   };
   switch (kind) {
     case "apple_health":
       return (
-        <svg {...common}>
-          <path d="M19.5 12.6 12 20l-7.5-7.4A4.6 4.6 0 0 1 12 6.3a4.6 4.6 0 0 1 7.5 6.3Z" />
-        </svg>
+        <Image src="/images/integrations/apple-health.png" alt="" width={34} height={34} />
       );
     case "apple_watch":
       return (
-        <svg {...common}>
-          <rect x="6" y="6" width="12" height="12" rx="3" />
-          <path d="M9 6V3.5h6V6M9 18v2.5h6V18" />
+        <svg {...common} className="text-xprimary">
+          <path d="m8 6 .7-4h6.6l.7 4M8 18l.7 4h6.6l.7-4" fill="currentColor" stroke="none" />
+          <rect x="5.5" y="5" width="13" height="14" rx="4" />
+          <path d="M20 9v3M12 8v4l2 1.5" />
         </svg>
       );
     case "my_chart":
       return (
-        <svg {...common}>
-          <rect x="3" y="3" width="18" height="18" rx="3" />
-          <path d="M8 16v-3M12 16V8M16 16v-5" />
-        </svg>
+        <Image src="/images/integrations/mychart.png" alt="" width={26} height={26} className="object-contain" />
       );
     case "lab_pdf":
-      return <Icon name="description" size={20} className="text-xtertiary" />;
+      return <FilePlus2 size={23} strokeWidth={1.75} className="text-xbrand" />;
     case "photos":
-      return (
-        <svg {...common}>
-          <rect x="3" y="5" width="18" height="14" rx="3" />
-          <circle cx="12" cy="12" r="3.2" />
-          <path d="M8 5l1-2h6l1 2" />
-        </svg>
-      );
+      return <Camera size={23} strokeWidth={1.75} className="text-xsecondary" />;
     case "manual_logs":
-      return <Icon name="edit_note" size={20} className="text-xtertiary" />;
+      return <NotebookPen size={23} strokeWidth={1.75} className="text-xbrand" />;
   }
 }

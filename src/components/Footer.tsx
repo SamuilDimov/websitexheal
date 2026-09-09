@@ -8,6 +8,7 @@ import { isProfessionalPath, PROFESSIONAL_PATH } from "@/lib/audience";
 import { useAudience } from "@/components/AudienceProvider";
 import { APP_STORE_URL } from "@/lib/site";
 import LeadForm from "@/components/LeadForm";
+import { featureMeta } from "@/data/cross-links";
 
 /**
  * Closing chapter and footer (redesign phase 2).
@@ -22,12 +23,13 @@ import LeadForm from "@/components/LeadForm";
  */
 export default function Footer() {
   const { pathname, isPro } = useAudience();
+  const hasFeatureClosing = Object.hasOwn(featureMeta, pathname.replace(/^\//, "").replace(/\/$/, ""));
 
   return (
     <div data-surface="dark" data-nav-surface="dark" data-marketing-surface="footer" className="relative z-[1] bg-xbg text-xprimary">
       {isPro
         ? !isProfessionalPath(pathname) && <PracticeClosing />
-        : !pathname.startsWith("/clinics") && <ClosingSection />}
+        : !pathname.startsWith("/clinics") && !hasFeatureClosing && <ClosingSection />}
       <SiteFooter />
     </div>
   );

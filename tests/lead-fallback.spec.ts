@@ -4,11 +4,11 @@ test("an unconfigured request opens an explicit email draft without recording ac
   await page.goto("/clinics/submit?listing=holosophy-london");
   const form = page.getByRole("form", { name: "Send listing request" });
   // Configured deployment builds exercise the receipt path in test:forms.
-  test.skip(await form.getByRole("button", { name: "Email your request" }).count() === 0, "This build has a configured form destination.");
+  test.skip(await form.getByRole("button", { name: "Email listing request" }).count() === 0, "This build has a configured form destination.");
   await form.getByLabel("Email", { exact: true }).fill("test@example.com");
   await form.getByRole("textbox", { name: "Your request" }).fill("Please correct this profile.");
   await form.getByRole("checkbox").check();
-  await form.getByRole("button", { name: "Email your request" }).click();
+  await form.getByRole("button", { name: "Email listing request" }).click();
   await expect(form.getByRole("status")).toContainText("Your request has not been sent by this website.");
   const draft = await form.getByRole("link", { name: "Open the email draft" }).getAttribute("href");
   expect(decodeURIComponent(draft!)).toContain("Listing: holosophy-london");

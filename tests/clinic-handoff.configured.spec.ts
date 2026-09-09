@@ -21,7 +21,7 @@ test("the confirmed recipient opens separately and explains signed-out continuat
   const popup = await popupPromise;
   await expect(popup).toHaveURL("https://app.example.test/marketplace/provider-fixture");
   await expect(page).toHaveURL(/\/validation-handoff$/);
-  await expect(panel.getByRole("status")).toContainText("If you needed to sign in, return here and open the same clinic again.");
+  await expect(panel.getByRole("status")).toContainText("If sign-in takes you away from this provider, return here and select “Continue in xHeal” again.");
   expect(await page.evaluate(() => (window as unknown as { marketingEvents: unknown[] }).marketingEvents)).toEqual([{ event: "clinic_action_clicked", listing_slug: "connected-fixture", action: "sharing" }]);
   await popup.close();
 });

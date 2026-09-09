@@ -10,5 +10,5 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 }
 export default async function ClinicsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params; setRequestLocale(locale);
-  return <ClinicDirectory title={title} lead={description} />;
+  return <ClinicDirectory title={title} lead="Compare locations and published services, then contact a provider directly. Profiles also show whether you can continue to xHeal’s health-sharing flow." />;
 }

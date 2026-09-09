@@ -14,9 +14,9 @@ import {
 import GuidesSidebar from "@/components/guides/GuidesSidebar";
 import GuideBreadcrumb from "@/components/guides/GuideBreadcrumb";
 import GuideNav from "@/components/guides/GuideNav";
-import { buildMetadata } from "@/lib/site";
+import { absoluteUrl, buildMetadata } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbs } from "@/lib/structured-data";
+import { appId, breadcrumbs, organizationId, websiteId } from "@/lib/structured-data";
 
 import Icon from "@/components/ui/Icon";
 // Generate static params for all guides. Slugs are locale-invariant, so the
@@ -75,6 +75,21 @@ export default async function GuidePage({
 
   return (
     <div className="bg-xbg min-h-screen">
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "@id": absoluteUrl(`/guides/${category}/${slug}#article`),
+        url: absoluteUrl(`/guides/${category}/${slug}`),
+        mainEntityOfPage: absoluteUrl(`/guides/${category}/${slug}`),
+        headline: guide.title,
+        description: guide.description,
+        inLanguage: locale,
+        author: { "@id": organizationId },
+        publisher: { "@id": organizationId },
+        isPartOf: { "@id": websiteId },
+        about: { "@id": appId },
+        ...(guide.updatedAt ? { dateModified: guide.updatedAt } : {}),
+      }} />
       <JsonLd data={breadcrumbs([{ name: "Guides", path: "/guides" }, { name: guide.title, path: `/guides/${category}/${slug}` }])} />
       {/* Spacer for fixed navbar */}
       <div className="h-[64px]" />

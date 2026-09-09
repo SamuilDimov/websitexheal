@@ -1,104 +1,34 @@
-import { useTranslations } from "next-intl";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 
-/**
- * Where the health context comes from.
- *
- * Three approaches, three categories — not three named vendors. The claim
- * being made is about xHeal's own row; the other two describe what a booking
- * tool and a practice suite are, which is not a criticism of either.
- *
- * A real table on desktop, a stack of cards under it, because a four-column
- * table on a phone is a scroll bar with opinions.
- */
+const steps = [
+  { title: "Client adds information", text: "Records, wearable trends and notes in the xHeal app form the health picture available to share." },
+  { title: "Client chooses whether to share", text: "Access to health context follows the appointment sharing choice. Public clinic discovery does not grant access." },
+  { title: "Practice reviews the available context", text: "Review the shared information for the visit. Continue using your clinical record system for clinical documentation." },
+];
+
 export default function ProCompare() {
-  const t = useTranslations("Pro");
-
-  const columns = [
-    t("compareColSetup"),
-    t("compareColContext"),
-    t("compareColAfter"),
-  ];
-  const rows = [1, 2, 3].map((n) => ({
-    path: t(`compareRow${n}Path`),
-    cells: [
-      t(`compareRow${n}Setup`),
-      t(`compareRow${n}Context`),
-      t(`compareRow${n}After`),
-    ],
-    ours: n === 3,
-  }));
-
   return (
     <section aria-labelledby="pro-compare-heading" className="bg-xbg-2">
       <div className="x-container x-section flex flex-col gap-12 md:gap-14">
         <ScrollReveal>
           <div className="flex flex-col gap-4">
-            <p className="t-eyebrow text-xtertiary">{t("compareEyebrow")}</p>
-            <h2
-              id="pro-compare-heading"
-              className="t-display2 text-xprimary max-w-[18ch]"
-            >
-              {t("compareHeading")}
-            </h2>
-            <p className="t-lead text-xsecondary max-w-[52ch]">
-              {t("compareLead")}
-            </p>
+            <p className="t-eyebrow text-xtertiary">From information to shared context</p>
+            <h2 id="pro-compare-heading" className="t-display2 text-xprimary max-w-[22ch]">Where the health context comes from.</h2>
+            <p className="t-lead text-xsecondary max-w-[52ch]">Start with the information your client chooses to add, then review what they choose to share for the appointment.</p>
           </div>
         </ScrollReveal>
-
-        <ScrollReveal>
-          <table className="pro-table hidden md:table">
-            <thead>
-              <tr>
-                <th scope="col" className="t-data">
-                  {t("compareColPath")}
-                </th>
-                {columns.map((column) => (
-                  <th key={column} scope="col" className="t-data">
-                    {column}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row) => (
-                <tr key={row.path} data-ours={row.ours ? "true" : "false"}>
-                  <th scope="row" className="t-h5 text-xprimary">
-                    {row.path}
-                  </th>
-                  {row.cells.map((cell, index) => (
-                    <td key={index} className="t-body2 text-xsecondary">
-                      {cell}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </ScrollReveal>
-
-        <ul role="list" className="flex flex-col gap-4 md:hidden">
-          {rows.map((row, index) => (
-            <li key={row.path}>
+        <ol role="list" className="grid gap-5 md:grid-cols-3">
+          {steps.map((step, index) => (
+            <li key={step.title}>
               <ScrollReveal delay={index * 70}>
-                <div className="pro-compare-card" data-ours={row.ours ? "true" : "false"}>
-                  <p className="t-h5 text-xprimary">{row.path}</p>
-                  <dl className="mt-4 flex flex-col gap-3">
-                    {row.cells.map((cell, cellIndex) => (
-                      <div key={cellIndex} className="flex flex-col gap-1">
-                        <dt className="t-data text-xtertiary">
-                          {columns[cellIndex]}
-                        </dt>
-                        <dd className="t-body2 text-xsecondary">{cell}</dd>
-                      </div>
-                    ))}
-                  </dl>
+                <div className="pro-compare-card">
+                  <h3 className="t-h4 text-xprimary">{step.title}</h3>
+                  <p className="t-body2 text-xsecondary mt-4">{step.text}</p>
                 </div>
               </ScrollReveal>
             </li>
           ))}
-        </ul>
+        </ol>
       </div>
     </section>
   );

@@ -9,6 +9,7 @@ import { clinicPath, clinicTypes, isConnected, type Clinic, type ClinicRegion } 
 
 export default function ClinicDirectory({ title, lead, path = "/clinics", clinics = getClinics(), country = "", city = "", connectedOnly = false }: { title: string; lead: string; path?: string; clinics?: Clinic[]; country?: string; city?: string; connectedOnly?: boolean }) {
   const services = [...new Set(getClinics().flatMap((c) => c.services))].sort();
+  const place = city || getCountries().find((entry) => entry.slug === country)?.name;
   const reviewed = new Date(`${index.updatedAt}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   const trail = [{ name: "Home", path: "/" }, { name: "Clinic map", path: "/clinics" }, ...(path !== "/clinics" ? [{ name: city || (country ? clinics[0]?.country : "Connected providers") || title, path }] : [])];
   return <>
@@ -21,15 +22,15 @@ export default function ClinicDirectory({ title, lead, path = "/clinics", clinic
       <p className="t-eyebrow text-xsecondary">The xHeal clinic map</p>
       <h1 className="t-display2 max-w-[26ch] mt-3">{title}</h1>
       <p className="t-lead text-xsecondary max-w-[70ch] mt-4">{lead}</p>
-      <p className="t-caption text-xsecondary mt-4">{index.total} researched locations across {index.regions.length} countries. An initial selection, not a complete directory. Sources checked {reviewed} (UTC).</p>
+      <p className="t-caption text-xsecondary mt-4">{place && <>{clinics.length} listed {clinics.length === 1 ? "location" : "locations"} in {place}. </>}The full directory contains {index.total} researched locations across {index.regions.length} countries. An initial selection, not a complete directory. Sources checked {reviewed} (UTC).</p>
     </header>
-    <ClinicExplorer initial={clinics.slice(0, 24).map(summaryOf)} regions={index.regions as ClinicRegion[]} total={index.total} services={services} defaultCountry={country} defaultQuery={city} connectedOnly={connectedOnly} />
+    <ClinicExplorer initial={clinics.slice(0, 24).map(summaryOf)} regions={index.regions as ClinicRegion[]} services={services} defaultCountry={country} defaultQuery={city} connectedOnly={connectedOnly} />
     <div className="x-container pb-24">
       <div className="grid gap-10 md:grid-cols-2">
         <section><h2 className="t-h3">Explore by place</h2><div className="flex flex-wrap gap-x-6 gap-y-3 mt-5">{getCountries().map((c) => <Link key={c.slug} href={`/clinics/${c.slug}`} prefetch={false} className="x-link">{c.name} ({c.clinics.length})</Link>)}</div>
           <div className="flex flex-wrap gap-x-6 gap-y-3 mt-5">{getCities().map((c) => <Link key={`${c.country}/${c.slug}`} href={`/clinics/${c.country}/${c.slug}`} prefetch={false} className="x-link">{c.name}</Link>)}</div>
         </section>
-        <section><h2 className="t-h3">A useful next step for every listing.</h2><p className="t-body2 text-xsecondary mt-4">Contact any listed provider directly. Where a clinic is xHeal-connected, its profile also offers a route into the existing app sharing flow. Integration status is separate from credentials and clinical quality.</p><div className="flex flex-wrap gap-5 mt-5"><Link href="/clinics/connected" className="x-link">About connected providers →</Link><Link href="/clinics/submit" className="x-link">List or connect a practice →</Link><Link href="/clinics/methodology" className="x-link">How listings are researched →</Link></div></section>
+        <section><h2 className="t-h3">Contact a provider. Share through xHeal where available.</h2><p className="t-body2 text-xsecondary mt-4">Contact any listed provider directly. At an xHeal-connected clinic, continue in xHeal to review the appointment and sharing choice. A connection is separate from credentials and clinical quality.</p><div className="flex flex-wrap gap-5 mt-5"><Link href="/clinics/connected" className="x-link">About connected providers →</Link><Link href="/clinics/submit" className="x-link">Ask about listing or connecting a practice →</Link><Link href="/clinics/methodology" className="x-link">How listings are researched →</Link></div></section>
       </div>
       {country === "united-kingdom" && !city && <section className="border-t border-xborder mt-12 pt-10 rich-text max-w-[850px]">
         <h2>Choosing a longevity service in the UK</h2>

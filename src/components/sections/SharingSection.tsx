@@ -10,7 +10,7 @@ export default function SharingSection() {
       <ol role="list" className="mt-10 grid gap-5 md:grid-cols-3">
         {[
           { icon: FileText, title: "Start with what you have", text: "Add a report or connect Apple Health. Build your timeline as more information becomes available." },
-          { icon: MapPin, title: "Find a relevant provider", text: "Explore locations and services on the map. Each profile tells you whether the provider is connected to xHeal." },
+          { icon: MapPin, title: "Find a provider if you need one", text: "Already have a care team? Prepare a report for your visit. Looking for someone new? Explore services and locations on the clinic map." },
           { icon: Share2, title: "Decide whether to share", text: "Review the recipient and sharing choice in xHeal before confirming. Discovering a clinic does not give it access to your health data." },
         ].map((step) => <li key={step.title} className="x-card p-7">
           <step.icon className="text-xbrand mb-5" size={24} aria-hidden="true" />

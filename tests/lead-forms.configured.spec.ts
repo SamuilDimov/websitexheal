@@ -51,7 +51,7 @@ test("a malformed professional receipt preserves values and retry can succeed", 
   await expect(form.getByLabel("Practice or business name")).toHaveValue("Test Practice");
   expect(await page.evaluate(() => (window as unknown as { marketingEvents: unknown[] }).marketingEvents)).toEqual([]);
   await form.getByRole("button", { name: "Request early access" }).click();
-  await expect(page.getByText("Thank you — your request has been received.", { exact: false })).toBeVisible();
+  await expect(page.getByText("Your early-access request was received.", { exact: true })).toBeVisible();
   expect(requests).toBe(2);
 });
 
@@ -77,7 +77,7 @@ test("clinic requests retain the listing, recover after timeout and omit form da
   await expect(form.getByRole("alert")).toContainText("We couldn’t confirm receipt");
   await expect(form.getByRole("textbox", { name: "Your request" })).toHaveValue("Please correct the business hours.");
   await form.getByRole("button", { name: "Send listing request" }).click();
-  await expect(page.getByText("Thank you — your request has been received.", { exact: false })).toBeVisible();
+  await expect(page.getByText("Your listing request was received.", { exact: true })).toBeVisible();
   expect(message).toBe("Listing: holosophy-london\nRequester: Member / visitor\nRequest: correction\nPlease correct the business hours.");
   expect(await page.evaluate(() => (window as unknown as { marketingEvents: unknown[] }).marketingEvents)).toEqual([{ event: "lead_request_accepted", form_type: "clinic" }]);
 });
@@ -90,7 +90,7 @@ test("a practice representative can request profile confirmation using the exist
   });
   await page.goto("/clinics/submit?listing=holosophy-london");
   const form = page.getByRole("form", { name: "Send listing request" });
-  await expect(form.getByRole("option", { name: "Confirm a practice profile" })).toHaveCount(0);
+  await expect(form.getByRole("option", { name: "Request profile ownership verification" })).toHaveCount(0);
   await form.getByRole("radio", { name: "A practice representative" }).check();
   await form.getByRole("combobox").selectOption("claim");
   await form.getByLabel("Practice or business name").fill("Test Practice");
@@ -98,7 +98,7 @@ test("a practice representative can request profile confirmation using the exist
   await form.getByLabel("Your request", { exact: true }).fill("Please review our public profile.");
   await form.getByRole("checkbox").check();
   await form.getByRole("button", { name: "Send listing request" }).click();
-  await expect(page.getByText("Thank you — your request has been received.", { exact: false })).toBeVisible();
+  await expect(page.getByText("Your listing request was received.", { exact: true })).toBeVisible();
   expect(fields.find((field) => field.name === "message")?.value).toBe("Listing: holosophy-london\nRequester: Practice representative\nRequest: claim\nPlease review our public profile.");
   expect(fields.map((field) => field.name).sort()).toEqual(["company", "email", "message"]);
 });
