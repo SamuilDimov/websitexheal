@@ -1,5 +1,9 @@
 # xHeal Website AWS Deployment
 
+Newsletter backend/release extension: see [newsletter-deployment.md](newsletter-deployment.md).
+The newsletter Lambda is deployed and checked before the static website upload;
+HubSpot remains the newsletter sender.
+
 This runbook moves `xheal.ai` from Netlify to CloudFront while keeping the
 authoritative Route 53 zone in its current AWS account.
 

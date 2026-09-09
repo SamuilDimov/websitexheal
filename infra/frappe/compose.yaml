@@ -1,0 +1,59 @@
+name: xheal-newsletter-local
+x-app: &app
+  platform: linux/amd64
+  image: xheal-newsletter-frappe:local
+  build:
+    context: .
+  volumes:
+    - sites:/home/frappe/frappe-bench/sites
+    - ./local:/opt/xheal-local:ro
+  environment:
+    FRAPPE_SITE_NAME_HEADER: newsletter.localhost
+  depends_on:
+    db:
+      condition: service_healthy
+    redis:
+      condition: service_started
+services:
+  db:
+    image: mariadb:10.6
+    environment:
+      MARIADB_ROOT_PASSWORD: local-newsletter-only
+    command: [--character-set-server=utf8mb4, --collation-server=utf8mb4_unicode_ci]
+    volumes:
+      - db:/var/lib/mysql
+    healthcheck:
+      test: [CMD, healthcheck.sh, --connect, --innodb_initialized]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+  mailpit:
+    image: axllent/mailpit:v1.29
+    ports:
+      - "127.0.0.1:8025:8025"
+  setup:
+    <<: *app
+    command: [env/bin/python, /opt/xheal-local/setup.py]
+  backend:
+    <<: *app
+    command: [env/bin/gunicorn, --bind, "0.0.0.0:8000", --workers, "2", --timeout, "120", frappe.app:application]
+  frontend:
+    <<: *app
+    command: [nginx-entrypoint.sh]
+    ports:
+      - "127.0.0.1:8085:8080"
+    environment:
+      BACKEND: backend:8000
+      SOCKETIO: backend:8000
+      FRAPPE_SITE_NAME_HEADER: newsletter.localhost
+  scheduler:
+    <<: *app
+    command: [bench, schedule]
+  worker:
+    <<: *app
+    command: [bench, worker, --queue, short,default,long]
+volumes:
+  sites:
+  db:

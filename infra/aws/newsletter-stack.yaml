@@ -1,0 +1,139 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: xHeal newsletter HubSpot adapter (existing CloudFront API Gateway origin)
+Parameters:
+  ApiId:
+    Type: String
+    Default: 7lykqeemra
+  CodeBucket:
+    Type: String
+    Description: Private deployment-artifact bucket, not the website's public delivery origin
+  CodeKey:
+    Type: String
+    Description: Immutable Lambda zip key (include artifact hash)
+  OriginTokenSecretArn:
+    Type: String
+    Description: Secrets Manager secret with originToken equal to the existing CloudFront X-Xheal-Origin-Token header
+Resources:
+  Ledger:
+    Type: AWS::DynamoDB::Table
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      TableName: xheal-newsletter-submissions
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: pk
+          AttributeType: S
+      KeySchema:
+        - AttributeName: pk
+          KeyType: HASH
+      PointInTimeRecoverySpecification:
+        PointInTimeRecoveryEnabled: true
+      SSESpecification:
+        SSEEnabled: true
+  Role:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: NewsletterLedgerAndLogs
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: [dynamodb:PutItem, dynamodb:GetItem, dynamodb:UpdateItem, dynamodb:DeleteItem]
+                Resource: !GetAtt Ledger.Arn
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !Sub "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:/aws/lambda/xheal-website-newsletter:*"
+  LogGroup:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: /aws/lambda/xheal-website-newsletter
+      RetentionInDays: 30
+  Function:
+    Type: AWS::Lambda::Function
+    DependsOn: LogGroup
+    Properties:
+      FunctionName: xheal-website-newsletter
+      Runtime: nodejs24.x
+      Architectures: [arm64]
+      Handler: index.handler
+      MemorySize: 128
+      Timeout: 15
+      ReservedConcurrentExecutions: 5
+      Role: !GetAtt Role.Arn
+      Code:
+        S3Bucket: !Ref CodeBucket
+        S3Key: !Ref CodeKey
+      Environment:
+        Variables:
+          NEWSLETTER_PROVIDER: hubspot
+          NEWSLETTER_LEDGER_TABLE: !Ref Ledger
+          ORIGIN_TOKEN: !Sub "{{resolve:secretsmanager:${OriginTokenSecretArn}:SecretString:originToken}}"
+  FailureMetric:
+    Type: AWS::Logs::MetricFilter
+    Properties:
+      LogGroupName: !Ref LogGroup
+      FilterPattern: '{ $.event = "newsletter_submission_failed" }'
+      MetricTransformations:
+        - MetricNamespace: XhealWebsite
+          MetricName: NewsletterSubmissionFailures
+          MetricValue: "1"
+          DefaultValue: 0
+  FailureAlarm:
+    Type: AWS::CloudWatch::Alarm
+    Properties:
+      AlarmName: xheal-newsletter-submission-failures
+      AlarmDescription: Three or more newsletter submission failures in five minutes; inspect Lambda logs and reconcile pending or unknown ledger claims.
+      Namespace: XhealWebsite
+      MetricName: NewsletterSubmissionFailures
+      Statistic: Sum
+      Period: 300
+      EvaluationPeriods: 1
+      Threshold: 3
+      ComparisonOperator: GreaterThanOrEqualToThreshold
+      TreatMissingData: notBreaching
+  Version:
+    Type: AWS::Lambda::Version
+    Properties:
+      FunctionName: !Ref Function
+      Description: !Ref CodeKey
+  Live:
+    Type: AWS::Lambda::Alias
+    Properties:
+      FunctionName: !Ref Function
+      FunctionVersion: !GetAtt Version.Version
+      Name: live
+  Integration:
+    Type: AWS::ApiGatewayV2::Integration
+    Properties:
+      ApiId: !Ref ApiId
+      IntegrationType: AWS_PROXY
+      IntegrationUri: !Ref Live
+      PayloadFormatVersion: "2.0"
+      TimeoutInMillis: 15000
+  InvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref Live
+      Action: lambda:InvokeFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub "arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${ApiId}/*/POST/api/newsletter"
+  Route:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref ApiId
+      RouteKey: POST /api/newsletter
+      Target: !Sub integrations/${Integration}
+Outputs:
+  LambdaAlias:
+    Value: !Ref Live
+  LedgerTable:
+    Value: !Ref Ledger

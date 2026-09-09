@@ -12,25 +12,29 @@ test("newsletter needs consent, prevents duplicate submission and confirms only 
   let requests = 0;
   let release: () => void = () => {};
   const pending = new Promise<void>((resolve) => { release = resolve; });
-  await page.route("https://api.hsforms.com/**", async (route) => {
+  await page.route("**/api/newsletter", async (route) => {
     requests += 1;
     const payload = route.request().postDataJSON();
-    expect(payload.legalConsentOptions.consent.communications[0].subscriptionTypeId).toBe(123);
+    expect(payload).toMatchObject({ email: "test@example.com", consent: true, consentVersion: "newsletter-2026-09-09" });
     await pending;
-    await route.fulfill({ json: { inlineMessage: "Accepted" } });
+    await route.fulfill({ json: { accepted: true } });
   });
   await page.goto("/clinics/methodology");
+  const details = page.getByRole("form", { name: "Submit", exact: true });
+  await details.getByRole("textbox").nth(0).fill("Test");
+  await details.getByRole("textbox").nth(1).fill("Person");
+  await details.getByRole("textbox").nth(2).fill("test@example.com");
+  await details.getByRole("button", { name: "Submit", exact: true }).click();
   const form = page.getByRole("form", { name: "Subscribe", exact: true });
-  await form.getByLabel("Email", { exact: true }).fill("test@example.com");
   await form.getByRole("button", { name: "Subscribe", exact: true }).click();
   expect(requests).toBe(0);
-  await form.getByRole("checkbox").check();
+  await form.getByRole("checkbox").last().check();
   await form.getByRole("button", { name: "Subscribe", exact: true }).click();
-  await expect(form.getByRole("button", { name: "Sending…" })).toBeDisabled();
+  await expect(form.getByRole("button", { name: "Subscribing…" })).toBeDisabled();
   await form.dispatchEvent("submit");
   await expect.poll(() => requests).toBe(1);
   release();
-  await expect(page.getByText("Your subscription request was received.", { exact: false })).toBeVisible();
+  await expect(page.getByText("Your newsletter subscription has been saved.", { exact: false })).toBeVisible();
   expect(await page.evaluate(() => (window as unknown as { marketingEvents: unknown[] }).marketingEvents)).toEqual([{ event: "lead_request_accepted", form_type: "newsletter" }]);
 });
 

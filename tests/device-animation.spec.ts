@@ -1,5 +1,24 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import sharp from "sharp";
+
+async function controlAnimationClock(page: Page) {
+  // GPU preparation and screenshots take variable wall time on software-rendered
+  // CI. Freeze animation time while measuring, then advance in sub-500ms steps
+  // so GSAP's lag smoothing cannot stretch a two-second turn into a minute.
+  const time = new Date("2026-09-09T00:00:00Z");
+  await page.clock.install({ time });
+  // install() starts ticking immediately; pausing at its initial timestamp races
+  // the next protocol command on a busy machine. Freeze in the future while the
+  // page is still blank, before any application animation/timer is registered.
+  await page.clock.pauseAt(new Date(time.getTime() + 60_000));
+}
+
+async function advanceToPhase(page: Page, slot: Locator, phase: string, timeout = 30_000) {
+  await expect.poll(async () => {
+    await page.clock.fastForward(200);
+    return slot.locator("[data-device-phase]").getAttribute("data-device-phase");
+  }, { timeout, intervals: [100] }).toBe(phase);
+}
 
 async function phonePixelChange(first: Buffer, second: Buffer) {
   const a = await sharp(first).removeAlpha().raw().toBuffer();
@@ -18,23 +37,25 @@ async function phonePixelChange(first: Buffer, second: Buffer) {
 }
 
 test("the original 3D turn plays without input and responds to the pointer in a fixed slot", async ({ page }) => {
+  await controlAnimationClock(page);
   await page.addInitScript(() => {
     window.requestIdleCallback = () => 0;
     window.cancelIdleCallback = () => {};
   });
   await page.goto("/");
   const slot = page.locator(".hero-phone-slot");
+  await advanceToPhase(page, slot, "entering");
   await expect(slot).toHaveAttribute("data-device-ready", "true", { timeout: 15_000 });
   const initial = await slot.boundingBox();
   expect(initial).not.toBeNull();
   const first = await page.screenshot({ clip: initial! });
-  await page.waitForTimeout(350);
+  await page.clock.fastForward(350);
   const second = await page.screenshot({ clip: initial! });
   expect((await phonePixelChange(first, second)).changed).toBeGreaterThan(100);
-  await expect(slot.locator("[data-device-phase]")).toHaveAttribute("data-device-phase", "settled");
+  await advanceToPhase(page, slot, "settled");
   const rest = await page.screenshot({ clip: initial! });
   await page.mouse.move(1380, 300);
-  await page.waitForTimeout(350);
+  await page.clock.fastForward(350);
   const tilted = await page.screenshot({ clip: initial! });
   expect((await phonePixelChange(rest, tilted)).changed).toBeGreaterThan(100);
   expect(await slot.boundingBox()).toEqual(initial);
@@ -47,6 +68,10 @@ test.describe("screen fidelity", () => {
   test.use({ deviceScaleFactor: 2 });
 
   test("the 3D display preserves screenshot colors at rest and under pointer tilt", async ({ page }) => {
+    // DPR=2 renders four times as many pixels. GitHub's software GPU needs more
+    // wall time; the controlled animation duration and pixel tolerances stay fixed.
+    test.slow();
+    await controlAnimationClock(page);
     const colors = [[245, 245, 245], [0, 13, 25], [72, 91, 255], [0, 204, 152], [128, 128, 128]];
     const image = await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="2180">${colors.map((color, i) =>
       `<rect y="${i * 436}" width="1024" height="436" fill="rgb(${color.join(",")})"/>`,
@@ -54,12 +79,12 @@ test.describe("screen fidelity", () => {
     await page.route("**/images/screens-hero.webp", (route) => route.fulfill({ contentType: "image/png", body: image }));
     await page.goto("/");
     const slot = page.locator("#hero [data-device]");
-    await expect(slot.locator("[data-device-phase]")).toHaveAttribute("data-device-phase", "settled", { timeout: 15_000 });
+    await advanceToPhase(page, slot, "settled", 90_000);
     const clip = (await slot.boundingBox())!;
     for (const pose of ["rest", "tilted"]) {
       if (pose === "tilted") {
         await page.mouse.move(1380, 80);
-        await page.waitForTimeout(400);
+        await page.clock.fastForward(400);
       }
       const { data, info } = await sharp(await page.screenshot({ clip, scale: "device" })).removeAlpha().raw().toBuffer({ resolveWithObject: true });
       for (const [i, color] of colors.entries()) {
@@ -118,18 +143,19 @@ test("the walkthrough phone keeps its position when the live model replaces the 
 
 for (const timing of ["while loading", "during the turn"]) {
   test(`scrolling ${timing} does not leave a jump waiting for the next scroll`, async ({ page }) => {
+    await controlAnimationClock(page);
     await page.goto("/", { waitUntil: "domcontentloaded" });
     const slot = page.locator("#hero [data-device]");
     if (timing === "during the turn") {
-      await expect(slot.locator("[data-device-phase]")).toHaveAttribute("data-device-phase", "entering", { timeout: 15_000 });
+      await advanceToPhase(page, slot, "entering");
     }
     await page.evaluate(() => window.scrollTo({ top: 350, behavior: "instant" }));
-    await expect(slot.locator("[data-device-phase]")).toHaveAttribute("data-device-phase", "settled", { timeout: 15_000 });
+    await advanceToPhase(page, slot, "settled");
     const bounds = (await slot.boundingBox())!;
     const clip = { x: bounds.x, y: 100, width: bounds.width, height: 400 };
     const before = await page.screenshot({ clip });
     await page.evaluate(() => window.scrollTo({ top: 351, behavior: "instant" }));
-    await page.waitForTimeout(150);
+    await page.clock.fastForward(150);
     const after = await page.screenshot({ clip });
     const difference = await phonePixelChange(before, after);
     expect(difference.dark).toBeGreaterThan(1000);
@@ -183,9 +209,10 @@ test("a failed animation chunk keeps the page usable", async ({ page }) => {
 });
 
 test("a lost graphics context falls back and can initialize cleanly again", async ({ page }) => {
+  await controlAnimationClock(page);
   await page.goto("/");
   const slot = page.locator("#hero [data-device]");
-  await expect(slot.locator("[data-device-phase]")).toHaveAttribute("data-device-phase", "settled", { timeout: 15_000 });
+  await advanceToPhase(page, slot, "settled");
   const lost = await slot.locator("canvas").evaluate((canvas) => {
     const extension = (canvas as HTMLCanvasElement).getContext("webgl2")?.getExtension("WEBGL_lose_context");
     extension?.loseContext();
@@ -198,7 +225,7 @@ test("a lost graphics context falls back and can initialize cleanly again", asyn
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(slot).toHaveAttribute("data-device-state", "pending");
   await page.setViewportSize({ width: 1440, height: 900 });
-  await expect(slot.locator("[data-device-phase]")).toHaveAttribute("data-device-phase", "settled", { timeout: 15_000 });
+  await advanceToPhase(page, slot, "settled");
   await expect(slot.locator("canvas")).toHaveCount(1);
 });
 

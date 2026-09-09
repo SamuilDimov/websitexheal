@@ -59,13 +59,16 @@ jobs:
           done
 
       - name: Install dependencies
-        run: npm ci
+        run: |
+          npm ci
+          npm ci --prefix infra/aws/lambda/newsletter
 
       - name: Validate source and infrastructure handlers
         run: |
           npm run lint
           npm run validate:source
           npm run test:infra
+          npm run test:newsletter
           npm run test:unit
 
       - name: Build and validate static export
@@ -90,6 +93,9 @@ jobs:
           role-session-name: xheal-website-${{ github.run_id }}
           aws-region: ${{ env.AWS_REGION }}
           allowed-account-ids: 569380617479
+
+      - name: Deploy newsletter Lambda and verify API before website upload
+        run: node scripts/deploy-newsletter.mjs
 
       - name: Deploy preorder Lambda
         run: |

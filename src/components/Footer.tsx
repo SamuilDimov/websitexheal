@@ -7,7 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { isProfessionalPath, PROFESSIONAL_PATH } from "@/lib/audience";
 import { useAudience } from "@/components/AudienceProvider";
 import { APP_STORE_URL } from "@/lib/site";
-import LeadForm from "@/components/LeadForm";
+import NewsletterSignup from "@/components/NewsletterSignup";
 import { featureMeta } from "@/data/cross-links";
 
 /**
@@ -15,7 +15,7 @@ import { featureMeta } from "@/data/cross-links";
  *
  * The page ends on the download, not on a form. A dark closing section carries
  * the App Store call to action with a QR code for desktop visitors, then the
- * footer holds the sitemap, a one-field newsletter, socials, the compliance
+ * footer holds the sitemap, a newsletter signup, socials, the compliance
  * disclaimer and the wordmark.
  *
  * The professional homepage has its own early-access form. Shared pages in
@@ -204,7 +204,7 @@ function NewsletterField() {
   return (
     <div id="sign-up" className="flex flex-col gap-4">
       <p className="t-body3 text-xsecondary">{t("shortDescription")}</p>
-      <LeadForm kind="newsletter" compact />
+      <NewsletterSignup />
     </div>
   );
 }

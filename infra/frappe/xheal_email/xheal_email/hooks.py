@@ -1,0 +1,9 @@
+app_name = "xheal_email"
+app_title = "xHeal Email"
+app_publisher = "xHeal"
+app_description = "Newsletter contacts, preferences and email sequences"
+app_email = "hello@xheal.ai"
+app_license = "MIT"
+after_install = "xheal_email.install.install"
+after_migrate = "xheal_email.install.install"
+scheduler_events = {"cron": {"* * * * *": ["xheal_email.delivery.tick"]}}
