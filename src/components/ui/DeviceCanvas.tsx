@@ -68,24 +68,57 @@ export default function DeviceCanvas({
     if (!element || connection?.saveData) return;
     let timer = 0;
     let idle = 0;
-    const observer = new IntersectionObserver(([entry]) => {
-      window.clearTimeout(timer);
-      if (!entry.isIntersecting || !desktop.matches) return;
-      timer = window.setTimeout(() => {
-        if ("requestIdleCallback" in window) {
-          idle = window.requestIdleCallback(() => setEnhance(true));
-        } else {
-          setEnhance(true);
-        }
-      }, priority ? 1800 : 250);
-    }, { rootMargin: "100px" });
-    observer.observe(element);
-    return () => {
-      observer.disconnect();
+    let intersecting = false;
+    let activated = false;
+
+    const cancelPending = () => {
       window.clearTimeout(timer);
       if (idle) window.cancelIdleCallback(idle);
+      timer = 0;
+      idle = 0;
+    };
+    const activate = () => {
+      idle = 0;
+      if (!intersecting || !desktop.matches || document.visibilityState !== "visible") return;
+      activated = true;
+      setEnhance(true);
+    };
+    const update = () => {
+      cancelPending();
+      if (!desktop.matches) {
+        activated = false;
+        setEnhance(false);
+        setReady(false);
+        return;
+      }
+      if (activated || !intersecting || document.visibilityState !== "visible") return;
+      timer = window.setTimeout(() => {
+        timer = 0;
+        if ("requestIdleCallback" in window) {
+          idle = window.requestIdleCallback(activate, { timeout: 1000 });
+        } else {
+          activate();
+        }
+      }, priority ? 1800 : 250);
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      intersecting = entry.isIntersecting;
+      update();
+    }, { rootMargin: "100px" });
+    observer.observe(element);
+    desktop.addEventListener("change", update);
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      observer.disconnect();
+      desktop.removeEventListener("change", update);
+      document.removeEventListener("visibilitychange", update);
+      cancelPending();
     };
   }, [priority]);
+
+  // Swap layers in one paint. Crossfading a still and a moving 3D pose creates
+  // two translucent phones; the model already owns its entrance animation.
+  const showModel = enhance && ready;
 
   return (
     <div
@@ -93,25 +126,27 @@ export default function DeviceCanvas({
       className={`relative ${className}`}
       style={{ aspectRatio: aspect }}
       data-device={device}
-      data-device-ready={ready}
+      data-device-ready={showModel}
     >
       {posterContent ? (
         <div
           data-device-poster
-          className={`absolute inset-0 transition-opacity duration-200 motion-reduce:transition-none ${ready ? "opacity-0" : "opacity-100"}`}
+          className={`absolute inset-0 ${showModel ? "opacity-0" : "opacity-100"}`}
         >
           {posterContent}
         </div>
-      ) : <ResponsiveImage
-        src={poster ?? screen}
-        alt={alt}
-        sizes={posterSizes ?? (device === "laptop" ? "(max-width: 767px) 90vw, 600px" : "(max-width: 767px) 80vw, 480px")}
-        loading={priority ? "eager" : "lazy"}
-        fetchPriority={priority ? "high" : "auto"}
-        data-device-poster
-        className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-200 motion-reduce:transition-none ${ready ? "opacity-0" : "opacity-100"}`}
-      />}
-      <div className={`absolute inset-0 transition-opacity duration-200 motion-reduce:transition-none ${ready ? "opacity-100" : "opacity-0"}`}>
+      ) : (
+        <ResponsiveImage
+          src={poster ?? screen}
+          alt={alt}
+          sizes={posterSizes ?? (device === "laptop" ? "(max-width: 767px) 90vw, 600px" : "(max-width: 767px) 80vw, 480px")}
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : "auto"}
+          data-device-poster
+          className={`absolute inset-0 h-full w-full object-contain ${showModel ? "opacity-0" : "opacity-100"}`}
+        />
+      )}
+      <div data-device-live className={`absolute inset-0 ${showModel ? "opacity-100" : "opacity-0"}`}>
         {enhance && <DeviceModel
           screen={screen}
           device={device}
