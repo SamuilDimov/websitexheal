@@ -41,9 +41,6 @@ export default function Navbar() {
   const links = [
     { href: isPro ? `${PROFESSIONAL_PATH}#workspace` : "/#features", label: isPro ? tPro("workspace") : t("features") },
     { href: `${homeHref}#how-it-works`, label: t("howItWorks") },
-    { href: "/blog", label: t("blog") },
-    { href: "/about", label: t("about") },
-    { href: "/clinics", label: "Find clinics" },
   ];
   const isCurrent = (href: string) => href.includes("#")
     ? href === `${pathname}${hash === "#shared-context" ? "#how-it-works" : hash}`
@@ -233,16 +230,6 @@ export default function Navbar() {
                 </Link>
               </li>
             ))}
-            <li>
-              <Link
-                href="/support"
-                onClick={() => setIsOpen(false)}
-                className="nav-sheet__link t-h3"
-                tabIndex={isOpen ? 0 : -1}
-              >
-                {t("support")}
-              </Link>
-            </li>
           </ul>
 
           <div className="nav-sheet__footer">

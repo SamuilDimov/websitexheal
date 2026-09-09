@@ -15,13 +15,13 @@ test("switches audiences and restores the correct header and closing", async ({ 
   await capsule.getByRole("link", { name: "For practices", exact: true }).click();
   await expect(page).toHaveURL(/\/professionals$/);
   await expect(capsule).toHaveAttribute("data-surface", "dark");
-  await expect(capsule.getByRole("link", { name: "Early access", exact: true })).toBeVisible();
+  await expect(capsule.getByRole("link", { name: "Request access", exact: true })).toBeVisible();
   await expect(page.locator("#closing-heading")).toHaveCount(0);
-  await capsule.getByRole("link", { name: "Early access", exact: true }).click();
+  await capsule.getByRole("link", { name: "Request access", exact: true }).click();
   await expect(page.getByLabel("Work email", { exact: true })).toBeInViewport();
 
   await capsule.getByRole("link", { name: "For you", exact: true }).click();
-  await expect(page.locator("h1")).toHaveText("See how your health fits together.");
+  await expect(page.locator("h1")).toHaveText("Your health records, in one app.");
   await expect(capsule).toHaveAttribute("data-surface", "light");
   await expect(page.locator("#closing-heading")).toHaveCount(1);
 });
@@ -67,20 +67,20 @@ test("key templates fit narrow and tablet viewports", async ({ page }) => {
 test("shared topics keep the practice view through navigation, reload and a new tab", async ({ page, context }) => {
   await page.goto("/professionals");
   const capsule = page.locator(".nav-capsule");
-  await expect(capsule.locator(".nav-capsule__links a")).toHaveText(["Workspace", "How it works", "Blog", "About", "Find clinics"]);
-  await capsule.getByRole("link", { name: "About", exact: true }).click();
+  await expect(capsule.locator(".nav-capsule__links a")).toHaveText(["Workspace", "How it works"]);
+  await page.locator("footer").getByRole("link", { name: "About", exact: true }).click();
   await expect(page).toHaveURL("/about?audience=practices");
   await expect(capsule.getByRole("link", { name: "For practices", exact: true })).toHaveAttribute("aria-current", "page");
-  await expect(capsule.getByRole("link", { name: "About", exact: true })).toHaveAttribute("aria-current", "page");
   await expect(capsule.getByRole("link", { name: "xHeal", exact: true })).toHaveAttribute("href", "/professionals");
   await expect(page.locator("#closing-heading")).toHaveCount(0);
   await expect(page.locator("#practice-next-heading")).toHaveCount(1);
+  await expect(page.locator("link[rel='canonical']")).toHaveCount(1);
   await expect(page.locator("link[rel='canonical']")).toHaveAttribute("href", "https://xheal.ai/about");
   await page.reload();
   await expect(page.locator(".page-wrapper")).toHaveAttribute("data-audience", "practices");
   await expect(capsule).toHaveAttribute("data-surface", "dark");
 
-  await capsule.getByRole("link", { name: "Blog", exact: true }).click();
+  await page.locator("footer").getByRole("link", { name: "Blog", exact: true }).click();
   await expect(page).toHaveURL("/blog?audience=practices");
   const article = page.locator("main a[href^='/blog/']").first();
   const href = (await article.getAttribute("href"))!;
@@ -88,7 +88,7 @@ test("shared topics keep the practice view through navigation, reload and a new 
   const otherTab = await context.newPage();
   await otherTab.goto(href);
   await expect(otherTab.locator(".page-wrapper")).toHaveAttribute("data-audience", "practices");
-  await expect(otherTab.locator(".nav-capsule").getByRole("link", { name: "Early access", exact: true })).toBeVisible();
+  await expect(otherTab.locator(".nav-capsule").getByRole("link", { name: "Request access", exact: true })).toBeVisible();
   await otherTab.close();
 
   await article.click();
@@ -97,7 +97,7 @@ test("shared topics keep the practice view through navigation, reload and a new 
   await page.locator("footer").getByRole("link", { name: "Guides", exact: true }).click();
   await expect(page).toHaveURL("/guides?audience=practices");
   await expect(page.locator("main a[href^='/guides/']").first()).toHaveAttribute("href", /audience=practices/);
-  await capsule.getByRole("link", { name: "Find clinics", exact: true }).click();
+  await page.locator("footer").getByRole("link", { name: "Find clinics", exact: true }).click();
   await expect(page).toHaveURL("/clinics?audience=practices");
   await expect(page.getByRole("navigation", { name: "Breadcrumb" }).getByRole("link", { name: "Home" })).toHaveAttribute("href", "/professionals");
   await capsule.getByRole("link", { name: "xHeal", exact: true }).click();
@@ -114,7 +114,7 @@ test("switching a shared page preserves topic, query and anchor across history",
   await expect(capsule.getByRole("link", { name: "For you", exact: true })).toHaveAttribute("aria-current", "page");
   await expect(page.locator("#closing-heading")).toHaveCount(1);
   await expect(page.locator("#practice-next-heading")).toHaveCount(0);
-  await expect(capsule.locator(".nav-capsule__links a")).toHaveText(["Features", "How it works", "Blog", "About", "Find clinics"]);
+  await expect(capsule.locator(".nav-capsule__links a")).toHaveText(["Features", "How it works"]);
   await page.goBack();
   await expect(page).toHaveURL("/about?ref=team&audience=practices#team");
   await expect(page.locator(".page-wrapper")).toHaveAttribute("data-audience", "practices");
@@ -149,8 +149,9 @@ test("compact navigation exposes the same topics and switches About in place", a
     await page.goto("/professionals");
     const menu = page.locator("#mobile-menu");
     await page.getByRole("button", { name: "Toggle menu" }).click();
-    await expect(menu.locator(".nav-sheet__links a")).toHaveText(["Workspace", "How it works", "Blog", "About", "Find clinics", "Support"]);
-    await menu.getByRole("link", { name: "About", exact: true }).click();
+    await expect(menu.locator(".nav-sheet__links a")).toHaveText(["Workspace", "How it works"]);
+    await page.keyboard.press("Escape");
+    await page.locator("footer").getByRole("link", { name: "About", exact: true }).click();
     await expect(page).toHaveURL("/about?audience=practices");
     await expect(menu).toBeHidden();
     await page.getByRole("button", { name: "Toggle menu" }).click();

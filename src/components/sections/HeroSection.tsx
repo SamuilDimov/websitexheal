@@ -7,9 +7,8 @@ import DeviceCanvas from "@/components/ui/DeviceCanvas";
 /**
  * Hero (redesign phase 2).
  *
- * One headline, one phone, one ask. The copy sits on a full-bleed hero wash
- * over the page-wide `DotDome` layer (mounted in `page.tsx`); the phone
- * stands on the section's bottom edge. Samuil cut the mono eyebrow and the
+ * One headline, one phone, one ask. The copy sits on a full-bleed hero wash;
+ * the phone stands on the section's bottom edge. Samuil cut the mono eyebrow and the
  * proof strip (parameters, standards, setup time) from here — the headline
  * now opens the page cold. The strings stay in the catalog: Proof still uses
  * the standards line, and `Hero.eyebrow`/`proof1-3` are one edit from coming
@@ -50,7 +49,7 @@ export default function HeroSection() {
                     priority
                   />
                 </a>
-                <a href="#example-summary" className="x-link t-button-sm" data-marketing-action="summary-example">
+                <a href="#how-it-works" className="x-link t-button-sm" data-marketing-action="how-it-works">
                   {t("secondaryCta")}
                   <Icon name="arrow_forward" size={16} />
                 </a>

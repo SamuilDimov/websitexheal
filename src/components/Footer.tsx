@@ -115,8 +115,6 @@ function SiteFooter() {
       links: isPro ? [
         { href: `${PROFESSIONAL_PATH}#workspace`, label: "Workspace" },
         { href: `${PROFESSIONAL_PATH}#how-it-works`, label: "How it works" },
-        { href: `${PROFESSIONAL_PATH}#consent`, label: "Consent" },
-        { href: `${PROFESSIONAL_PATH}#faq`, label: "FAQ" },
         { href: `${PROFESSIONAL_PATH}#early-access`, label: "Request early access" },
       ] : [
         { href: "/flare-up-trigger-patterns", label: t("linkFlareUps") },

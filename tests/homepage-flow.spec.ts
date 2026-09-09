@@ -19,16 +19,6 @@ test("the bento leads to every feature and supports return navigation", async ({
   await expect(bento.getByRole("heading", { level: 3 })).toHaveCount(9);
 });
 
-test("the mobile insight row can reach its last card without page overflow", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/");
-  const last = page.getByRole("tab", { name: "3 / 3" });
-  await last.click();
-  await expect(last).toHaveAttribute("aria-selected", "true");
-  await expect(page.locator("#signals-row > li").last()).toBeInViewport();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-});
-
 test.describe("server-rendered experience", () => {
   test.use({ javaScriptEnabled: false });
 
@@ -44,22 +34,16 @@ test.describe("server-rendered experience", () => {
     }
   });
 
-  test("all features and native FAQs work without hydration", async ({ page }) => {
+  test("features and How it works remain accessible without hydration", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("#features h3")).toHaveCount(9);
-    const question = page.locator("#faq details").first();
-    await question.locator("summary").click();
-    await expect(question).toHaveAttribute("open", "");
-    await expect(question.locator("p")).toBeVisible();
-    const source = page.locator("#example-record");
-    await source.locator("summary").click();
-    await expect(source).toHaveAttribute("open", "");
-    await expect(source.locator("p")).toContainText("Fictional source extract");
-    await expect(page.getByRole("article", { name: "Illustrative appointment summary" })).toContainText("What I want to discuss");
+    await page.locator("#hero").getByRole("link", { name: "See how it works" }).click();
+    await expect(page.locator("#how-heading")).toBeInViewport();
+    await expect(page.locator("#how-it-works h3")).toHaveCount(3);
   });
 });
 
-test("mobile first action precedes the poster and example events contain only allowlisted values", async ({ page, context }) => {
+test("mobile first action precedes the poster and navigation events contain only allowlisted values", async ({ page, context }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.addInitScript(() => {
     const events: unknown[] = [];
@@ -73,19 +57,17 @@ test("mobile first action precedes the poster and example events contain only al
   const action = (await store.boundingBox())!;
   const device = (await hero.locator("[data-device]").boundingBox())!;
   expect(action.y + action.height).toBeLessThan(device.y);
-  await hero.getByRole("link", { name: "See an example summary" }).click();
-  await page.locator("#example-note summary").click();
-  await expect(page.locator("#example-note")).toHaveAttribute("open", "");
+  await hero.getByRole("link", { name: "See how it works" }).click();
+  await expect(page.locator("#how-heading")).toBeInViewport();
   await expect(store).toHaveAttribute("href", "https://apps.apple.com/us/app/xheal/id6748074977");
   await expect(store).toHaveAttribute("target", "_blank");
   // WebKit can hand App Store URLs to a native handler rather than expose a
   // browser popup. This test measures link intent, not an install or app launch.
   await store.click();
-  await expect.poll(() => page.evaluate(() => (window as unknown as { marketingEvents: unknown[] }).marketingEvents.length)).toBe(3);
+  await expect.poll(() => page.evaluate(() => (window as unknown as { marketingEvents: unknown[] }).marketingEvents.length)).toBe(2);
   const events = await page.evaluate(() => (window as unknown as { marketingEvents: unknown[] }).marketingEvents);
   expect(events).toEqual([
-    { event: "task_link_clicked", action: "summary-example", surface: "hero" },
-    { event: "summary_source_opened", source: "note" },
+    { event: "task_link_clicked", action: "how-it-works", surface: "hero" },
     { event: "app_store_clicked", surface: "hero" },
   ]);
 });

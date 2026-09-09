@@ -4,14 +4,8 @@ import JsonLd from "@/components/JsonLd";
 import { organizationId } from "@/lib/structured-data";
 import ClientMessagesProvider from "@/components/ClientMessagesProvider";
 import ProHero from "@/components/professionals/ProHero";
-import ProBuiltFor from "@/components/professionals/ProBuiltFor";
-import ProBridge from "@/components/professionals/ProBridge";
 import ProContextWalkthrough from "@/components/professionals/ProContextWalkthrough";
 import ProStack from "@/components/professionals/ProStack";
-import ProAnalytics from "@/components/professionals/ProAnalytics";
-import ProConsent from "@/components/professionals/ProConsent";
-import ProCompare from "@/components/professionals/ProCompare";
-import ProFaq from "@/components/professionals/ProFaq";
 import ProClosing from "@/components/professionals/ProClosing";
 
 /**
@@ -75,16 +69,10 @@ export default async function ProfessionalsPage({
       <JsonLd data={jsonLd} />
       <div data-surface="dark" data-nav-surface="dark" className="pro-view relative isolate bg-xbg">
         <ProHero />
-        <ProBuiltFor />
-        <ProBridge />
+        <ProStack />
         <div id="how-it-works" className="scroll-mt-[88px]">
           <ProContextWalkthrough />
         </div>
-        <ProStack />
-        <ProAnalytics />
-        <ProConsent />
-        <ProCompare />
-        <ProFaq />
         <ClientMessagesProvider locale={locale} namespaces={["Pro"]}>
           <ProClosing />
         </ClientMessagesProvider>

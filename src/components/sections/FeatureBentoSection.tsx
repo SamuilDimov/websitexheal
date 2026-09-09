@@ -25,6 +25,18 @@ type Tile = {
   large?: { src: string; width: number; height: number; alt: string };
 };
 
+const actions: Record<string, string> = {
+  timeline: "Explore your timeline",
+  score: "Explore health awareness",
+  "flare-ups": "Explore symptom tracking",
+  chat: "See health chat",
+  log: "Explore life-event logging",
+  reports: "See appointment reports",
+  workouts: "Explore workouts",
+  nutrition: "Explore meal planning",
+  mindfulness: "Explore mindfulness",
+};
+
 /**
  * Feature bento: nine features in one screen instead of nine panels.
  * Two large tiles carry a phone crop and a one-sentence lead; seven compact
@@ -77,7 +89,7 @@ export default function FeatureBentoSection() {
         <ScrollReveal>
           <div className="flex flex-col gap-4">
             <h2 id="features-heading" className="t-display2 text-xprimary max-w-[18ch]">
-              {t("heading")} {t("headingAccent")}
+              {b("heading")}
             </h2>
           </div>
         </ScrollReveal>
@@ -108,7 +120,7 @@ export default function FeatureBentoSection() {
                     </div>
                     <p className={`text-xsecondary ${tile.large ? "t-body1" : "t-body3"}`}>{tile.line}</p>
                     <span className="x-link t-button-sm mt-auto">
-                      {t("learnMore")}
+                      {actions[tile.id]}
                       <Icon name="arrow_forward" size={16} />
                     </span>
                   </div>

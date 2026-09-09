@@ -43,6 +43,79 @@ test("the original 3D turn plays without input and responds to the pointer in a 
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
 });
 
+test.describe("screen fidelity", () => {
+  test.use({ deviceScaleFactor: 2 });
+
+  test("the 3D display preserves screenshot colors at rest and under pointer tilt", async ({ page }) => {
+    const colors = [[245, 245, 245], [0, 13, 25], [72, 91, 255], [0, 204, 152], [128, 128, 128]];
+    const image = await sharp(Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="2180">${colors.map((color, i) =>
+      `<rect y="${i * 436}" width="1024" height="436" fill="rgb(${color.join(",")})"/>`,
+    ).join("")}</svg>`)).png().toBuffer();
+    await page.route("**/images/screens-hero.webp", (route) => route.fulfill({ contentType: "image/png", body: image }));
+    await page.goto("/");
+    const slot = page.locator("#hero [data-device]");
+    await expect(slot.locator("[data-device-phase]")).toHaveAttribute("data-device-phase", "settled", { timeout: 15_000 });
+    const clip = (await slot.boundingBox())!;
+    for (const pose of ["rest", "tilted"]) {
+      if (pose === "tilted") {
+        await page.mouse.move(1380, 80);
+        await page.waitForTimeout(400);
+      }
+      const { data, info } = await sharp(await page.screenshot({ clip, scale: "device" })).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+      for (const [i, color] of colors.entries()) {
+        const x = Math.floor(info.width / 2);
+        const y = Math.floor(info.height * (0.2 + i * 0.15));
+        const offset = (y * info.width + x) * info.channels;
+        for (let channel = 0; channel < 3; channel++) {
+          expect(Math.abs(data[offset + channel] - color[channel]), `${pose}, swatch ${i}, channel ${channel}`).toBeLessThanOrEqual(3);
+        }
+      }
+    }
+  });
+});
+
+test("the walkthrough phone keeps its position when the live model replaces the poster", async ({ page }) => {
+  let release!: () => void;
+  const held = new Promise<void>((resolve) => { release = resolve; });
+  await page.route("**/models/phone.glb", async (route) => {
+    await held;
+    await route.continue();
+  });
+  const phoneTop = async (image: Buffer) => {
+    const { data, info } = await sharp(image).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+    const x = Math.floor(info.width / 2);
+    for (let y = 0; y < info.height; y++) {
+      const offset = (y * info.width + x) * info.channels;
+      if (Math.max(data[offset], data[offset + 1], data[offset + 2]) < 100) return y;
+    }
+    throw new Error("No phone pixels rendered in the reserved slot");
+  };
+  try {
+    await page.goto("/");
+    await page.evaluate(() => document.fonts.ready);
+    await page.locator(".how-step").first().evaluate((step) => step.scrollIntoView({ block: "center", behavior: "instant" }));
+    await expect(page.locator(".how-step").first()).toHaveAttribute("data-active", "true");
+    const slot = page.locator(".how-device [data-device]");
+    await expect.poll(() => slot.locator(".phone-frame img").evaluate((image) => {
+      const poster = image as HTMLImageElement;
+      return poster.complete && poster.naturalWidth > 0;
+    })).toBe(true);
+    await expect(slot.locator("[data-device-poster]")).toHaveCSS("opacity", "1");
+    const clip = (await slot.boundingBox())!;
+    const before = await phoneTop(await page.screenshot({ clip, scale: "css" }));
+    release();
+    await page.waitForFunction(() => document.querySelector(".how-device [data-device]")?.getAttribute("data-device-ready") === "true");
+    const handoff = await phoneTop(await page.screenshot({ clip, scale: "css" }));
+    expect(Math.abs(handoff - before)).toBeLessThan(8);
+    await expect(slot.locator("[data-device-phase]")).toHaveAttribute("data-device-phase", "settled");
+    const settled = await phoneTop(await page.screenshot({ clip, scale: "css" }));
+    expect(Math.abs(settled - before)).toBeLessThan(8);
+    expect(await slot.boundingBox()).toEqual(clip);
+  } finally {
+    release();
+  }
+});
+
 for (const timing of ["while loading", "during the turn"]) {
   test(`scrolling ${timing} does not leave a jump waiting for the next scroll`, async ({ page }) => {
     await page.goto("/", { waitUntil: "domcontentloaded" });
@@ -105,8 +178,8 @@ test("a failed animation chunk keeps the page usable", async ({ page }) => {
   await expect(slot).toHaveAttribute("data-device-state", "fallback", { timeout: 15_000 });
   expect(blocked).toBe(true);
   await expect(slot.locator("[data-device-poster]")).toHaveCSS("opacity", "1");
-  await page.locator("#hero").getByRole("link", { name: "See an example summary" }).click();
-  await expect(page.getByRole("article", { name: "Illustrative appointment summary" })).toBeVisible();
+  await page.locator("#hero").getByRole("link", { name: "See how it works" }).click();
+  await expect(page.locator("#how-heading")).toBeInViewport();
 });
 
 test("a lost graphics context falls back and can initialize cleanly again", async ({ page }) => {

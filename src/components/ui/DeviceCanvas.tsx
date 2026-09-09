@@ -1,6 +1,5 @@
 "use client";
 
-import dynamic from "next/dynamic";
 import { Component, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import ResponsiveImage from "@/components/ui/ResponsiveImage";
 import type { DeviceName, EntranceName } from "@/components/ui/DeviceModel";
@@ -15,9 +14,16 @@ import type { DeviceName, EntranceName } from "@/components/ui/DeviceModel";
  * present in the server HTML, during loading, and without WebGL or JavaScript.
  * One shared chunk however many devices a page has.
  */
-const DeviceModel = dynamic(() => import("@/components/ui/DeviceModel"), {
-  ssr: false,
-});
+type DeviceModelComponent = typeof import("@/components/ui/DeviceModel").default;
+let modelModule: Promise<typeof import("@/components/ui/DeviceModel")> | undefined;
+
+function loadModelModule() {
+  modelModule ??= import("@/components/ui/DeviceModel").catch((error) => {
+    modelModule = undefined;
+    throw error;
+  });
+  return modelModule;
+}
 
 class DeviceBoundary extends Component<{ children: ReactNode; onError: () => void }, { failed: boolean }> {
   state = { failed: false };
@@ -77,6 +83,7 @@ export default function DeviceCanvas({
   const [enhance, setEnhance] = useState(false);
   const [failed, setFailed] = useState(false);
   const [prepared, setPrepared] = useState(false);
+  const [DeviceModel, setDeviceModel] = useState<DeviceModelComponent | null>(null);
   const container = useRef<HTMLDivElement>(null);
 
   const handleReady = useCallback((value: boolean) => {
@@ -88,6 +95,20 @@ export default function DeviceCanvas({
   }, []);
   const handleError = useCallback(() => handleReady(false), [handleReady]);
   const handlePrepared = useCallback(() => setPrepared(true), []);
+
+  useEffect(() => {
+    if (!enhance) return;
+    // Resolve the optional renderer before mounting it. A suspended dynamic
+    // component can otherwise retain the departing page's head tags when a
+    // visitor navigates during its download.
+    let cancelled = false;
+    loadModelModule().then((module) => {
+      if (!cancelled) setDeviceModel(() => module.default);
+    }).catch(() => {
+      if (!cancelled) handleError();
+    });
+    return () => { cancelled = true; };
+  }, [enhance, handleError]);
 
   useEffect(() => {
     if (!enhance || prepared || ready) return;
@@ -195,7 +216,7 @@ export default function DeviceCanvas({
       )}
       {entrance === "flip" && <noscript><style>{'[data-device-entrance="flip"] > [data-device-poster] { opacity: 1 !important; }'}</style></noscript>}
       <div data-device-live className={`absolute inset-0 ${showModel ? "opacity-100" : "opacity-0"}`}>
-        {enhance && <DeviceBoundary onError={handleError}><DeviceModel
+        {enhance && DeviceModel && <DeviceBoundary onError={handleError}><DeviceModel
           screen={screen}
           device={device}
           entrance={entrance}

@@ -2,7 +2,6 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import Icon from "@/components/ui/Icon";
 import DeviceCanvas from "@/components/ui/DeviceCanvas";
-import ScrollReveal from "@/components/ui/ScrollReveal";
 
 /**
  * Professionals hero.
@@ -26,11 +25,6 @@ import ScrollReveal from "@/components/ui/ScrollReveal";
  */
 export default function ProHero() {
   const t = useTranslations("Pro");
-
-  const stats = [1, 2, 3].map((n) => ({
-    value: t(`heroStat${n}Value`),
-    label: t(`heroStat${n}Label`),
-  }));
 
   return (
     <section id="pro-hero" className="pro-hero relative overflow-hidden pt-[72px]">
@@ -76,7 +70,7 @@ export default function ProHero() {
               <Link href="#early-access" className="x-btn x-btn--primary" data-magnetic>
                 <span data-magnetic-inner>{t("heroCta")}</span>
               </Link>
-               <Link href="#shared-context" className="x-link t-button-sm" data-magnetic>
+              <Link href="#workspace" className="x-link t-button-sm" data-magnetic>
                 <span data-magnetic-inner>
                   {t("heroSecondary")}
                   <Icon name="arrow_forward" size={16} />
@@ -87,17 +81,6 @@ export default function ProHero() {
             <p className="t-caption text-xtertiary max-w-[46ch]">{t("heroNote")}</p>
           </div>
         </div>
-
-        <ul role="list" className="pro-hero__stats">
-          {stats.map((stat, index) => (
-            <li key={stat.label}>
-              <ScrollReveal delay={index * 80}>
-                <p className="t-h3 text-xprimary">{stat.value}</p>
-                <p className="t-data text-xtertiary mt-1">{stat.label}</p>
-              </ScrollReveal>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );

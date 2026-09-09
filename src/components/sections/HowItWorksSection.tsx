@@ -135,7 +135,7 @@ export default function HowItWorksSection() {
                     </PhoneFrame>
                   </div>
                 }
-                entrance="settle"
+                entrance="none"
                 parallax={0}
                 className="w-full"
               />

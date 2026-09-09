@@ -15,7 +15,7 @@ gsap.registerPlugin(ScrollTrigger);
  * One geometry serves all of them: `public/models/phone.glb`, exported from
  * the same Blender scene (`scripts/hero-phone.blend.py --bare-screen
  * --export-glb`) with no screen image on it — 161 KB, 8,390 triangles. Each
- * instance hangs its own screenshot on the display as an emissive map, so the
+ * instance hangs its own screenshot on an unlit display, so the
  * screens stay ordinary cached images instead of ten embedded copies of the
  * same phone. The GLB is fetched once per page and shared.
  *
@@ -74,6 +74,16 @@ export type DeviceName = keyof typeof MODELS;
  * read as a tic. The laptop gets `open`, which is its own gesture entirely.
  */
 export const ENTRANCES = {
+  // Pinned walkthroughs already have a correctly positioned poster. Their
+  // live device takes that same pose; only the screen changes as steps pass.
+  none: {
+    from: { y: 0, rot: [0, 0, 0] },
+    to: { y: 0, rot: [0, 0, 0] },
+    duration: 0,
+    delay: 0,
+    ease: "none",
+    exit: null,
+  },
   flip: {
     from: { y: -1.15, rot: [6 * R, -360 * R, -8 * R] },
     to: { y: 0, rot: [0, 0, 0] },
@@ -220,7 +230,7 @@ export default function DeviceModel({
    * out looking like unlit grey clay, brighter than the screen it exists to
    * frame. Damping the environment leaves the area lights' speculars doing
    * the shaping, which is what gives the metal its edges back. The display is
-   * never touched: it is emissive and owns its own brightness.
+   * never touched: it is unlit and owns its own brightness.
    */
   envIntensity?: number;
   /**
@@ -281,7 +291,6 @@ export default function DeviceModel({
     }
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     // The render used Blender's Standard view transform, not AgX, so the
     // screenshot's colours survive untouched. NoToneMapping is that.
     renderer.toneMapping = THREE.NoToneMapping;
@@ -308,7 +317,7 @@ export default function DeviceModel({
     scene.add(deviceGroup);
 
     const config = ENTRANCES[entrance];
-    const intro = { t: reduced ? 1 : 0 };
+    const intro = { t: reduced || entrance === "none" ? 1 : 0 };
     let exitProgress = 0;
     let visible = false;
     let canStart = false;
@@ -334,6 +343,10 @@ export default function DeviceModel({
     const resize = () => {
       const rect = host.getBoundingClientRect();
       if (rect.width < 1 || rect.height < 1) return;
+      // Recheck on zoom and display changes; a canvas created at 1x must not
+      // stay at 1x after moving to a Retina display. Bound the device buffer
+      // independently of its fixed CSS slot.
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 3));
       renderer.setSize(rect.width, rect.height, false);
       camera.aspect = rect.width / rect.height;
       fitCamera();
@@ -446,6 +459,8 @@ export default function DeviceModel({
     // Pointer events only change the aim; they never start the render loop.
     const tick = () => {
       if (disposed || contextLost || !visible || document.hidden) return;
+      // Some display/zoom changes update DPR without a CSS resize event.
+      if (renderer.getPixelRatio() !== Math.min(window.devicePixelRatio || 1, 3)) resize();
       // Ease the pointer tilt here rather than in the pointer handler, so the
       // device keeps turning after the cursor stops instead of snapping to
       // wherever it was last seen.
@@ -461,6 +476,7 @@ export default function DeviceModel({
 
     const observer = new ResizeObserver(resize);
     observer.observe(host);
+    window.addEventListener("resize", resize);
     window.addEventListener("scroll", onScroll, { passive: true });
     if (tilt && !reduced && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
       window.addEventListener("pointermove", onPointer, { passive: true });
@@ -515,17 +531,32 @@ export default function DeviceModel({
         texture.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
         owned.push(texture);
 
-        let display: THREE.MeshStandardMaterial | null = null;
+        let display: THREE.MeshBasicMaterial | null = null;
         const model = template.clone(true);
         model.traverse((node) => {
           if (!(node instanceof THREE.Mesh)) return;
-          // Clone shares materials with the template; the display needs its own
-          // so each device on the page can carry a different screen.
+          // An emissive Standard material still reflects the studio lights,
+          // lifting blacks and washing out the screenshot. Only the body is
+          // lit; the display reproduces its sRGB pixels without reflections.
           if (node.material instanceof THREE.MeshStandardMaterial && node.material.name === "Display") {
-            const material = node.material.clone();
-            material.emissiveMap = texture;
-            material.emissive = new THREE.Color(0xffffff);
-            material.needsUpdate = true;
+            const material = new THREE.MeshBasicMaterial({
+              name: "Display",
+              map: texture,
+              toneMapped: false,
+              fog: false,
+            });
+            // UI lettering softens when trilinear filtering blends in the
+            // next smaller mip. A half-level bias retains the finer detail
+            // while keeping mipmaps and anisotropic filtering for the turn.
+            material.onBeforeCompile = (shader) => {
+              shader.fragmentShader = shader.fragmentShader.replace(
+                "#include <map_fragment>",
+                THREE.ShaderChunk.map_fragment.replace(
+                  "texture2D( map, vMapUv )",
+                  "texture2D( map, vMapUv, -0.5 )",
+                ),
+              );
+            };
             node.material = material;
             display = material;
             owned.push(material);
@@ -549,12 +580,12 @@ export default function DeviceModel({
 
         /**
          * Swap the screen with a dip rather than a cut. The display is the
-         * only emissive surface, so dimming it and bringing it back reads as
+         * unlit surface, so dimming it and bringing it back reads as
          * the screen itself changing — which is the one transition a phone can
          * honestly make. A true crossfade would need two display quads or a
          * custom shader for a 0.4 s moment.
          */
-        const material = display as THREE.MeshStandardMaterial | null;
+        const material = display as THREE.MeshBasicMaterial | null;
         if (material) {
           let pending: THREE.Texture | null = null;
           let screenVersion = 0;
@@ -570,18 +601,21 @@ export default function DeviceModel({
               next.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
               pending = next;
               owned.push(next);
-              gsap.killTweensOf(material);
+              gsap.killTweensOf(material.color);
               if (reduced) {
                 // No dip under reduced motion; every texture this instance
                 // loaded is in `owned` and disposed together at teardown.
-                material.emissiveMap = pending;
+                material.map = pending;
+                material.color.setScalar(1);
                 material.needsUpdate = true;
                 pending = null;
                 needsRender = true;
                 return;
               }
-              gsap.to(material, {
-                emissiveIntensity: 0.06,
+              gsap.to(material.color, {
+                r: 0.06,
+                g: 0.06,
+                b: 0.06,
                 duration: 0.18,
                 ease: "power2.in",
                 onUpdate: () => {
@@ -589,11 +623,13 @@ export default function DeviceModel({
                 },
                 onComplete: () => {
                   if (disposed || !pending) return;
-                  material.emissiveMap = pending;
+                  material.map = pending;
                   material.needsUpdate = true;
                   pending = null;
-                  gsap.to(material, {
-                    emissiveIntensity: 1,
+                  gsap.to(material.color, {
+                    r: 1,
+                    g: 1,
+                    b: 1,
                     duration: 0.28,
                     ease: "power2.out",
                     onUpdate: () => {
@@ -630,7 +666,7 @@ export default function DeviceModel({
         onPrepared?.();
         if (screenRef.current !== initialScreen) swapRef.current?.(screenRef.current);
 
-        if (reduced) {
+        if (reduced || entrance === "none") {
           host.dataset.devicePhase = "settled";
           onReady?.(true);
           return;
@@ -690,6 +726,7 @@ export default function DeviceModel({
       swapRef.current = null;
       gsap.ticker.remove(tick);
       observer.disconnect();
+      window.removeEventListener("resize", resize);
       visibilityObserver.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointermove", onPointer);
@@ -701,7 +738,7 @@ export default function DeviceModel({
       // Only this instance's own texture and material; the geometry and the
       // template's materials are shared and outlive it.
       for (const item of owned) {
-        gsap.killTweensOf(item);
+        if (item instanceof THREE.MeshBasicMaterial) gsap.killTweensOf(item.color);
         item.dispose();
       }
       scene.environment?.dispose();

@@ -1,5 +1,5 @@
 export type MarketingSurface = "navigation" | "hero" | "article" | "footer" | "feature" | "other";
-export const taskActions = ["summary-example", "import-guide", "feature-guide", "article-next-step"] as const;
+export const taskActions = ["how-it-works", "summary-example", "import-guide", "feature-guide", "article-next-step"] as const;
 export type MarketingEvent =
   | { event: "app_store_clicked"; surface: MarketingSurface }
   | { event: "task_link_clicked"; action: typeof taskActions[number]; surface: MarketingSurface }
