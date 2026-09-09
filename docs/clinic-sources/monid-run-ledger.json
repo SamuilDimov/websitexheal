@@ -1,0 +1,285 @@
+{
+  "summary": {
+    "runs": 21,
+    "cost_usd": 0.3476,
+    "by_endpoint": {
+      "api.strale.io/x402/address-geocode": 10,
+      "exa/search": 11
+    }
+  },
+  "runs": [
+    {
+      "runId": "01M1YWH4V0JVCTYYT87JTPJ7S5",
+      "provider": "api.strale.io",
+      "endpoint": "/x402/address-geocode",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.02376,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T21:31:32.286Z",
+      "completedAt": "2026-09-07T21:31:34.463Z"
+    },
+    {
+      "runId": "01M1YWH1DAQQSTXEJK727P16N8",
+      "provider": "api.strale.io",
+      "endpoint": "/x402/address-geocode",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.02376,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T21:31:28.764Z",
+      "completedAt": "2026-09-07T21:31:31.041Z"
+    },
+    {
+      "runId": "01M1YWGXZ4YE9YQK19VWEEWNEM",
+      "provider": "api.strale.io",
+      "endpoint": "/x402/address-geocode",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.02376,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T21:31:25.262Z",
+      "completedAt": "2026-09-07T21:31:27.545Z"
+    },
+    {
+      "runId": "01M1YWGTPB1P97BG4N5478WT9Y",
+      "provider": "api.strale.io",
+      "endpoint": "/x402/address-geocode",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.02376,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T21:31:21.894Z",
+      "completedAt": "2026-09-07T21:31:24.137Z"
+    },
+    {
+      "runId": "01M1YWGPZ4BDR8MQ0S4EX4FDM0",
+      "provider": "api.strale.io",
+      "endpoint": "/x402/address-geocode",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.02376,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T21:31:18.216Z",
+      "completedAt": "2026-09-07T21:31:20.606Z"
+    },
+    {
+      "runId": "01M1YWGKEWVXYM7EW5YPAD4STV",
+      "provider": "api.strale.io",
+      "endpoint": "/x402/address-geocode",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.02376,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T21:31:14.516Z",
+      "completedAt": "2026-09-07T21:31:16.846Z"
+    },
+    {
+      "runId": "01M1YWGFS5C66H5FVS9ZQ76MJK",
+      "provider": "api.strale.io",
+      "endpoint": "/x402/address-geocode",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.02376,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T21:31:10.788Z",
+      "completedAt": "2026-09-07T21:31:13.246Z"
+    },
+    {
+      "runId": "01M1YWGC1WF2SEGEA98F1607MZ",
+      "provider": "api.strale.io",
+      "endpoint": "/x402/address-geocode",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.02376,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T21:31:06.908Z",
+      "completedAt": "2026-09-07T21:31:09.527Z"
+    },
+    {
+      "runId": "01M1YWG8E61WN40YVCVP0EZ7F9",
+      "provider": "api.strale.io",
+      "endpoint": "/x402/address-geocode",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.02376,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T21:31:03.231Z",
+      "completedAt": "2026-09-07T21:31:05.705Z"
+    },
+    {
+      "runId": "01M1YWG4F6BK8VM8Z73PW071CZ",
+      "provider": "api.strale.io",
+      "endpoint": "/x402/address-geocode",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.02376,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T21:30:59.168Z",
+      "completedAt": "2026-09-07T21:31:01.849Z"
+    },
+    {
+      "runId": "01M1YWDRD4PTYQSFP2JHPK6SY9",
+      "provider": "exa",
+      "endpoint": "/search",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.01,
+        "currency": "USD"
+      },
+      "resultCount": 2,
+      "createdAt": "2026-09-07T21:29:41.262Z",
+      "completedAt": "2026-09-07T21:29:42.737Z"
+    },
+    {
+      "runId": "01M1YWDR2931DA4SZB5XE6BCV7",
+      "provider": "exa",
+      "endpoint": "/search",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.01,
+        "currency": "USD"
+      },
+      "resultCount": 2,
+      "createdAt": "2026-09-07T21:29:40.895Z",
+      "completedAt": "2026-09-07T21:29:42.733Z"
+    },
+    {
+      "runId": "01M1YWDNJ7CZV2G59K5F86X1JJ",
+      "provider": "exa",
+      "endpoint": "/search",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.01,
+        "currency": "USD"
+      },
+      "resultCount": 2,
+      "createdAt": "2026-09-07T21:29:38.344Z",
+      "completedAt": "2026-09-07T21:29:40.121Z"
+    },
+    {
+      "runId": "01M1YWDN7ZRM00ZAXEF3JXSPTY",
+      "provider": "exa",
+      "endpoint": "/search",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.01,
+        "currency": "USD"
+      },
+      "resultCount": 2,
+      "createdAt": "2026-09-07T21:29:38.254Z",
+      "completedAt": "2026-09-07T21:29:40.115Z"
+    },
+    {
+      "runId": "01M1YWDN6J5607858K3QF7K232",
+      "provider": "exa",
+      "endpoint": "/search",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.01,
+        "currency": "USD"
+      },
+      "resultCount": 2,
+      "createdAt": "2026-09-07T21:29:37.985Z",
+      "completedAt": "2026-09-07T21:29:39.753Z"
+    },
+    {
+      "runId": "01M1YWDJ5BWV0J5TRWYEYZ7AZ4",
+      "provider": "exa",
+      "endpoint": "/search",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.01,
+        "currency": "USD"
+      },
+      "resultCount": 2,
+      "createdAt": "2026-09-07T21:29:34.924Z",
+      "completedAt": "2026-09-07T21:29:36.697Z"
+    },
+    {
+      "runId": "01M1YWDJ56S3DZAM4J50J08ZN3",
+      "provider": "exa",
+      "endpoint": "/search",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.01,
+        "currency": "USD"
+      },
+      "resultCount": 2,
+      "createdAt": "2026-09-07T21:29:34.994Z",
+      "completedAt": "2026-09-07T21:29:36.779Z"
+    },
+    {
+      "runId": "01M1YWDHY61T3Y9WZ4DB1PJ7SS",
+      "provider": "exa",
+      "endpoint": "/search",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.01,
+        "currency": "USD"
+      },
+      "resultCount": 2,
+      "createdAt": "2026-09-07T21:29:34.655Z",
+      "completedAt": "2026-09-07T21:29:37.106Z"
+    },
+    {
+      "runId": "01M1YWDETF6BRN51QQ64JAS5W0",
+      "provider": "exa",
+      "endpoint": "/search",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.01,
+        "currency": "USD"
+      },
+      "resultCount": 2,
+      "createdAt": "2026-09-07T21:29:31.451Z",
+      "completedAt": "2026-09-07T21:29:33.448Z"
+    },
+    {
+      "runId": "01M1YWDETE2P7F06HKCSTHXA1A",
+      "provider": "exa",
+      "endpoint": "/search",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.01,
+        "currency": "USD"
+      },
+      "resultCount": 2,
+      "createdAt": "2026-09-07T21:29:31.448Z",
+      "completedAt": "2026-09-07T21:29:33.417Z"
+    },
+    {
+      "runId": "01M1YWDESH7A0DFC7P8AJDK004",
+      "provider": "exa",
+      "endpoint": "/search",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.01,
+        "currency": "USD"
+      },
+      "resultCount": 2,
+      "createdAt": "2026-09-07T21:29:31.429Z",
+      "completedAt": "2026-09-07T21:29:33.252Z"
+    }
+  ]
+}

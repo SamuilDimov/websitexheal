@@ -1,0 +1,31 @@
+{
+  "observedAt": "2026-09-08T21:41:02.316Z",
+  "origin": "http://127.0.0.1:4178",
+  "method": "Unmocked OpenFreeMap style/tiles; source readiness, UK filter, synchronized Holosophy preview, pan and explicit area search in both engines.",
+  "results": [
+    {
+      "engine": "chromium",
+      "sourceLoaded": true,
+      "initialUKResults": 4,
+      "selected": "holosophy-london",
+      "searchedBounds": "-0.157,51.472,0.015,51.540",
+      "resultText": "3 in this area · 0 connected · 9 in catalogue",
+      "successfulMapResponses": 65,
+      "failedMapResponses": [],
+      "errors": [],
+      "screenshot": "/private/var/folders/c4/tqkmrjwn67l0hj148qg0yxzm0000gn/T/opencode/xheal-refined-real-map-chromium.png"
+    },
+    {
+      "engine": "webkit",
+      "sourceLoaded": true,
+      "initialUKResults": 4,
+      "selected": "holosophy-london",
+      "searchedBounds": "-0.156,51.472,0.014,51.540",
+      "resultText": "3 in this area · 0 connected · 9 in catalogue",
+      "successfulMapResponses": 66,
+      "failedMapResponses": [],
+      "errors": [],
+      "screenshot": "/private/var/folders/c4/tqkmrjwn67l0hj148qg0yxzm0000gn/T/opencode/xheal-refined-real-map-webkit.png"
+    }
+  ]
+}

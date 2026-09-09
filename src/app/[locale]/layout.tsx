@@ -6,12 +6,19 @@ import { routing } from "@/i18n/routing";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import MagneticHover from "@/components/ui/MagneticHover";
+import PointerTilt from "@/components/ui/PointerTilt";
 import ClientMessagesProvider from "@/components/ClientMessagesProvider";
 import { buildMetadata } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { siteIdentity } from "@/lib/structured-data";
+import MarketingInteractions from "@/components/MarketingInteractions";
+import AudienceProvider from "@/components/AudienceProvider";
 
+// One typeface and three weights throughout the English-only site.
 const manrope = Manrope({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["400", "500", "600"],
   variable: "--font-manrope",
   display: "swap",
 });
@@ -59,7 +66,12 @@ export default async function LocaleLayout({ children, params }: Props) {
   setRequestLocale(locale);
 
   return (
-    <html lang={locale} className={manrope.variable} data-scroll-behavior="smooth">
+    <html
+      lang={locale}
+      className={manrope.variable}
+      data-surface="light"
+      data-scroll-behavior="smooth"
+    >
       <head>
         {/*
           One-time cleanup of legacy cookie-consent storage from the old
@@ -79,15 +91,27 @@ export default async function LocaleLayout({ children, params }: Props) {
         />
       </head>
       <body className="bg-xbg text-xprimary antialiased">
+        <JsonLd data={siteIdentity} />
+        <MagneticHover />
+        <PointerTilt />
+        <MarketingInteractions />
         <ClientMessagesProvider
           locale={locale}
-          namespaces={["Navbar", "Footer", "Newsletter", "Compliance"]}
+          namespaces={[
+            "Navbar",
+            "ProNavbar",
+            "AudienceSwitch",
+            "Footer",
+            "Newsletter",
+            "Closing",
+            "Compliance",
+          ]}
         >
-          <div className="page-wrapper w-full relative overflow-x-clip">
+          <AudienceProvider>
             <Navbar />
             <main className="main-wrapper">{children}</main>
             <Footer />
-          </div>
+          </AudienceProvider>
         </ClientMessagesProvider>
       </body>
     </html>

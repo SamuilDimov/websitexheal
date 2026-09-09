@@ -14,7 +14,7 @@ export async function generateMetadata({
   return buildMetadata({
     locale,
     path: "/health-timeline",
-    title: `${t("feature5Title")} | xHeal`,
+    title: "Personal Health Record App & Timeline | xHeal",
     description: t("feature5Description"),
     image: featureVisuals["health-timeline"].images[0].src,
     translated: true,

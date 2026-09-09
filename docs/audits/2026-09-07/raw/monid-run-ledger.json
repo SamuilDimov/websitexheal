@@ -1,0 +1,770 @@
+{
+  "summary": {
+    "runs": 58,
+    "cost_usd": 1.9392,
+    "by_endpoint": {
+      "exa/search": 7,
+      "api.strale.io/x402/google-search": 6,
+      "semrush/keyword_metrics": 42,
+      "semrush/ai_brand_stats": 1,
+      "ahrefs/site-explorer/metrics": 1,
+      "api.strale.io/x402/seo-audit": 1
+    }
+  },
+  "runs": [
+    {
+      "runId": "01M1YV4QQWDERJAP7DJMTR8K20",
+      "provider": "exa",
+      "endpoint": "/search",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.01,
+        "currency": "USD"
+      },
+      "resultCount": 3,
+      "createdAt": "2026-09-07T21:07:17.122Z",
+      "completedAt": "2026-09-07T21:07:19.206Z"
+    },
+    {
+      "runId": "01M1YTT4NABPQWGKC7T7NE8G54",
+      "provider": "api.strale.io",
+      "endpoint": "/x402/google-search",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.1188,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T21:01:29.940Z",
+      "completedAt": "2026-09-07T21:01:32.552Z"
+    },
+    {
+      "runId": "01M1YTT4E690XBQNE1G5695VM9",
+      "provider": "api.strale.io",
+      "endpoint": "/x402/google-search",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.1188,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T21:01:29.641Z",
+      "completedAt": "2026-09-07T21:01:32.047Z"
+    },
+    {
+      "runId": "01M1YTT4B27T001BY29X6N6Z32",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T21:01:29.595Z",
+      "completedAt": "2026-09-07T21:01:30.732Z"
+    },
+    {
+      "runId": "01M1YTT27XKCRCRT42CTA76PF9",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T21:01:27.407Z",
+      "completedAt": "2026-09-07T21:01:28.684Z"
+    },
+    {
+      "runId": "01M1YTT27K6Y0JPSYV14H2SG0X",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T21:01:27.398Z",
+      "completedAt": "2026-09-07T21:01:28.553Z"
+    },
+    {
+      "runId": "01M1YTT24HYNNSN38Z95Q42ZB5",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T21:01:27.401Z",
+      "completedAt": "2026-09-07T21:01:28.468Z"
+    },
+    {
+      "runId": "01M1YTSZWBR62M0RPNSPP8Y6J8",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T21:01:25.048Z",
+      "completedAt": "2026-09-07T21:01:26.291Z"
+    },
+    {
+      "runId": "01M1YTSZVVCE416G1RMEF8KFZ9",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T21:01:25.112Z",
+      "completedAt": "2026-09-07T21:01:26.243Z"
+    },
+    {
+      "runId": "01M1YTSZSTWKH0EE6TRBEC15MY",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T21:01:24.937Z",
+      "completedAt": "2026-09-07T21:01:26.153Z"
+    },
+    {
+      "runId": "01M1YTSXH0N06BGT45KK1PRWDG",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T21:01:22.589Z",
+      "completedAt": "2026-09-07T21:01:23.874Z"
+    },
+    {
+      "runId": "01M1YTSXG0FTMYAS0V2S1DMSQ7",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T21:01:22.569Z",
+      "completedAt": "2026-09-07T21:01:23.779Z"
+    },
+    {
+      "runId": "01M1YTSXF729BHJ1755G5GEXS9",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T21:01:22.572Z",
+      "completedAt": "2026-09-07T21:01:23.824Z"
+    },
+    {
+      "runId": "01M1YTQS552QBXKAYY687WCNTJ",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T21:00:12.564Z",
+      "completedAt": "2026-09-07T21:00:13.718Z"
+    },
+    {
+      "runId": "01M1YTQQ5XHRT0YKMYM6Q50C7M",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T21:00:10.541Z",
+      "completedAt": "2026-09-07T21:00:11.765Z"
+    },
+    {
+      "runId": "01M1YTQQ1T804AYW7PB4AQY8JP",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T21:00:10.497Z",
+      "completedAt": "2026-09-07T21:00:12.039Z"
+    },
+    {
+      "runId": "01M1YTQPXWJ1B7FXBSVQPD9Y4P",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T21:00:10.277Z",
+      "completedAt": "2026-09-07T21:00:11.455Z"
+    },
+    {
+      "runId": "01M1YTQP7B60CMR1WCJ0CYB3FP",
+      "provider": "api.strale.io",
+      "endpoint": "/x402/google-search",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.1188,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T21:00:09.782Z",
+      "completedAt": "2026-09-07T21:00:12.384Z"
+    },
+    {
+      "runId": "01M1YTQMWQ043PHSBSJPTTDYHF",
+      "provider": "api.strale.io",
+      "endpoint": "/x402/google-search",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.1188,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T21:00:08.413Z",
+      "completedAt": "2026-09-07T21:00:11.508Z"
+    },
+    {
+      "runId": "01M1YTQMW479ZD1SXVHS732XWR",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T21:00:08.324Z",
+      "completedAt": "2026-09-07T21:00:09.426Z"
+    },
+    {
+      "runId": "01M1YTQMFJP40S3QQQ4N0JY42G",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T21:00:07.804Z",
+      "completedAt": "2026-09-07T21:00:09.007Z"
+    },
+    {
+      "runId": "01M1YTQMBPA0TTGXWPGFZRAW0N",
+      "provider": "api.strale.io",
+      "endpoint": "/x402/google-search",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.1188,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T21:00:07.989Z",
+      "completedAt": "2026-09-07T21:00:12.970Z"
+    },
+    {
+      "runId": "01M1YTQKFSWPRH611523VEPNP0",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T21:00:06.927Z",
+      "completedAt": "2026-09-07T21:00:08.958Z"
+    },
+    {
+      "runId": "01M1YTQJKSRRSVJG8ZE2VJEW18",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T21:00:05.881Z",
+      "completedAt": "2026-09-07T21:00:07.057Z"
+    },
+    {
+      "runId": "01M1YTQJHF3D17FR6XHHY514FJ",
+      "provider": "exa",
+      "endpoint": "/search",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.01,
+        "currency": "USD"
+      },
+      "resultCount": 3,
+      "createdAt": "2026-09-07T21:00:05.796Z",
+      "completedAt": "2026-09-07T21:00:08.482Z"
+    },
+    {
+      "runId": "01M1YTQJ4TY8DDX8KBENR27X8M",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T21:00:05.433Z",
+      "completedAt": "2026-09-07T21:00:06.658Z"
+    },
+    {
+      "runId": "01M1YTQG2RJF7R29E2KTF3H9NP",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T21:00:03.478Z",
+      "completedAt": "2026-09-07T21:00:04.707Z"
+    },
+    {
+      "runId": "01M1YTQFSBHCE9KXYFYW8T6YAS",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T21:00:03.730Z",
+      "completedAt": "2026-09-07T21:00:05.200Z"
+    },
+    {
+      "runId": "01M1YTQFQ37FQCGF5DDYS0PZDA",
+      "provider": "exa",
+      "endpoint": "/search",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.01,
+        "currency": "USD"
+      },
+      "resultCount": 3,
+      "createdAt": "2026-09-07T21:00:02.891Z",
+      "completedAt": "2026-09-07T21:00:04.670Z"
+    },
+    {
+      "runId": "01M1YTQFQ1TXQ431Y7RXH5XSSC",
+      "provider": "exa",
+      "endpoint": "/search",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.01,
+        "currency": "USD"
+      },
+      "resultCount": 3,
+      "createdAt": "2026-09-07T21:00:03.665Z",
+      "completedAt": "2026-09-07T21:00:06.564Z"
+    },
+    {
+      "runId": "01M1YTQFHTQFSM9072991YTDM4",
+      "provider": "exa",
+      "endpoint": "/search",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.01,
+        "currency": "USD"
+      },
+      "resultCount": 3,
+      "createdAt": "2026-09-07T21:00:03.409Z",
+      "completedAt": "2026-09-07T21:00:06.086Z"
+    },
+    {
+      "runId": "01M1YTQF7D4RJH3SZZNYXYECJQ",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T21:00:02.559Z",
+      "completedAt": "2026-09-07T21:00:04.153Z"
+    },
+    {
+      "runId": "01M1YTQDQ72SR157XGP90NGPNE",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T21:00:00.855Z",
+      "completedAt": "2026-09-07T21:00:02.019Z"
+    },
+    {
+      "runId": "01M1YTQCY3ZPAVQ7F0D5VKG8TJ",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T21:00:00.109Z",
+      "completedAt": "2026-09-07T21:00:01.442Z"
+    },
+    {
+      "runId": "01M1YTQCQTE04VARJ9CYR2WE5Y",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T20:59:59.864Z",
+      "completedAt": "2026-09-07T21:00:01.088Z"
+    },
+    {
+      "runId": "01M1YTQBEZ6DF9EXHK9TV6PMZR",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T20:59:58.522Z",
+      "completedAt": "2026-09-07T20:59:59.698Z"
+    },
+    {
+      "runId": "01M1YTQARCYY0E60BB1WX166G1",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T20:59:57.822Z",
+      "completedAt": "2026-09-07T20:59:58.836Z"
+    },
+    {
+      "runId": "01M1YTQAE4WJ68QF1XPR62FSDP",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T20:59:57.507Z",
+      "completedAt": "2026-09-07T20:59:58.652Z"
+    },
+    {
+      "runId": "01M1YTQ9D2ET0T3XEM3VTKJTVQ",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T20:59:56.437Z",
+      "completedAt": "2026-09-07T20:59:57.397Z"
+    },
+    {
+      "runId": "01M1YTQ86QXCY3QS8WEG80PMVQ",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T20:59:55.235Z",
+      "completedAt": "2026-09-07T20:59:56.378Z"
+    },
+    {
+      "runId": "01M1YTQ7NYQRABPQXDBZ0XPJT6",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T20:59:55.437Z",
+      "completedAt": "2026-09-07T20:59:56.608Z"
+    },
+    {
+      "runId": "01M1YTQ77KH4JPFYHX558GD3KX",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T20:59:54.201Z",
+      "completedAt": "2026-09-07T20:59:55.344Z"
+    },
+    {
+      "runId": "01M1YTQ5V619TT8B01X97ZX4A3",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T20:59:52.883Z",
+      "completedAt": "2026-09-07T20:59:54.098Z"
+    },
+    {
+      "runId": "01M1YTQ5E5YXY7YPC4P0MVR0DY",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T20:59:52.372Z",
+      "completedAt": "2026-09-07T20:59:53.555Z"
+    },
+    {
+      "runId": "01M1YTQ505R75A51CWWD0WM364",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T20:59:51.955Z",
+      "completedAt": "2026-09-07T20:59:53.099Z"
+    },
+    {
+      "runId": "01M1YTQ2Q9BNSY5EAX1BB22PE4",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T20:59:49.581Z",
+      "completedAt": "2026-09-07T20:59:50.722Z"
+    },
+    {
+      "runId": "01M1YTQ2KS7V7NECSBGEHFDQ1R",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T20:59:49.484Z",
+      "completedAt": "2026-09-07T20:59:50.801Z"
+    },
+    {
+      "runId": "01M1YTQ2ED12PXXYVKVP18EJ70",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T20:59:49.414Z",
+      "completedAt": "2026-09-07T20:59:50.407Z"
+    },
+    {
+      "runId": "01M1YTQ09XZ4CH9WYQBGQ8CQ2C",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T20:59:47.103Z",
+      "completedAt": "2026-09-07T20:59:48.281Z"
+    },
+    {
+      "runId": "01M1YTQ09J9GQ1EDK0F4HAQVGZ",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T20:59:47.091Z",
+      "completedAt": "2026-09-07T20:59:48.115Z"
+    },
+    {
+      "runId": "01M1YTQ096PSRV3MSKA8NKV6VT",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T20:59:47.088Z",
+      "completedAt": "2026-09-07T20:59:48.234Z"
+    },
+    {
+      "runId": "01M1YTP78G1JZ20W0ZC5277FXM",
+      "provider": "exa",
+      "endpoint": "/search",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.01,
+        "currency": "USD"
+      },
+      "resultCount": 5,
+      "createdAt": "2026-09-07T20:59:21.471Z",
+      "completedAt": "2026-09-07T20:59:23.347Z"
+    },
+    {
+      "runId": "01M1YTP78BR7CAR0NE5YN7Y2BM",
+      "provider": "exa",
+      "endpoint": "/search",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.01,
+        "currency": "USD"
+      },
+      "resultCount": 5,
+      "createdAt": "2026-09-07T20:59:21.592Z",
+      "completedAt": "2026-09-07T20:59:23.341Z"
+    },
+    {
+      "runId": "01M1YTP78964H4BEWS2KSEMDP6",
+      "provider": "semrush",
+      "endpoint": "/ai_brand_stats",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.5,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T20:59:21.577Z",
+      "completedAt": "2026-09-07T20:59:22.924Z"
+    },
+    {
+      "runId": "01M1YTP782F8A9KZCDDC2NFASS",
+      "provider": "api.strale.io",
+      "endpoint": "/x402/google-search",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.1188,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T20:59:21.583Z",
+      "completedAt": "2026-09-07T20:59:24.411Z"
+    },
+    {
+      "runId": "01M1YTNJ112BJNYTZ7EK57AC72",
+      "provider": "semrush",
+      "endpoint": "/keyword_metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.004,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T20:58:59.902Z",
+      "completedAt": "2026-09-07T20:59:01.178Z"
+    },
+    {
+      "runId": "01M1YTNHQCGBJV3R56VZDA99C5",
+      "provider": "ahrefs",
+      "endpoint": "/site-explorer/metrics",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.132,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T20:58:59.439Z",
+      "completedAt": "2026-09-07T20:59:00.882Z"
+    },
+    {
+      "runId": "01M1YTNHDF0PV7632RRRWPS0G1",
+      "provider": "api.strale.io",
+      "endpoint": "/x402/seo-audit",
+      "status": "COMPLETED",
+      "cost": {
+        "value": 0.3564,
+        "currency": "USD"
+      },
+      "resultCount": 1,
+      "createdAt": "2026-09-07T20:58:59.119Z",
+      "completedAt": "2026-09-07T20:59:02.346Z"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "type": "keyword_metrics",
+  "data": {
+    "search_volume": 110,
+    "cpc": 152,
+    "keyword_difficulty": 27,
+    "competitive_density": 46,
+    "number_of_results": 110,
+    "intents": [
+      "COMMERCIAL"
+    ],
+    "trends": [
+      80,
+      80,
+      49,
+      34,
+      100,
+      80,
+      66,
+      100,
+      66,
+      66,
+      66,
+      66
+    ],
+    "serp_features": [
+      "LOCAL_PACK",
+      "PEOPLE_ALSO_ASK",
+      "VIDEO",
+      "RELATED_SEARCHES"
+    ]
+  }
+}

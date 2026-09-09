@@ -1,4 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# xHeal website
+
+Next.js static website with a light consumer experience at `/` and a dark
+Provider Workspace experience at `/professionals`, plus a sourced clinic and
+biohacking map at `/clinics`.
+
+## V3 design
+
+The visual baseline is `SamuilDimov/websitexheal` at commit `7e9f7a2`
+(`redesign/light-site`), with the [overview recording](https://streamable.com/tofp0m)
+as the desktop reference. V3 publishes English-only URLs; historical `/bg/...`
+links redirect to their English equivalents through the CloudFront URL router.
+
+Shared design tokens live in `src/app/[locale]/globals.css`. The consumer flow
+is composed in `src/app/[locale]/page.tsx`; professional sections live in
+`src/components/professionals/`. `DeviceCanvas` renders a static product poster
+before progressively enhancing it with the shared, lazy-loaded 3D device.
+Mobile, reduced-motion and save-data visitors retain responsive posters;
+eligible desktop devices enhance near the viewport after an idle delay.
+Regenerate static WebP variants with `npm run images:generate` after adding
+images to the generator inputs.
+
+The consumer story is “See how your health fits together.” A readable, fictional
+source-to-summary example appears on the homepage and reports page. The
+professional page shows the consent-to-context workflow before business
+analytics. Feature pages have task-specific walkthroughs, and article actions
+lead to relevant guides. See the [September 9 refinement notes](docs/audits/2026-09-09/implementation.md).
+
+For browser checks, install the test engines once with
+`npx playwright install chromium webkit`, then run `npm run test:e2e`.
+CI uses Node.js 22 and npm 10. Verify a clean `npm ci` when changing dependencies;
+the lockfile includes next-intl's optional SWC peer separately from Next's pinned
+helper version. Regenerate it with the CI npm version if peer resolution differs.
+To check an already-running static preview, use
+`PLAYWRIGHT_BASE_URL=http://127.0.0.1:4178 npx playwright test`.
+Use `VALIDATION_PORT` to select a free port for `npm run validate:production`.
+
+## Clinic map and forms
+
+The initial catalogue contains nine researched locations across five countries.
+Country shards, clustered pins, searchable lists, source-backed profiles,
+location pages and correction/claim requests are implemented. London and the
+UK have initial editorial approval for search indexation; smaller lists remain
+browsable. Listing research, ownership, credentials and xHeal connection are
+separate states.
+
+- [Catalogue maintenance and existing-product sharing contract](docs/clinic-map-implementation.md)
+- [HubSpot and alternative form configuration](docs/form-delivery.md)
+- [Measurement event contract](docs/marketing-measurement.md)
+- [Audit implementation status](docs/audits/2026-09-07/implementation.md)
+
+Copy `.env.example` to `.env.local` and supply the public HubSpot form identifiers
+and consumer web-app origin when available. Without form configuration, the
+website offers an explicitly labeled email draft. The provider mapping table
+is initially empty; the directory does not infer a production connection from
+development seed data.
+
+`npm run build` validates/regenerates the country shards and copies the matching
+MapLibre module workers into `public/vendor/`. Their generated versioned paths
+and license are included in the static export. OpenFreeMap Positron is the
+default style; a licensed alternative can be set with `NEXT_PUBLIC_MAP_STYLE_URL`.
 
 ## Getting Started
 
@@ -33,9 +93,9 @@ Never expose either value through a `NEXT_PUBLIC_` variable or GitHub Actions.
 With `RESEND_API_KEY` intentionally empty, the dormant endpoint returns HTTP
 503 and is not included in deployment smoke tests.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+You can start editing the page by modifying `src/app/[locale]/page.tsx`. The page auto-updates as you edit the file.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to load Manrope at weights 400, 500 and 600.
 
 ## Learn More
 
@@ -55,6 +115,16 @@ npm run build
 npm run validate:export
 npm run validate:production
 ```
+
+`npm run validate:release` runs source, unit, infrastructure, build and static
+checks. `npm run test:e2e` covers Chromium and WebKit. `npm run test:forms` builds
+an isolated `.next-forms-export/` using fake HubSpot IDs and exercises intercepted
+receipt, validation, duplicate-submit, timeout and retry paths; it leaves the
+normal `out/` export in place. It does not verify delivery to a live HubSpot portal.
+It also exercises synthetic connected, expired and unavailable sharing handoffs.
+The temporary test route is removed after the run and rejects normal builds.
+Run configured tests separately from normal builds. PRs receive read-only
+validation through `.github/workflows/validate.yml`.
 
 `npm start` serves `out/` locally through the same URL-routing function used by
 CloudFront. Production deployment is handled by `.github/workflows/deploy-aws.yml`.

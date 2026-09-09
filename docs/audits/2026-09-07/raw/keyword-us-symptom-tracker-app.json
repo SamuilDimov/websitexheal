@@ -1,0 +1,35 @@
+{
+  "type": "keyword_metrics",
+  "data": {
+    "search_volume": 480,
+    "cpc": 200,
+    "keyword_difficulty": 37,
+    "competitive_density": 25,
+    "number_of_results": 120,
+    "intents": [
+      "INFORMATIONAL"
+    ],
+    "trends": [
+      59,
+      100,
+      59,
+      59,
+      39,
+      48,
+      39,
+      39,
+      32,
+      48,
+      59,
+      59
+    ],
+    "serp_features": [
+      "ADS_BOTTOM",
+      "PEOPLE_ALSO_ASK",
+      "SITELINKS",
+      "VIDEO",
+      "DISCUSSIONS_AND_FORUMS",
+      "AI_OVERVIEW"
+    ]
+  }
+}

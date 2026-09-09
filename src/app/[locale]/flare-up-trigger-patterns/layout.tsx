@@ -14,7 +14,7 @@ export async function generateMetadata({
   return buildMetadata({
     locale,
     path: "/flare-up-trigger-patterns",
-    title: `${t("feature2Title")} | xHeal`,
+    title: "Symptom Tracking & Flare-Up Patterns | xHeal",
     description: t("feature2Description"),
     image: featureVisuals["flare-up-trigger-patterns"].images[0].src,
     translated: true,

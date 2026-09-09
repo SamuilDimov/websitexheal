@@ -1,0 +1,798 @@
+{
+  "/images/blog/apple-watch-metrics.jpg": {
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      {
+        "src": "/images/optimized/blog-apple-watch-metrics-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/blog-apple-watch-metrics-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/blog-apple-watch-metrics-1024.webp",
+        "width": 1024
+      }
+    ]
+  },
+  "/images/blog/doctor-visit.jpg": {
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      {
+        "src": "/images/optimized/blog-doctor-visit-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/blog-doctor-visit-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/blog-doctor-visit-1024.webp",
+        "width": 1024
+      }
+    ]
+  },
+  "/images/blog/flare-up-prediction.jpg": {
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      {
+        "src": "/images/optimized/blog-flare-up-prediction-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/blog-flare-up-prediction-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/blog-flare-up-prediction-1024.webp",
+        "width": 1024
+      }
+    ]
+  },
+  "/images/blog/headache-problems-1.png": {
+    "width": 1290,
+    "height": 2796,
+    "variants": [
+      {
+        "src": "/images/optimized/blog-headache-problems-1-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/blog-headache-problems-1-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/blog-headache-problems-1-1280.webp",
+        "width": 1280
+      }
+    ]
+  },
+  "/images/blog/headache-problems-2.png": {
+    "width": 1290,
+    "height": 2796,
+    "variants": [
+      {
+        "src": "/images/optimized/blog-headache-problems-2-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/blog-headache-problems-2-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/blog-headache-problems-2-1280.webp",
+        "width": 1280
+      }
+    ]
+  },
+  "/images/blog/headache-problems-3.png": {
+    "width": 1290,
+    "height": 2796,
+    "variants": [
+      {
+        "src": "/images/optimized/blog-headache-problems-3-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/blog-headache-problems-3-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/blog-headache-problems-3-1280.webp",
+        "width": 1280
+      }
+    ]
+  },
+  "/images/blog/headaches-eye-exam-cover.jpg": {
+    "width": 1600,
+    "height": 800,
+    "variants": [
+      {
+        "src": "/images/optimized/blog-headaches-eye-exam-cover-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/blog-headaches-eye-exam-cover-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/blog-headaches-eye-exam-cover-1280.webp",
+        "width": 1280
+      }
+    ]
+  },
+  "/images/blog/health-awareness.jpg": {
+    "width": 1351,
+    "height": 1691,
+    "variants": [
+      {
+        "src": "/images/optimized/blog-health-awareness-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/blog-health-awareness-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/blog-health-awareness-1280.webp",
+        "width": 1280
+      }
+    ]
+  },
+  "/images/blog/hidden-triggers.jpg": {
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      {
+        "src": "/images/optimized/blog-hidden-triggers-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/blog-hidden-triggers-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/blog-hidden-triggers-1024.webp",
+        "width": 1024
+      }
+    ]
+  },
+  "/images/blog/hrv-explained.jpg": {
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      {
+        "src": "/images/optimized/blog-hrv-explained-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/blog-hrv-explained-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/blog-hrv-explained-1024.webp",
+        "width": 1024
+      }
+    ]
+  },
+  "/images/blog/insulin-resistance.jpg": {
+    "width": 1080,
+    "height": 1350,
+    "variants": [
+      {
+        "src": "/images/optimized/blog-insulin-resistance-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/blog-insulin-resistance-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/blog-insulin-resistance-1080.webp",
+        "width": 1080
+      }
+    ]
+  },
+  "/images/blog/lab-tests-missed.jpg": {
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      {
+        "src": "/images/optimized/blog-lab-tests-missed-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/blog-lab-tests-missed-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/blog-lab-tests-missed-1024.webp",
+        "width": 1024
+      }
+    ]
+  },
+  "/images/blog/medical-records-timeline.jpg": {
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      {
+        "src": "/images/optimized/blog-medical-records-timeline-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/blog-medical-records-timeline-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/blog-medical-records-timeline-1024.webp",
+        "width": 1024
+      }
+    ]
+  },
+  "/images/blog/newsletter-cover.jpg": {
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      {
+        "src": "/images/optimized/blog-newsletter-cover-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/blog-newsletter-cover-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/blog-newsletter-cover-1024.webp",
+        "width": 1024
+      }
+    ]
+  },
+  "/images/blog/overtraining.jpg": {
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      {
+        "src": "/images/optimized/blog-overtraining-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/blog-overtraining-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/blog-overtraining-1024.webp",
+        "width": 1024
+      }
+    ]
+  },
+  "/images/blog/sleep-stress-nutrition.jpg": {
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      {
+        "src": "/images/optimized/blog-sleep-stress-nutrition-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/blog-sleep-stress-nutrition-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/blog-sleep-stress-nutrition-1024.webp",
+        "width": 1024
+      }
+    ]
+  },
+  "/images/blog/specialist-report.jpg": {
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      {
+        "src": "/images/optimized/blog-specialist-report-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/blog-specialist-report-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/blog-specialist-report-1024.webp",
+        "width": 1024
+      }
+    ]
+  },
+  "/images/closing-phone.webp": {
+    "width": 1100,
+    "height": 2548,
+    "variants": [
+      {
+        "src": "/images/optimized/closing-phone-256.webp",
+        "width": 256
+      },
+      {
+        "src": "/images/optimized/closing-phone-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/closing-phone-512.webp",
+        "width": 512
+      },
+      {
+        "src": "/images/optimized/closing-phone-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/closing-phone-1100.webp",
+        "width": 1100
+      }
+    ]
+  },
+  "/images/kalin.png": {
+    "width": 712,
+    "height": 720,
+    "variants": [
+      {
+        "src": "/images/optimized/kalin-72.webp",
+        "width": 72
+      },
+      {
+        "src": "/images/optimized/kalin-144.webp",
+        "width": 144
+      },
+      {
+        "src": "/images/optimized/kalin-384.webp",
+        "width": 384
+      }
+    ]
+  },
+  "/images/kristiyan.png": {
+    "width": 241,
+    "height": 301,
+    "variants": [
+      {
+        "src": "/images/optimized/kristiyan-72.webp",
+        "width": 72
+      },
+      {
+        "src": "/images/optimized/kristiyan-144.webp",
+        "width": 144
+      },
+      {
+        "src": "/images/optimized/kristiyan-241.webp",
+        "width": 241
+      }
+    ]
+  },
+  "/images/nikolay-k.png": {
+    "width": 1318,
+    "height": 1880,
+    "variants": [
+      {
+        "src": "/images/optimized/nikolay-k-72.webp",
+        "width": 72
+      },
+      {
+        "src": "/images/optimized/nikolay-k-144.webp",
+        "width": 144
+      },
+      {
+        "src": "/images/optimized/nikolay-k-384.webp",
+        "width": 384
+      }
+    ]
+  },
+  "/images/nikolay-m.png": {
+    "width": 1493,
+    "height": 1800,
+    "variants": [
+      {
+        "src": "/images/optimized/nikolay-m-72.webp",
+        "width": 72
+      },
+      {
+        "src": "/images/optimized/nikolay-m-144.webp",
+        "width": 144
+      },
+      {
+        "src": "/images/optimized/nikolay-m-384.webp",
+        "width": 384
+      }
+    ]
+  },
+  "/images/provider-workspace-laptop.webp": {
+    "width": 1800,
+    "height": 1384,
+    "variants": [
+      {
+        "src": "/images/optimized/provider-workspace-laptop-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/provider-workspace-laptop-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/provider-workspace-laptop-1280.webp",
+        "width": 1280
+      }
+    ]
+  },
+  "/images/provider-workspace.webp": {
+    "width": 2200,
+    "height": 1248,
+    "variants": [
+      {
+        "src": "/images/optimized/provider-workspace-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/provider-workspace-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/provider-workspace-1280.webp",
+        "width": 1280
+      }
+    ]
+  },
+  "/images/rayna.jpg": {
+    "width": 2986,
+    "height": 3600,
+    "variants": [
+      {
+        "src": "/images/optimized/rayna-72.webp",
+        "width": 72
+      },
+      {
+        "src": "/images/optimized/rayna-144.webp",
+        "width": 144
+      },
+      {
+        "src": "/images/optimized/rayna-384.webp",
+        "width": 384
+      }
+    ]
+  },
+  "/images/screens-hero.webp": {
+    "width": 1024,
+    "height": 2180,
+    "variants": [
+      {
+        "src": "/images/optimized/screens-hero-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/screens-hero-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/screens-hero-1024.webp",
+        "width": 1024
+      }
+    ]
+  },
+  "/images/screenshots/chat-flare-up.png": {
+    "width": 730,
+    "height": 1583,
+    "variants": [
+      {
+        "src": "/images/optimized/screenshots-chat-flare-up-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/screenshots-chat-flare-up-730.webp",
+        "width": 730
+      }
+    ]
+  },
+  "/images/screenshots/doctor-report.webp": {
+    "width": 730,
+    "height": 1583,
+    "variants": [
+      {
+        "src": "/images/optimized/screenshots-doctor-report-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/screenshots-doctor-report-730.webp",
+        "width": 730
+      }
+    ]
+  },
+  "/images/screenshots/flare-up-insights.png": {
+    "width": 730,
+    "height": 1583,
+    "variants": [
+      {
+        "src": "/images/optimized/screenshots-flare-up-insights-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/screenshots-flare-up-insights-730.webp",
+        "width": 730
+      }
+    ]
+  },
+  "/images/screenshots/health-awareness.webp": {
+    "width": 730,
+    "height": 1583,
+    "variants": [
+      {
+        "src": "/images/optimized/screenshots-health-awareness-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/screenshots-health-awareness-730.webp",
+        "width": 730
+      }
+    ]
+  },
+  "/images/screenshots/log-flare-up.webp": {
+    "width": 730,
+    "height": 1583,
+    "variants": [
+      {
+        "src": "/images/optimized/screenshots-log-flare-up-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/screenshots-log-flare-up-730.webp",
+        "width": 730
+      }
+    ]
+  },
+  "/images/screenshots/log-life-event.webp": {
+    "width": 730,
+    "height": 1583,
+    "variants": [
+      {
+        "src": "/images/optimized/screenshots-log-life-event-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/screenshots-log-life-event-730.webp",
+        "width": 730
+      }
+    ]
+  },
+  "/images/screenshots/log-medication.png": {
+    "width": 730,
+    "height": 1583,
+    "variants": [
+      {
+        "src": "/images/optimized/screenshots-log-medication-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/screenshots-log-medication-730.webp",
+        "width": 730
+      }
+    ]
+  },
+  "/images/screenshots/log-peptide.webp": {
+    "width": 730,
+    "height": 1583,
+    "variants": [
+      {
+        "src": "/images/optimized/screenshots-log-peptide-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/screenshots-log-peptide-730.webp",
+        "width": 730
+      }
+    ]
+  },
+  "/images/screenshots/log-supplement.webp": {
+    "width": 730,
+    "height": 1583,
+    "variants": [
+      {
+        "src": "/images/optimized/screenshots-log-supplement-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/screenshots-log-supplement-730.webp",
+        "width": 730
+      }
+    ]
+  },
+  "/images/screenshots/mindfulness-breathing.webp": {
+    "width": 1290,
+    "height": 2796,
+    "variants": [
+      {
+        "src": "/images/optimized/screenshots-mindfulness-breathing-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/screenshots-mindfulness-breathing-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/screenshots-mindfulness-breathing-1280.webp",
+        "width": 1280
+      }
+    ]
+  },
+  "/images/screenshots/mindfulness-dashboard.png": {
+    "width": 1290,
+    "height": 2796,
+    "variants": [
+      {
+        "src": "/images/optimized/screenshots-mindfulness-dashboard-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/screenshots-mindfulness-dashboard-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/screenshots-mindfulness-dashboard-1280.webp",
+        "width": 1280
+      }
+    ]
+  },
+  "/images/screenshots/nutrition-dashboard.png": {
+    "width": 1290,
+    "height": 2796,
+    "variants": [
+      {
+        "src": "/images/optimized/screenshots-nutrition-dashboard-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/screenshots-nutrition-dashboard-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/screenshots-nutrition-dashboard-1280.webp",
+        "width": 1280
+      }
+    ]
+  },
+  "/images/screenshots/nutrition-meal-analysis.webp": {
+    "width": 1206,
+    "height": 2622,
+    "variants": [
+      {
+        "src": "/images/optimized/screenshots-nutrition-meal-analysis-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/screenshots-nutrition-meal-analysis-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/screenshots-nutrition-meal-analysis-1206.webp",
+        "width": 1206
+      }
+    ]
+  },
+  "/images/screenshots/nutrition-photo-analysis.webp": {
+    "width": 1206,
+    "height": 2622,
+    "variants": [
+      {
+        "src": "/images/optimized/screenshots-nutrition-photo-analysis-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/screenshots-nutrition-photo-analysis-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/screenshots-nutrition-photo-analysis-1206.webp",
+        "width": 1206
+      }
+    ]
+  },
+  "/images/screenshots/routine.png": {
+    "width": 730,
+    "height": 1583,
+    "variants": [
+      {
+        "src": "/images/optimized/screenshots-routine-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/screenshots-routine-730.webp",
+        "width": 730
+      }
+    ]
+  },
+  "/images/screenshots/timeline-dashboard.png": {
+    "width": 1290,
+    "height": 2796,
+    "variants": [
+      {
+        "src": "/images/optimized/screenshots-timeline-dashboard-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/screenshots-timeline-dashboard-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/screenshots-timeline-dashboard-1280.webp",
+        "width": 1280
+      }
+    ]
+  },
+  "/images/screenshots/workout-dashboard.png": {
+    "width": 1290,
+    "height": 2796,
+    "variants": [
+      {
+        "src": "/images/optimized/screenshots-workout-dashboard-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/screenshots-workout-dashboard-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/screenshots-workout-dashboard-1280.webp",
+        "width": 1280
+      }
+    ]
+  },
+  "/images/screenshots/workout-exercises.webp": {
+    "width": 1290,
+    "height": 2796,
+    "variants": [
+      {
+        "src": "/images/optimized/screenshots-workout-exercises-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/screenshots-workout-exercises-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/screenshots-workout-exercises-1280.webp",
+        "width": 1280
+      }
+    ]
+  },
+  "/images/screenshots/workout-session.webp": {
+    "width": 1290,
+    "height": 2796,
+    "variants": [
+      {
+        "src": "/images/optimized/screenshots-workout-session-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/screenshots-workout-session-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/screenshots-workout-session-1280.webp",
+        "width": 1280
+      }
+    ]
+  },
+  "/images/trifon.png": {
+    "width": 240,
+    "height": 301,
+    "variants": [
+      {
+        "src": "/images/optimized/trifon-72.webp",
+        "width": 72
+      },
+      {
+        "src": "/images/optimized/trifon-144.webp",
+        "width": 144
+      },
+      {
+        "src": "/images/optimized/trifon-240.webp",
+        "width": 240
+      }
+    ]
+  }
+}

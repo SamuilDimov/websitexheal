@@ -74,51 +74,51 @@ export const featureVisuals = {
     ],
   },
   "chat-with-your-health": {
-    deviceFrame: false,
+    deviceFrame: true,
     images: [
       {
         src: "/images/screenshots/chat-flare-up.png",
-        width: 810,
-        height: 1654,
+        width: 730,
+        height: 1583,
         altKey: "feature1Alt",
       },
     ],
   },
   "flare-up-trigger-patterns": {
-    deviceFrame: false,
+    deviceFrame: true,
     images: [
       {
         src: "/images/screenshots/flare-up-insights.png",
-        width: 810,
-        height: 1654,
+        width: 730,
+        height: 1583,
         altKey: "feature2Alt",
       },
       {
         src: "/images/screenshots/log-flare-up.webp",
-        width: 810,
-        height: 1654,
+        width: 730,
+        height: 1583,
         altKey: "feature2LogAlt",
       },
     ],
   },
   "health-awareness": {
-    deviceFrame: false,
+    deviceFrame: true,
     images: [
       {
         src: "/images/screenshots/health-awareness.webp",
-        width: 810,
-        height: 1654,
+        width: 730,
+        height: 1583,
         altKey: "feature3Alt",
       },
     ],
   },
   "specialist-ready-reports": {
-    deviceFrame: false,
+    deviceFrame: true,
     images: [
       {
         src: "/images/screenshots/doctor-report.webp",
-        width: 810,
-        height: 1654,
+        width: 730,
+        height: 1583,
         altKey: "feature4Alt",
       },
     ],
@@ -135,36 +135,36 @@ export const featureVisuals = {
     ],
   },
   "log-life-events": {
-    deviceFrame: false,
+    deviceFrame: true,
     images: [
       {
         src: "/images/screenshots/log-life-event.webp",
-        width: 810,
-        height: 1654,
+        width: 730,
+        height: 1583,
         altKey: "feature6Alt",
       },
       {
         src: "/images/screenshots/log-medication.png",
-        width: 810,
-        height: 1654,
+        width: 730,
+        height: 1583,
         altKey: "feature6MedicationAlt",
       },
       {
         src: "/images/screenshots/log-supplement.webp",
-        width: 810,
-        height: 1654,
+        width: 730,
+        height: 1583,
         altKey: "feature6SupplementAlt",
       },
       {
         src: "/images/screenshots/log-peptide.webp",
-        width: 810,
-        height: 1654,
+        width: 730,
+        height: 1583,
         altKey: "feature6PeptideAlt",
       },
       {
         src: "/images/screenshots/log-flare-up.webp",
-        width: 810,
-        height: 1654,
+        width: 730,
+        height: 1583,
         altKey: "feature6FlareUpAlt",
       },
     ],
@@ -172,6 +172,13 @@ export const featureVisuals = {
 } as const satisfies Record<
   FeatureVisualSlug,
   {
+    /**
+     * Always true now. It used to be false for the features whose screenshots
+     * were device renders — they carried their own body, so framing them again
+     * doubled it up. Those renders are cropped to bare screens, so every visual
+     * needs the device supplied. Kept as a flag because a future visual that is
+     * not a phone screen (a chart, a report) would want it off.
+     */
     deviceFrame: boolean;
     images: readonly {
       src: string;

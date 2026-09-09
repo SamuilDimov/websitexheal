@@ -1,0 +1,28 @@
+{
+  "latitude": 52.5024377,
+  "longitude": 13.3313534,
+  "display_name": "34, Joachimsthaler Straße, City West, Charlottenburg, Charlottenburg-Wilmersdorf, Berlin, 10719, Deutschland",
+  "bounding_box": {
+    "south": 52.5023877,
+    "north": 52.5024877,
+    "west": 13.3313034,
+    "east": 13.3314034
+  },
+  "place_type": "house",
+  "importance_score": 0.00008875486381318407,
+  "input_address": "Joachimsthaler Straße 34 Berlin Germany",
+  "found": true,
+  "_meta": {
+    "capability": "address-geocode",
+    "latency_ms": 398,
+    "provenance": {
+      "source": "openstreetmap-nominatim",
+      "fetched_at": "2026-09-07T21:31:19.160Z"
+    },
+    "payment": {
+      "method": "x402",
+      "settlement_id": "0xd23cc09ea8347fe5057853507ef8d7ed391708f1bf374d9d8d7692e2d5e50f97",
+      "price_usd": 0.0216
+    }
+  }
+}

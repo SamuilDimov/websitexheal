@@ -1,0 +1,21 @@
+{
+  "type": "ai_brand_stats",
+  "data": {
+    "visibility": 0,
+    "audience": 0,
+    "mentions": {
+      "all": 0,
+      "chatgpt": 0,
+      "gemini": 0,
+      "google_ai_mode": 0,
+      "google_ai_overview": 0
+    },
+    "cited_pages": {
+      "all": 0,
+      "chatgpt": 0,
+      "gemini": 0,
+      "google_ai_mode": 0,
+      "google_ai_overview": 0
+    }
+  }
+}

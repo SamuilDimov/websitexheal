@@ -1,0 +1,163 @@
+{
+  "url": "https://xheal.ai/",
+  "overall_score": 90,
+  "checks": {
+    "title": {
+      "present": true,
+      "value": "xHeal | Welcome to 360° Healthcare",
+      "length": 34,
+      "optimal": true
+    },
+    "meta_description": {
+      "present": true,
+      "value": "Bring together disparate data from wearables, health app, dietary info and medical reports in one easy-to-use platform.",
+      "length": 119,
+      "optimal": false
+    },
+    "h1": {
+      "count": 1,
+      "values": [
+        "Your health data is everywhere. Your answers are here."
+      ],
+      "optimal": true
+    },
+    "heading_hierarchy": {
+      "count": 20,
+      "structure": [
+        {
+          "level": 1,
+          "text": "Your health data is everywhere. Your answers are here."
+        },
+        {
+          "level": 2,
+          "text": "What changes when your health data works together"
+        },
+        {
+          "level": 2,
+          "text": "How xHeal works"
+        },
+        {
+          "level": 3,
+          "text": "Connect your health"
+        },
+        {
+          "level": 3,
+          "text": "Meet your Digital Twin"
+        },
+        {
+          "level": 3,
+          "text": "See the difference"
+        },
+        {
+          "level": 2,
+          "text": "Everything your health app is missing"
+        },
+        {
+          "level": 4,
+          "text": "Workouts &amp; Recovery"
+        },
+        {
+          "level": 4,
+          "text": "Nutrition"
+        },
+        {
+          "level": 4,
+          "text": "Mindfulness &amp; Wellbeing"
+        },
+        {
+          "level": 4,
+          "text": "Chat With Your Health"
+        },
+        {
+          "level": 4,
+          "text": "Flare-Up Trigger Patterns"
+        },
+        {
+          "level": 4,
+          "text": "Health Awareness Score"
+        },
+        {
+          "level": 4,
+          "text": "Specialist-Ready Reports"
+        },
+        {
+          "level": 4,
+          "text": "Health Timeline"
+        },
+        {
+          "level": 4,
+          "text": "Log Life Events"
+        },
+        {
+          "level": 3,
+          "text": "Built to keep getting better"
+        },
+        {
+          "level": 2,
+          "text": "AI that reasons like a care team but knows your full story"
+        },
+        {
+          "level": 2,
+          "text": "People who stopped guessing about their health"
+        },
+        {
+          "level": 2,
+          "text": "Get smarter about your health. Every week."
+        }
+      ]
+    },
+    "images": {
+      "total": 66,
+      "with_alt": 50,
+      "without_alt": 16
+    },
+    "canonical": {
+      "present": true,
+      "url": "https://xheal.ai"
+    },
+    "open_graph": {
+      "title": true,
+      "description": true,
+      "image": true,
+      "complete": true
+    },
+    "schema_org": {
+      "json_ld_blocks": 2,
+      "present": true
+    },
+    "links": {
+      "internal": 20,
+      "external": 13,
+      "ratio": 0.65
+    },
+    "robots_txt": {
+      "present": true
+    },
+    "sitemap": {
+      "referenced_in_robots": true
+    }
+  },
+  "issues": [
+    "16 images missing alt text"
+  ],
+  "prioritized_fixes": [
+    {
+      "priority": "medium",
+      "issue": "Images missing alt text",
+      "fix": "Add descriptive alt attributes to all images"
+    }
+  ],
+  "_meta": {
+    "capability": "seo-audit",
+    "latency_ms": 675,
+    "provenance": {
+      "source": "html-analysis",
+      "fetched_at": "2026-09-07T20:59:00.652Z"
+    },
+    "payment": {
+      "method": "x402",
+      "settlement_id": "0x0361cc6becaa577832e904695b8bbc9f604eedab8056bb9aff6a748f08b7d7b7",
+      "price_usd": 0.324
+    }
+  }
+}

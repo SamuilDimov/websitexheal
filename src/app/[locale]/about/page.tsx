@@ -1,10 +1,12 @@
 import { use } from "react";
-import Image from "next/image";
+import ResponsiveImage from "@/components/ui/ResponsiveImage";
+import { Link } from "@/i18n/navigation";
 import { useTranslations } from "next-intl";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { buildMetadata } from "@/lib/site";
-import DnaTimeline from "@/components/about/DnaTimeline";
+import MilestoneTimeline from "@/components/about/MilestoneTimeline";
 
+import PageHeader from "@/components/ui/PageHeader";
 export async function generateMetadata({
   params,
 }: {
@@ -50,45 +52,41 @@ export default function AboutPage({
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative bg-xbg overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none bg-radial-glow" aria-hidden />
-        <div className="relative w-full max-w-[1440px] mx-auto px-10 pt-[160px] pb-16 flex flex-col items-center gap-12 max-[991px]:px-8 max-[991px]:pt-[120px] max-[479px]:px-5">
-          <h1 className="t-display1 text-xprimary text-center">
-            {t("heroTitle")}
-          </h1>
-          <p className="t-body1 text-xsecondary text-center max-w-[680px]">
-            {t("heroSubtitle")}
-          </p>
-        </div>
-      </section>
+      <PageHeader title={t("heroTitle")} lead={t("heroSubtitle")} />
 
-      {/* Timeline — rotating DNA helix, one event open at a time */}
-      <section className="bg-xbg">
-        <div className="w-full max-w-[1440px] mx-auto px-10 max-[991px]:px-8 max-[479px]:px-5">
-          <DnaTimeline
-            events={timelineKeys.map((eventKey) => ({
-              key: eventKey,
-              date: t(`timeline.${eventKey}.date`),
-              title: t(`timeline.${eventKey}.title`),
-              description: t(`timeline.${eventKey}.description`),
-            }))}
-            labels={{
-              ariaLabel: t("timelineAriaLabel"),
-              hint: t("timelineHint"),
-              event: t("timelineEventLabel"),
-              of: t("timelineOfLabel"),
-            }}
-          />
+      <section className="x-container pb-16 md:pb-24" aria-labelledby="purpose-heading">
+        <div className="flex flex-col gap-5">
+          <h2 id="purpose-heading" className="t-display2 max-w-[26ch]">{t("purposeHeading")}</h2>
+          <p className="t-lead text-xsecondary max-w-[62ch]">{t("purposeBody")}</p>
+        </div>
+        <div className="grid gap-5 mt-10 md:grid-cols-2">
+          {[
+            { key: "individual", audience: "you", href: "/#how-it-works" },
+            { key: "practice", audience: "practices", href: "/professionals#how-it-works" },
+          ].map(({ key, audience, href }) => (
+            <article key={key} data-about-audience={audience} className="about-purpose x-card flex flex-col items-start gap-4 p-7 md:p-9">
+              <p className="t-eyebrow text-xtertiary">{t(`${key}Label`)}</p>
+              <h3 className="t-h2">{t(`${key}Heading`)}</h3>
+              <p className="t-body1 text-xsecondary">{t(`${key}Body`)}</p>
+              <Link href={href} prefetch={false} className="x-link mt-auto pt-3">{t(`${key}Action`)} →</Link>
+            </article>
+          ))}
+        </div>
+        <div className="mt-8 flex flex-col gap-6">
+          <p className="t-body2 text-xsecondary max-w-[72ch]">{t("purposeNote")}</p>
+          <div className="flex flex-wrap gap-6">
+            <Link href="/specialist-ready-reports#example-summary" className="x-link">See the health-summary example →</Link>
+            <Link href="/how-we-handle-data" className="x-link">How we handle data →</Link>
+          </div>
         </div>
       </section>
 
       {/* Team */}
-      <section className="bg-xbg-2">
-        <div className="w-full max-w-[1440px] mx-auto px-10 py-24 flex flex-col items-center gap-12 max-[991px]:px-8 max-[991px]:py-16 max-[479px]:px-5">
-          <h2 className="t-display2 text-xprimary text-center">
-            {t("teamHeading")}
-          </h2>
+      <section id="team" className="bg-xbg-2 scroll-mt-24" aria-labelledby="team-heading">
+        <div className="x-container x-section flex flex-col gap-12">
+          <div className="flex flex-col gap-4">
+            <h2 id="team-heading" className="t-display2 text-xprimary max-w-[20ch]">{t("teamHeading")}</h2>
+          </div>
 
           <div className="grid grid-cols-2 gap-10 w-full max-[767px]:grid-cols-1">
             {teamKeys.map((member) => (
@@ -96,15 +94,16 @@ export default function AboutPage({
                 key={member.key}
                 className="grid grid-cols-[auto_1fr] gap-6 max-[767px]:grid-cols-1"
               >
-                <Image
+                 <ResponsiveImage
                   src={member.image}
                   alt={t(`team.${member.key}.name`)}
                   width={200}
                   height={280}
+                  sizes="(max-width: 767px) 280px, 160px"
                   className="w-[160px] h-[224px] object-cover rounded-[16px] ring-1 ring-xborder max-[767px]:w-full max-[767px]:h-auto max-[767px]:max-w-[280px]"
                 />
                 <div className="flex flex-col gap-2">
-                  <h3 className="t-h2 text-xprimary">
+                  <h3 className="t-h3 text-xprimary">
                     {t(`team.${member.key}.name`)}
                   </h3>
                   <p className="t-h6 text-xbrand">
@@ -121,11 +120,11 @@ export default function AboutPage({
       </section>
 
       {/* Advisors */}
-      <section className="bg-xbg">
-        <div className="w-full max-w-[1440px] mx-auto px-10 py-24 flex flex-col items-center gap-12 max-[991px]:px-8 max-[991px]:py-16 max-[479px]:px-5">
-          <h2 className="t-display2 text-xprimary text-center">
-            {t("advisorsHeading")}
-          </h2>
+      <section id="advisors" className="bg-xbg scroll-mt-24" aria-labelledby="advisors-heading">
+        <div className="x-container x-section flex flex-col gap-12">
+          <div className="flex flex-col gap-4">
+            <h2 id="advisors-heading" className="t-display2 text-xprimary max-w-[20ch]">{t("advisorsHeading")}</h2>
+          </div>
 
           <div className="grid grid-cols-2 gap-10 w-full max-[767px]:grid-cols-1">
             {advisorKeys.map((advisor) => (
@@ -133,15 +132,16 @@ export default function AboutPage({
                 key={advisor.key}
                 className="grid grid-cols-[auto_1fr] gap-6 max-[767px]:grid-cols-1"
               >
-                <Image
+                 <ResponsiveImage
                   src={advisor.image}
                   alt={t(`advisors.${advisor.key}.name`)}
                   width={200}
                   height={280}
+                  sizes="(max-width: 767px) 280px, 160px"
                   className="w-[160px] h-[224px] object-cover rounded-[16px] ring-1 ring-xborder max-[767px]:w-full max-[767px]:h-auto max-[767px]:max-w-[280px]"
                 />
                 <div className="flex flex-col gap-2">
-                  <h3 className="t-h2 text-xprimary">
+                  <h3 className="t-h3 text-xprimary">
                     {t(`advisors.${advisor.key}.name`)}
                   </h3>
                   <p className="t-h6 text-xbrand">
@@ -154,6 +154,12 @@ export default function AboutPage({
               </div>
             ))}
           </div>
+        </div>
+      </section>
+      <section id="history" className="bg-xbg-2 scroll-mt-24" aria-labelledby="timeline-heading">
+        <div className="x-container x-section flex flex-col gap-12 md:gap-16">
+          <h2 id="timeline-heading" className="t-display2 text-xprimary max-w-[18ch]">{t("timelineHeading")}</h2>
+          <MilestoneTimeline ariaLabel={t("timelineAriaLabel")} events={timelineKeys.map((eventKey) => ({ key: eventKey, date: t(`timeline.${eventKey}.date`), title: t(`timeline.${eventKey}.title`), description: t(`timeline.${eventKey}.description`) }))} />
         </div>
       </section>
     </>

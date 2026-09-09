@@ -1,11 +1,10 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import HeroSection from "@/components/sections/HeroSection";
-import StickyTabSection from "@/components/sections/StickyTabSection";
-import WhatYouGetSection from "@/components/sections/WhatYouGetSection";
 import HowItWorksSection from "@/components/sections/HowItWorksSection";
-import AISection from "@/components/sections/AISection";
-import TestimonialsSection from "@/components/sections/TestimonialsSection";
+import FeatureBentoSection from "@/components/sections/FeatureBentoSection";
 import ClientMessagesProvider from "@/components/ClientMessagesProvider";
+import JsonLd from "@/components/JsonLd";
+import { consumerAppIdentity } from "@/lib/structured-data";
 
 export default async function Home({
   params,
@@ -19,10 +18,7 @@ export default async function Home({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    name:
-      locale === "bg"
-        ? "xHeal Дигитален здравен двойник"
-        : "xHeal Digital Health Twin",
+    name: "xHeal Digital Health Twin",
     applicationCategory: "HealthApplication",
     operatingSystem: "iOS",
     description: metadata("home.description"),
@@ -31,12 +27,6 @@ export default async function Home({
       "@type": "Offer",
       price: "0",
       priceCurrency: "USD",
-    },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "5",
-      ratingCount: "8",
-      reviewCount: "8",
     },
     featureList: [
       features("feature1Title"),
@@ -49,26 +39,26 @@ export default async function Home({
       features("nutritionTitle"),
       features("mindfulnessTitle"),
     ],
-    image: "/images/logo.svg",
+    ...consumerAppIdentity,
   };
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <ClientMessagesProvider
-        locale={locale}
-        namespaces={["StickyTab", "HowItWorks"]}
-      >
-        <HeroSection />
-        <StickyTabSection />
-        <HowItWorksSection />
-        <WhatYouGetSection />
-        <AISection />
-        <TestimonialsSection />
-      </ClientMessagesProvider>
+      <JsonLd data={jsonLd} />
+      <div className="home-dome relative isolate">
+        <ClientMessagesProvider
+          locale={locale}
+          namespaces={["HowItWorks"]}
+        >
+          <HeroSection />
+          <div id="features" className="scroll-mt-[88px]">
+            <FeatureBentoSection />
+          </div>
+          <div id="how-it-works" className="scroll-mt-[88px]">
+            <HowItWorksSection />
+          </div>
+        </ClientMessagesProvider>
+      </div>
     </>
   );
 }

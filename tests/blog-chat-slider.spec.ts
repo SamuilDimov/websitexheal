@@ -66,20 +66,20 @@ test("keeps the chat sequence accessible through every manual control", async ({
   await expect(slides.nth(1)).toHaveAttribute("aria-hidden", "false");
 });
 
-test("localizes the slider and keeps swipe interaction within the mobile viewport", async ({
+test("keeps the English slider swipe interaction within the mobile viewport", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  const slider = await openSlider(page, `/bg/blog/${slug}`);
+  const slider = await openSlider(page);
 
   await expect(slider).toHaveAttribute(
     "aria-label",
-    "Снимки от оригиналния разговор с xHeal",
+    "Original xHeal conversation screenshots",
   );
   await expect(
-    slider.getByRole("button", { name: "Предишна снимка" }),
+    slider.getByRole("button", { name: "Previous screenshot" }),
   ).toBeDisabled();
-  await expect(slider.getByText("Оригинален разговор с xHeal")).toBeVisible();
+  await expect(slider.getByText("Original xHeal conversation")).toBeVisible();
 
   const sliderBox = await slider.boundingBox();
   expect(sliderBox).not.toBeNull();

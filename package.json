@@ -3,26 +3,37 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/prepare-map-assets.mjs && node scripts/generate-clinic-data.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/prepare-map-assets.mjs && node scripts/generate-clinic-data.mjs",
     "build": "next build",
+    "images:generate": "node scripts/generate-responsive-images.mjs",
+    "clinics:generate": "node scripts/generate-clinic-data.mjs",
     "start": "node scripts/serve-static-export.mjs",
     "lint": "eslint",
     "test:infra": "node --test infra/aws/cloudfront/url-router.test.mjs infra/aws/lambda/preorder/index.test.mjs",
+    "test:unit": "node --experimental-strip-types --test tests/clinic-logic.test.ts tests/clinic-import.test.mjs tests/lead-delivery.test.ts",
     "test:e2e": "npm run build && playwright test",
-    "test:e2e:showcase": "npm run build && playwright test tests/feature-showcase.spec.ts",
+    "test:forms": "node scripts/test-lead-forms.mjs",
+    "test:e2e:showcase": "npm run build && playwright test tests/homepage-flow.spec.ts",
     "validate:seo": "node scripts/validate-seo.mjs",
     "validate:boundaries": "node scripts/validate-client-boundaries.mjs",
     "validate:secrets": "node scripts/validate-secrets.mjs",
     "validate:source": "npm run validate:seo && npm run validate:boundaries && npm run validate:secrets",
     "validate:export": "node scripts/validate-static-export.mjs",
     "validate:production": "node scripts/validate-production.mjs",
-    "validate:release": "npm run lint && npm run validate:source && npm run test:infra && npm run build && npm run validate:export && npm run validate:production"
+    "validate:release": "npm run lint && npm run validate:source && npm run test:infra && npm run test:unit && npm run build && npm run validate:export && npm run validate:production"
   },
   "dependencies": {
+    "@types/three": "^0.185.4",
+    "gsap": "^3.15.0",
+    "lucide-react": "^1.40.0",
+    "maplibre-gl": "^6.7.0",
     "next": "16.1.6",
     "next-intl": "^4.8.3",
     "react": "19.2.3",
-    "react-dom": "19.2.3"
+    "react-dom": "19.2.3",
+    "three": "^0.185.1"
   },
   "devDependencies": {
     "@playwright/test": "^1.61.1",
@@ -32,6 +43,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.1.6",
+    "sharp": "^0.34.5",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

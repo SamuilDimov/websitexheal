@@ -1,0 +1,66 @@
+{
+  "query": "biohacking london",
+  "results": [
+    {
+      "position": 1,
+      "title": "HUM2N Longevity Clinic London - The New Era of Health ...",
+      "url": "https://www.hum2n.com/",
+      "snippet": "Leading Biohacking Lab ... Support your body's muscles, bones, and overall well-being with therapies tailored to your wellness goals. We use top of the line ...",
+      "date": null,
+      "sitelinks": null
+    },
+    {
+      "position": 2,
+      "title": "Biohacking Treatments London",
+      "url": "https://london-regenerative.com/biohacking/",
+      "snippet": "Our expert team offers innovative biohacking solutions to boost your health and performance. Explore the forefront of wellness at the London Regenerative ...",
+      "date": null,
+      "sitelinks": null
+    },
+    {
+      "position": 3,
+      "title": "Biohacking - Dr SW Clinics",
+      "url": "https://drswclinics.com/biohacking/",
+      "snippet": "Biohacking in London offers busy individuals the chance to naturally heal and repair their body. Using stem cells and more we make rejuvenation possible.",
+      "date": null,
+      "sitelinks": null
+    },
+    {
+      "position": 4,
+      "title": "BIOGENA Store & Longevity Lab London",
+      "url": "https://biogena.com/en-gb/stores/biogena-store-longevity-lab-london",
+      "snippet": "Visit the BIOGENA Store & Longevity Lab in London Regent Street for biohacking treatments, expert advice and premium supplements in a central location ...",
+      "date": null,
+      "sitelinks": null
+    },
+    {
+      "position": 5,
+      "title": "Health Optimisation Summit London 2026",
+      "url": "https://uk.healthoptimisation.com/",
+      "snippet": "We're building a collective of 62 world-class speakers. From biohacking, nutrition, longevity, fitness, functional & preventative medicine, these international ...",
+      "date": null,
+      "sitelinks": null
+    }
+  ],
+  "result_count": 5,
+  "knowledge_graph": null,
+  "answer_box": null,
+  "people_also_ask": [],
+  "search_parameters": {
+    "language": "en",
+    "country": "gb"
+  },
+  "_meta": {
+    "capability": "google-search",
+    "latency_ms": 570,
+    "provenance": {
+      "source": "google-serper",
+      "fetched_at": "2026-09-07T21:01:30.814Z"
+    },
+    "payment": {
+      "method": "x402",
+      "settlement_id": "0xfb24b9fb005c332e51c338cf34fe51fe293f3c298cfa26011a7245fd218723d9",
+      "price_usd": 0.108
+    }
+  }
+}

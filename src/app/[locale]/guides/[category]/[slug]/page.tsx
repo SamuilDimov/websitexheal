@@ -14,8 +14,11 @@ import {
 import GuidesSidebar from "@/components/guides/GuidesSidebar";
 import GuideBreadcrumb from "@/components/guides/GuideBreadcrumb";
 import GuideNav from "@/components/guides/GuideNav";
-import { buildMetadata } from "@/lib/site";
+import { absoluteUrl, buildMetadata } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { appId, breadcrumbs, organizationId, websiteId } from "@/lib/structured-data";
 
+import Icon from "@/components/ui/Icon";
 // Generate static params for all guides. Slugs are locale-invariant, so the
 // English set covers every locale.
 export function generateStaticParams() {
@@ -72,11 +75,27 @@ export default async function GuidePage({
 
   return (
     <div className="bg-xbg min-h-screen">
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "TechArticle",
+        "@id": absoluteUrl(`/guides/${category}/${slug}#article`),
+        url: absoluteUrl(`/guides/${category}/${slug}`),
+        mainEntityOfPage: absoluteUrl(`/guides/${category}/${slug}`),
+        headline: guide.title,
+        description: guide.description,
+        inLanguage: locale,
+        author: { "@id": organizationId },
+        publisher: { "@id": organizationId },
+        isPartOf: { "@id": websiteId },
+        about: { "@id": appId },
+        ...(guide.updatedAt ? { dateModified: guide.updatedAt } : {}),
+      }} />
+      <JsonLd data={breadcrumbs([{ name: "Guides", path: "/guides" }, { name: guide.title, path: `/guides/${category}/${slug}` }])} />
       {/* Spacer for fixed navbar */}
       <div className="h-[64px]" />
 
       {/* Main content with sidebar */}
-      <section className="w-full max-w-[1440px] mx-auto px-10 py-8 max-[991px]:px-8 max-[479px]:px-5">
+      <section className="x-container py-8">
         <div className="flex gap-8 lg:gap-12">
           {/* Sidebar */}
           <GuidesSidebar
@@ -101,12 +120,7 @@ export default async function GuidePage({
               {/* Category badge */}
               {categoryInfo && (
                 <div className="flex items-center gap-2 mb-4">
-                  <span
-                    className="font-icons text-[16px] text-xbrand"
-                    style={{ fontVariationSettings: "'FILL' 0" }}
-                  >
-                    {categoryInfo.icon}
-                  </span>
+                  <Icon name={categoryInfo.icon} size={16} className="text-xbrand" />
                   <span className="t-caption text-xbrand font-medium">
                     {categoryInfo.label}
                   </span>
@@ -119,7 +133,7 @@ export default async function GuidePage({
               {/* Meta */}
               <div className="flex items-center gap-4 flex-wrap">
                 <div className="flex items-center gap-1.5 text-xtertiary">
-                  <span className="font-icons text-[16px]">schedule</span>
+                  <Icon name="schedule" size={16} />
                   <span className="t-body3">
                     {guide.readingTime} {t("minRead")}
                   </span>
@@ -129,9 +143,7 @@ export default async function GuidePage({
                   <>
                     <span className="text-xtertiary opacity-50">|</span>
                     <div className="flex items-center gap-1.5 text-xtertiary">
-                      <span className="font-icons text-[16px]">
-                        checklist
-                      </span>
+                      <Icon name="checklist" size={16} />
                       <span className="t-body3">
                         {t("prerequisiteCount", {
                           count: guide.prerequisites.length,
@@ -141,15 +153,15 @@ export default async function GuidePage({
                   </>
                 )}
               </div>
+              <p className="t-caption text-xsecondary mt-4">Product documentation · <Link href="/about" className="underline">xHeal team</Link>{guide.updatedAt && <> · Editorial update <time dateTime={guide.updatedAt}>{new Date(`${guide.updatedAt}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}</time></>}</p>
+              <p className="t-caption text-xsecondary mt-2">{guide.productScope ?? "For xHeal on iOS. Controls and availability can vary by app release; use the explanations and terms shown in your installed version."}</p>
             </header>
 
             {/* Prerequisites notice */}
             {guide.prerequisites && guide.prerequisites.length > 0 && (
               <div className="mb-8 p-4 rounded-xl bg-xcard border border-xborder">
                 <div className="flex items-start gap-3">
-                  <span className="font-icons text-[20px] text-xbrand mt-0.5">
-                    info
-                  </span>
+                  <Icon name="info" size={20} className="text-xbrand mt-0.5" />
                   <div>
                     <p className="t-body3 font-semibold text-xprimary mb-2">
                       {t("beforeYouStart")}
@@ -199,7 +211,7 @@ export default async function GuidePage({
                 href="/guides"
                 className="inline-flex items-center gap-2 t-button text-xbrand hover:underline"
               >
-                <span className="font-icons text-[18px]">arrow_back</span>
+                <Icon name="arrow_back" size={18} />
                 {t("backToAll")}
               </Link>
             </div>

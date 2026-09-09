@@ -14,7 +14,7 @@ export async function generateMetadata({
   return buildMetadata({
     locale,
     path: "/mindfulness",
-    title: `${t("mindfulnessTitle")} | xHeal`,
+    title: "Mood Tracking & Guided Breathing | xHeal",
     description: t("mindfulnessDescription"),
     image: featureVisuals.mindfulness.images[0].src,
     translated: true,

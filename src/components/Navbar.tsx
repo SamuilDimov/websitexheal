@@ -1,173 +1,254 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { APP_STORE_URL } from "@/lib/site";
+import Icon from "@/components/ui/Icon";
+import AppleLogo from "@/components/ui/AppleLogo";
+import AudienceSwitch from "@/components/ui/AudienceSwitch";
+import { useAudience } from "@/components/AudienceProvider";
+import { PROFESSIONAL_PATH } from "@/lib/audience";
 
+/**
+ * Capsule navigation (redesign phase 2).
+ *
+ * A fixed, transparent shell holds a centred capsule. After 48 px of scroll
+ * the capsule gains a translucent card background, a blur and a hairline.
+ * When a dark section (`data-surface="dark"`) sits under the capsule the
+ * capsule itself switches to the dark token set so it stays legible.
+ *
+ * The capsule is audience-aware. `/professionals` is the same company seen
+ * from the buying side, so the switch, the links and the call to action all
+ * change with it: the consumer view asks for a download, the professional
+ * view asks for early access. Shared topics keep that audience in the URL.
+ */
 export default function Navbar() {
   const t = useTranslations("Navbar");
+  const tPro = useTranslations("ProNavbar");
+  const { pathname, hash, isPro, homeHref } = useAudience();
+  const surfaceKey = `${pathname}:${isPro}`;
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [surface, setSurface] = useState<{ path: string; dark: boolean } | null>(null);
+  const shellRef = useRef<HTMLElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const overDark = surface?.path === surfaceKey ? surface.dark : isPro;
 
-  const navLinks = [
-    { href: "/about" as const, label: t("about") },
-    { href: "/blog" as const, label: t("blog") },
-    { href: "/support" as const, label: t("support") },
+  const links = [
+    { href: isPro ? `${PROFESSIONAL_PATH}#workspace` : "/#features", label: isPro ? tPro("workspace") : t("features") },
+    { href: `${homeHref}#how-it-works`, label: t("howItWorks") },
   ];
+  const isCurrent = (href: string) => href.includes("#")
+    ? href === `${pathname}${hash === "#shared-context" ? "#how-it-works" : hash}`
+    : pathname === href || pathname.startsWith(`${href}/`);
 
+  // Observe page surfaces only. Observing the capsule or the hidden mobile
+  // sheet made the header detect its own dark state and stay dark on light pages.
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      setScrolled(window.scrollY > 48);
+      const sampleY = (shellRef.current?.getBoundingClientRect().height ?? 72) / 2;
+      const dark = isPro || Array.from(
+        document.querySelectorAll<HTMLElement>("[data-nav-surface='dark']"),
+      ).some((section) => {
+        const rect = section.getBoundingClientRect();
+        return rect.top <= sampleY && rect.bottom > sampleY;
+      });
+      setSurface((previous) =>
+        previous?.path === surfaceKey && previous.dark === dark
+          ? previous
+          : { path: surfaceKey, dark },
+      );
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
+  }, [surfaceKey, isPro]);
 
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
+    const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setIsOpen(false);
     };
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
   }, []);
 
   useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    if (!isOpen) return;
+    const overflow = document.body.style.overflow;
+    const background = Array.from(
+      document.querySelectorAll<HTMLElement>("main, main + [data-nav-surface]"),
+    ).map((element) => ({ element, inert: element.inert }));
+    document.body.style.overflow = "hidden";
+    background.forEach(({ element }) => { element.inert = true; });
+    const button = menuButtonRef.current;
+    const frame = requestAnimationFrame(() => {
+      menuRef.current?.querySelector<HTMLElement>("a")?.focus();
+    });
+    const desktop = window.matchMedia("(min-width: 1200px)");
+    const closeOnDesktop = () => { if (desktop.matches) setIsOpen(false); };
+    desktop.addEventListener("change", closeOnDesktop);
     return () => {
-      document.body.style.overflow = "";
+      cancelAnimationFrame(frame);
+      desktop.removeEventListener("change", closeOnDesktop);
+      document.body.style.overflow = overflow;
+      background.forEach(({ element, inert }) => { element.inert = inert; });
+      button?.focus();
     };
   }, [isOpen]);
 
+  // The open sheet paints its own ground, so the capsule matches the sheet
+  // rather than whatever section is scrolled under it. On the professional
+  // view that ground is dark end to end.
+  const sheetSurface = isPro ? "dark" : "light";
+  const capsuleSurface = isOpen ? sheetSurface : overDark ? "dark" : "light";
+
   return (
     <>
-      <nav
-        className={`fixed top-0 left-0 right-0 z-[1000] transition-all duration-300 ${
-          scrolled
-            ? "bg-[rgba(0,14,27,0.8)] backdrop-blur-[20px] border-b border-xborder"
-            : "bg-transparent"
-        }`}
+      <header
+        ref={shellRef}
+        className="fixed inset-x-0 top-0 z-[1000] pointer-events-none"
         role="banner"
       >
-        <div className="w-full max-w-[1440px] mx-auto px-10 flex flex-row justify-between items-center h-[64px] max-[991px]:px-8 max-[479px]:px-5 relative z-10">
-          {/* Logo */}
-          <Link href="/" className="pl-0 flex items-center">
-            <Image
-              src="/images/logo.svg"
-              alt="xHeal logo"
-              width={120}
-              height={32}
-              className="h-[28px] w-auto"
-              priority
-            />
-          </Link>
-
-          {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-2">
-            {navLinks.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="t-nav text-xsecondary hover:text-xprimary px-3 py-2 rounded-md transition-colors duration-200"
-              >
-                {item.label}
-              </Link>
-            ))}
-
-            <div className="ml-3">
-              <a
-                href="https://apps.apple.com/us/app/xheal/id6748074977"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center bg-xbrand text-white t-button-sm h-[40px] px-5 rounded-[10px] transition-all duration-200 hover:bg-[#5a73ff] hover:shadow-[0_8px_24px_rgba(71,100,255,0.4)]"
-              >
-                {t("downloadApp")}
-              </a>
-            </div>
-          </div>
-
-          {/* Mobile hamburger button */}
-          <button
-            className="md:hidden relative w-[28px] h-[20px] flex flex-col justify-between items-stretch z-[1002]"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label={t("toggleMenu")}
-            aria-expanded={isOpen}
+        <div className="mx-auto flex h-[72px] w-full max-w-[1240px] items-center justify-center px-4 max-[479px]:px-3">
+          <nav
+            aria-label={t("primaryNavigation")}
+            data-surface={capsuleSurface}
+            data-scrolled={scrolled || isOpen ? "true" : "false"}
+            className="nav-capsule pointer-events-auto"
           >
-            <span
-              className={`block h-[2px] bg-xprimary rounded-full transition-all duration-300 origin-center ${
-                isOpen ? "rotate-45 translate-y-[9px]" : ""
-              }`}
-            />
-            <span
-              className={`block h-[2px] bg-xprimary rounded-full transition-all duration-300 ${
-                isOpen ? "opacity-0 scale-x-0" : "opacity-100"
-              }`}
-            />
-            <span
-              className={`block h-[2px] bg-xprimary rounded-full transition-all duration-300 origin-center ${
-                isOpen ? "-rotate-45 -translate-y-[9px]" : ""
-              }`}
-            />
-          </button>
-        </div>
-      </nav>
-
-      {/* Mobile fullscreen menu */}
-      {isOpen && (
-        <div className="md:hidden fixed inset-0 z-[1003] flex flex-col bg-xbg">
-          {/* Top bar with logo + close */}
-          <div className="flex items-center justify-between px-5 h-[64px] border-b border-xborder">
-            <Link href="/" onClick={() => setIsOpen(false)}>
+            <Link href={homeHref} onClick={() => setIsOpen(false)} className="nav-capsule__logo" aria-label="xHeal">
               <Image
                 src="/images/logo.svg"
-                alt="xHeal logo"
+                alt=""
                 width={120}
-                height={32}
-                className="h-[28px] w-auto"
+                height={34}
+                className="nav-logo h-[26px] w-auto"
+                priority
               />
             </Link>
-            <button
-              onClick={() => setIsOpen(false)}
-              aria-label={t("closeMenu")}
-              className="w-[32px] h-[32px] relative"
-            >
-              <span className="absolute top-1/2 left-0 w-full h-[2.5px] bg-xprimary rounded-full rotate-45 -translate-y-1/2" />
-              <span className="absolute top-1/2 left-0 w-full h-[2.5px] bg-xprimary rounded-full -rotate-45 -translate-y-1/2" />
-            </button>
-          </div>
 
-          {/* Links */}
-          <nav className="flex-1 flex flex-col justify-center px-5 gap-1">
-            {[{ href: "/" as const, label: t("home") }, ...navLinks].map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setIsOpen(false)}
-                className="py-4 text-center rounded-xl active:bg-xcard transition-colors"
-              >
-                <span className="t-h3 text-xprimary">{item.label}</span>
-              </Link>
-            ))}
+            <AudienceSwitch onNavigate={() => setIsOpen(false)} />
 
-            {/* CTA button inside nav flow */}
-            <div className="mt-6">
-              <a
-                href="https://apps.apple.com/us/app/xheal/id6748074977"
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setIsOpen(false)}
-                className="block text-center py-4 rounded-[14px] bg-xbrand text-white t-button"
+            <ul className="nav-capsule__links hidden min-[1200px]:flex" role="list">
+              {links.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} prefetch={false} aria-current={isCurrent(item.href) ? (item.href.includes("#") ? "location" : "page") : undefined} className="nav-capsule__link t-nav">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <div className="ml-auto flex items-center gap-1.5 min-[1200px]:ml-1">
+              {isPro ? (
+                <Link
+                  href={`${PROFESSIONAL_PATH}#early-access`}
+                  onClick={() => setIsOpen(false)}
+                  className="nav-capsule__cta"
+                >
+                  <span>{tPro("cta")}</span>
+                  <Icon name="arrow_forward" size={15} />
+                </Link>
+              ) : (
+                <a
+                  href={APP_STORE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="nav-capsule__cta"
+                >
+                  <AppleLogo size={15} className="nav-capsule__cta-icon" />
+                  <span className="max-[359px]:sr-only">{t("getApp")}</span>
+                </a>
+              )}
+
+              <button
+                ref={menuButtonRef}
+                type="button"
+                className="nav-capsule__menu min-[1200px]:hidden"
+                onClick={() => setIsOpen((open) => !open)}
+                aria-label={isOpen ? t("closeMenu") : t("toggleMenu")}
+                aria-expanded={isOpen}
+                aria-controls="mobile-menu"
               >
-                {t("downloadApp")}
-              </a>
+                <Icon name={isOpen ? "close" : "menu"} size={20} />
+              </button>
             </div>
           </nav>
         </div>
-      )}
+      </header>
+
+      {/* Mobile sheet */}
+      <div
+        ref={menuRef}
+        id="mobile-menu"
+        data-surface={sheetSurface}
+        className={`nav-sheet min-[1200px]:hidden ${isOpen ? "is-open" : ""}`}
+        aria-hidden={!isOpen}
+        inert={!isOpen}
+      >
+        <nav aria-label={t("primaryNavigation")} className="nav-sheet__inner">
+          <AudienceSwitch
+            variant="sheet"
+            className="mb-6"
+            onNavigate={() => setIsOpen(false)}
+          />
+          <ul role="list" className="nav-sheet__links">
+            {links.map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  prefetch={false}
+                  onClick={() => setIsOpen(false)}
+                  className="nav-sheet__link t-h3"
+                  aria-current={isCurrent(item.href) ? (item.href.includes("#") ? "location" : "page") : undefined}
+                  tabIndex={isOpen ? 0 : -1}
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+
+          <div className="nav-sheet__footer">
+            {isPro ? (
+              <Link
+                href={`${PROFESSIONAL_PATH}#early-access`}
+                onClick={() => setIsOpen(false)}
+                className="nav-sheet__cta"
+                tabIndex={isOpen ? 0 : -1}
+              >
+                <span>{tPro("cta")}</span>
+                <Icon name="arrow_forward" size={18} />
+              </Link>
+            ) : (
+              <a
+                href={APP_STORE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="nav-sheet__cta"
+                tabIndex={isOpen ? 0 : -1}
+              >
+                <AppleLogo size={18} />
+                <span>{t("getApp")}</span>
+              </a>
+            )}
+          </div>
+        </nav>
+      </div>
     </>
   );
 }

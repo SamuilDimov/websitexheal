@@ -1,0 +1,24 @@
+{
+  "type": "keyword_metrics",
+  "data": {
+    "search_volume": 30,
+    "cpc": 147,
+    "competitive_density": 6,
+    "intents": [],
+    "trends": [
+      100,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18,
+      18
+    ],
+    "serp_features": []
+  }
+}

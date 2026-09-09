@@ -21,7 +21,7 @@ const legalEn: LegalPages = {
   privacyPolicy: {
     title: "Privacy Policy",
     metaTitle: "Privacy Policy | xHeal",
-    content: `<p><strong>Last Updated: July 18, 2026</strong></p>
+    content: `<p><strong>Last Updated: September 8, 2026</strong></p>
 
 <h2>1. Introduction</h2>
 <p>xHeal Corp. ("xHeal," "we," "us," or "our") is committed to protecting the privacy and security of your personal data. This Privacy Policy ("Policy") explains how we collect, use, share, and protect information when you use the xHeal mobile application (the "App"), the <a href="https://xheal.ai">xHeal website</a> (the "Website"), and all related services, features, content, and functionality (collectively, the "Services").</p>
@@ -32,7 +32,7 @@ const legalEn: LegalPages = {
 <p>We collect personal data in the following ways:</p>
 <ul>
 <li><strong>Directly from you:</strong> When you create an account, fill in your health profile, input health data, use the xHeal Chat, upload medical documents, subscribe to our Services, or contact our support team.</li>
-<li><strong>Automatically:</strong> When you use our Services, we automatically collect certain technical and usage data through service logs and aggregate operational metrics (basic Amazon CloudFront metrics on the Website; in-app analytics in the App). The Website does not use cookies, tracking pixels, or client-side analytics scripts.</li>
+<li><strong>Automatically:</strong> When you use our Services, we automatically collect certain technical and usage data through service logs and aggregate operational metrics (basic Amazon CloudFront metrics on the Website; in-app analytics in the App). The Website does not use tracking cookies, tracking pixels or an analytics reporting SDK.</li>
 <li><strong>From third-party sources:</strong> We may receive data from connected health devices and wearables (e.g., Apple Health, Google Health Connect), third-party sign-in providers (e.g., Apple Sign-In, Google Sign-In), payment processors, and analytics providers.</li>
 </ul>
 
@@ -46,11 +46,12 @@ const legalEn: LegalPages = {
 <li><strong>Device Information:</strong> Device type, operating system and version, unique device identifiers, IP address, browser type, and language preferences.</li>
 <li><strong>Payment Information:</strong> Payment method details are processed by third-party payment processors (e.g., Apple, Google, Stripe). We do not store your full credit card number or payment credentials on our servers.</li>
 <li><strong>Communications Data:</strong> Messages sent through xHeal Chat, support inquiries, feedback, and any other communications you have with us.</li>
-<li><strong>Location Data:</strong> General location information derived from your IP address. We do not collect precise GPS location data.</li>
+<li><strong>Location Data:</strong> General location information derived from your IP address. On the clinic map, choosing “Use my location” asks your browser for permission to determine your location. The Website converts that result into a coarse search area in your browser; it does not save or transmit the precise coordinates. The coarse area can appear in the page URL and map tile requests.</li>
 </ul>
 
 <h2>4. Cookies and Similar Technologies</h2>
 <p>Our Website does not set, store, or read cookies on your device. We use basic aggregate metrics provided by Amazon CloudFront to monitor request volumes, transferred data, and HTTP error rates. These operational metrics do not use client-side analytics scripts or create visitor profiles, sessions, or cross-site tracking. The xHeal mobile application uses local device storage to operate (for example, to keep you signed in and to cache your data offline); this is not cookie-based tracking. For details, please see our <a href="/cookie-policy">Cookie Policy</a>.</p>
+<p>Some Website actions emit temporary events within the browser, such as opening an illustrative source, clicking an App Store link, searching the clinic map or receiving confirmation of a form request. These events contain limited action labels or catalogue identifiers, not health information, search text, form values or precise coordinates. They are not persisted or sent to an analytics service by the Website.</p>
 
 <h2>5. How We Use Collected Personal Data</h2>
 <p>We use your personal data for the following purposes:</p>
@@ -68,6 +69,7 @@ const legalEn: LegalPages = {
 <p>We do not sell your personal data. We may share your personal data in the following circumstances:</p>
 <ul>
 <li><strong>Service Providers:</strong> We share data with trusted third-party service providers who perform functions on our behalf, such as cloud hosting (AWS), analytics, payment processing, email delivery, and customer support. These providers are contractually required to protect your data and may only use it for the purposes specified by us.</li>
+<li><strong>Website Forms and Maps:</strong> When configured for direct submission, Website forms send the details you enter and your consent choice to HubSpot or the configured request-processing service. When a form opens an email draft instead, you must send it through your email application. Interactive clinic maps request tiles from the displayed map service, which receives your IP address and the map areas requested. The default map service is OpenFreeMap. Public clinic discovery does not send your health records to a provider.</li>
 <li><strong>AI Technology Providers:</strong> We may share anonymized and de-identified data with third-party AI technology providers to power certain features of the Services, such as the xHeal Chat. We do not share personally identifiable health information with these providers without your explicit consent.</li>
 <li><strong>Legal Requirements:</strong> We may disclose your data when required by law, regulation, legal process, or governmental request, or when we believe disclosure is necessary to protect the rights, property, or safety of xHeal, our users, or others.</li>
 <li><strong>Business Transfers:</strong> In the event of a merger, acquisition, reorganization, or sale of all or a portion of our assets, your personal data may be transferred to the acquiring entity.</li>

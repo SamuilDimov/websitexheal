@@ -1,0 +1,28 @@
+{
+  "latitude": 51.5043156,
+  "longitude": -0.0827684,
+  "display_name": "98, Tooley Street, St Olave's Estate, Bermondsey Village, The Borough, London Borough of Southwark, Greater London, England, SE1 2TH, United Kingdom",
+  "bounding_box": {
+    "south": 51.5042537,
+    "north": 51.5043779,
+    "west": -0.0828422,
+    "east": -0.0826942
+  },
+  "place_type": "office",
+  "importance_score": 0.00009307927061870783,
+  "input_address": "98 Tooley Street London SE1 2TH United Kingdom",
+  "found": true,
+  "_meta": {
+    "capability": "address-geocode",
+    "latency_ms": 512,
+    "provenance": {
+      "source": "openstreetmap-nominatim",
+      "fetched_at": "2026-09-07T21:31:04.487Z"
+    },
+    "payment": {
+      "method": "x402",
+      "settlement_id": "0xd1ed23e2ec8d4fa143add29b149522bf3278138853e3b7e5ac8298b14a328894",
+      "price_usd": 0.0216
+    }
+  }
+}

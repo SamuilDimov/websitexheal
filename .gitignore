@@ -18,7 +18,9 @@
 # next.js
 /.next/
 /.next-playwright/
+/.next-forms-export/
 /out/
+/public/vendor/maplibre/
 
 # production
 /build
@@ -35,6 +37,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -61,3 +64,6 @@ start-err.log
 
 # root-level QA / dev screenshots produced by Playwright runs
 /*.jpeg
+
+# hero-laptop.blend.py imports hero-phone.blend.py as a module
+scripts/__pycache__/

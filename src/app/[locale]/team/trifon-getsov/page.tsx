@@ -3,8 +3,11 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { getBlogPosts } from "@/data/blog-posts";
-import { buildMetadata } from "@/lib/site";
+import { absoluteUrl, buildMetadata } from "@/lib/site";
+import JsonLd from "@/components/JsonLd";
+import { organizationId, websiteId } from "@/lib/structured-data";
 
+import PageHeader from "@/components/ui/PageHeader";
 export async function generateMetadata({
   params,
 }: {
@@ -50,27 +53,39 @@ export default async function TrifonBioPage({
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative bg-xbg overflow-hidden">
-        <div className="absolute inset-0 pointer-events-none bg-radial-glow" aria-hidden />
-        <div className="relative w-full max-w-[1440px] mx-auto px-10 pt-[160px] pb-16 flex flex-col items-center gap-5 max-[991px]:px-8 max-[991px]:pt-[120px] max-[479px]:px-5">
-          <Image
-            src="/images/trifon.png"
-            alt={t("name")}
-            width={120}
-            height={120}
-            className="rounded-full object-cover ring-2 ring-xborder-medium"
-            style={{ width: 120, height: 120 }}
-          />
-          <h1 className="t-display1 text-xprimary text-center">{t("name")}</h1>
-          <p className="t-h4 text-xbrand">{t("role")}</p>
-        </div>
-      </section>
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "@id": absoluteUrl("/team/trifon-getsov#profile"),
+        url: absoluteUrl("/team/trifon-getsov"),
+        name: t("name"),
+        isPartOf: { "@id": websiteId },
+        mainEntity: {
+          "@type": "Person",
+          "@id": absoluteUrl("/team/trifon-getsov#person"),
+          name: t("name"),
+          url: absoluteUrl("/team/trifon-getsov"),
+          image: absoluteUrl("/images/trifon.png"),
+          jobTitle: "CEO & Co-founder",
+          description: t("aboutParagraph1"),
+          worksFor: { "@id": organizationId },
+        },
+      }} />
+      <PageHeader title={t("name")} lead={t("role")}>
+        <Image
+          src="/images/trifon.png"
+          alt={t("name")}
+          width={96}
+          height={96}
+          className="mt-2 rounded-full object-cover ring-1 ring-xborder"
+          style={{ width: 96, height: 96 }}
+        />
+      </PageHeader>
 
       {/* Bio content */}
       <section className="bg-xbg">
-        <div className="w-full max-w-[1440px] mx-auto px-10 py-24 flex flex-col items-center max-[991px]:px-8 max-[991px]:py-16 max-[479px]:px-5">
-          <div className="max-w-[800px] mx-auto w-full flex flex-col gap-12">
+        <div className="x-container pb-24 pt-4">
+          <div className="w-full max-w-[760px] flex flex-col gap-12">
             {/* About */}
             <div className="flex flex-col gap-5">
               <h2 className="t-h1 text-xprimary">{t("aboutHeading")}</h2>
@@ -117,8 +132,11 @@ export default async function TrifonBioPage({
                       <span className="t-h6 text-xprimary group-hover:text-xbrand transition-colors duration-200">
                         {post.title}
                       </span>
-                      <span className="t-caption text-xtertiary">
-                        {post.date} · {post.readingTime} {tBlog("minRead")}
+                      <span className="t-caption text-xtertiary flex flex-wrap items-center gap-x-3">
+                        <span>{post.date}</span>
+                        <span>
+                          {post.readingTime} {tBlog("minRead")}
+                        </span>
                       </span>
                     </Link>
                   ))}

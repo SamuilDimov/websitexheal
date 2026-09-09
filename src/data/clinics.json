@@ -1,0 +1,83 @@
+[
+  {
+    "id": "hum2n-london", "slug": "hum2n-london", "name": "HUM2N", "type": "clinic",
+    "city": "London", "citySlug": "london", "country": "United Kingdom", "countrySlug": "united-kingdom", "countryCode": "GB",
+    "summary": "Chelsea clinic advertising longevity diagnostics, biohacking sessions and IV services. Contact the clinic to check which assessment or appointment fits your needs.",
+    "services": ["Longevity assessments", "Biohacking", "IV services"],
+    "address": "35 Ixworth Place, London SW3 3QX, United Kingdom", "coordinates": [-0.168463, 51.4919211], "precision": "address",
+    "website": "https://www.hum2n.com/", "sourceUrls": ["https://www.hum2n.com/contact", "https://www.hum2n.com/"],
+    "phone": "+442045797473", "email": "concierge@hum2n.com", "checkedAt": "2026-09-07"
+  },
+  {
+    "id": "holosophy-london", "slug": "holosophy-london", "name": "Holosophy", "type": "biohacking",
+    "city": "London", "citySlug": "london", "country": "United Kingdom", "countrySlug": "united-kingdom", "countryCode": "GB",
+    "summary": "London Bridge wellness business offering red light sessions, breathwork, vibration training and recovery protocols. Its public booking catalogue lists individual sessions and packages.",
+    "services": ["Red light therapy", "Breathwork", "Recovery", "Biohacking"],
+    "address": "98 Tooley Street, London SE1 2TH, United Kingdom", "coordinates": [-0.0827684, 51.5043156], "precision": "address",
+    "website": "https://holosophy.co.uk/", "sourceUrls": ["https://holosophy.co.uk/", "https://holosophy.co.uk/contact-us/", "https://holosophy.simplybook.me/v2/"],
+    "phone": "+442079670014", "email": "hello@holosophy.co.uk", "checkedAt": "2026-09-07"
+  },
+  {
+    "id": "hooke-london", "slug": "hooke-london", "name": "HOOKE", "type": "clinic",
+    "city": "London", "citySlug": "london", "country": "United Kingdom", "countrySlug": "united-kingdom", "countryCode": "GB",
+    "summary": "Mayfair preventive-health clinic describing screening, clinician assessments, personal training and physiotherapy. Enquire directly about its assessment process and ongoing programmes.",
+    "services": ["Health screening", "Preventive medicine", "Physiotherapy", "Personal training"],
+    "address": "86 Brook Street, London W1K 5AY, United Kingdom", "coordinates": [-0.1500904, 51.5126089], "precision": "address",
+    "website": "https://www.hooke.london/", "sourceUrls": ["https://www.hooke.london/contact", "https://hooke.london/privacy-policy"],
+    "phone": "+442037466070", "email": "enquiries@hooke.london", "checkedAt": "2026-09-07"
+  },
+  {
+    "id": "biogena-london", "slug": "biogena-london", "name": "BIOGENA Store & Longevity Lab", "type": "biohacking",
+    "city": "London", "citySlug": "london", "country": "United Kingdom", "countrySlug": "united-kingdom", "countryCode": "GB",
+    "summary": "Regent Street store and biohacking lab with red light sessions, altitude training, skin analysis and bone-density measurement listed on its official location page.",
+    "services": ["Red light therapy", "Altitude training", "Bone density measurement", "Biohacking"],
+    "address": "80 Regent Street, Quadrant Arcade, London W1B 5HH, United Kingdom", "coordinates": [-0.136602, 51.5100389], "precision": "address",
+    "website": "https://biogena.com/en-gb/stores/biogena-store-longevity-lab-london", "sourceUrls": ["https://biogena.com/en-gb/stores/biogena-store-longevity-lab-london"],
+    "phone": "+442036705324", "email": "storelondon@biogena.com", "checkedAt": "2026-09-07"
+  },
+  {
+    "id": "blue-longevity-sofia", "slug": "blue-longevity-sofia", "name": "Blue Longevity Clinic", "type": "clinic",
+    "city": "Sofia", "citySlug": "sofia", "country": "Bulgaria", "countrySlug": "bulgaria", "countryCode": "BG",
+    "summary": "Sofia longevity clinic listing diagnostic services, therapies, programmes and lifestyle coaching. Its official contact page identifies this location on Cherni Vrah Boulevard.",
+    "services": ["Longevity assessments", "Diagnostics", "Lifestyle coaching"],
+    "address": "51D Cherni Vrah Boulevard, 1407 Sofia, Bulgaria", "coordinates": [23.3179941, 42.6580278], "precision": "street",
+    "website": "https://blue-longevity.bg/en/contact", "sourceUrls": ["https://blue-longevity.bg/en/contact"],
+    "phone": "+359892022025", "email": "clinic@blue-longevity.com", "checkedAt": "2026-09-07"
+  },
+  {
+    "id": "years-berlin", "slug": "years-berlin", "name": "YEARS", "type": "clinic",
+    "city": "Berlin", "citySlug": "berlin", "country": "Germany", "countrySlug": "germany", "countryCode": "DE",
+    "summary": "Physician-led preventive-medicine clinic in Charlottenburg. Its published programmes combine functional examinations, laboratory biomarkers and a physician follow-up.",
+    "services": ["Preventive medicine", "Health screening", "Laboratory testing", "Performance diagnostics"],
+    "address": "Joachimsthaler Straße 34, 10719 Berlin, Germany", "coordinates": [13.3313534, 52.5024377], "precision": "address",
+    "website": "https://www.years.co/en/kontakt", "sourceUrls": ["https://www.years.co/en/kontakt", "https://www.years.co/en/press"],
+    "email": "info@years.co", "checkedAt": "2026-09-07"
+  },
+  {
+    "id": "nescens-genolier", "slug": "nescens-genolier", "name": "Nescens", "type": "clinic",
+    "city": "Genolier", "citySlug": "genolier", "country": "Switzerland", "countrySlug": "switzerland", "countryCode": "CH",
+    "summary": "Clinic in Genolier with direct enquiries for treatments and the Cure Reset programme. The official contact page provides booking assistance and travel information via Nyon.",
+    "services": ["Wellness programmes"],
+    "address": "Route du Muids 5, 1272 Genolier, Switzerland", "coordinates": [6.2163983, 46.4458838], "precision": "address",
+    "website": "https://www.nescens.com/en-ch/contact-us", "sourceUrls": ["https://www.nescens.com/en-ch/contact-us"],
+    "phone": "+41223168200", "email": "info@nescens.com", "checkedAt": "2026-09-07"
+  },
+  {
+    "id": "clinique-la-prairie-montreux", "slug": "clinique-la-prairie-montreux", "name": "Clinique La Prairie", "type": "clinic",
+    "city": "Montreux", "citySlug": "montreux", "country": "Switzerland", "countrySlug": "switzerland", "countryCode": "CH",
+    "summary": "Residential longevity clinic on Lake Geneva in Clarens, Montreux. Its Swiss location describes medical assessments, nutrition, fitness and wellbeing within multi-day programmes.",
+    "services": ["Longevity assessments", "Nutrition", "Fitness", "Residential programmes"],
+    "address": "Rue du Lac 142, 1815 Clarens, Montreux, Switzerland", "coordinates": [6.883616, 46.4433283], "precision": "street",
+    "website": "https://cliniquelaprairie.com/destinations/switzerland/montreux/", "sourceUrls": ["https://cliniquelaprairie.com/contact/", "https://cliniquelaprairie.com/destinations/switzerland/montreux/"],
+    "phone": "+41219893407", "email": "reservation@cliniquelaprairie.com", "checkedAt": "2026-09-07"
+  },
+  {
+    "id": "ad-astra-barcelona", "slug": "ad-astra-barcelona", "name": "Ad Astra Clinic", "type": "clinic",
+    "city": "Barcelona", "citySlug": "barcelona", "country": "Spain", "countrySlug": "spain", "countryCode": "ES",
+    "summary": "Clinic in the Tres Torres district describing longevity consultations, aesthetic medicine and regenerative therapies. Ask the clinic about clinician qualifications, suitability and evidence for any proposed service.",
+    "services": ["Longevity consultations", "Aesthetic medicine", "Regenerative therapies"],
+    "address": "Calle Doctor Roux 67, Bajo, 08017 Barcelona, Spain", "coordinates": [2.1305716, 41.397219], "precision": "address",
+    "website": "https://www.adastraclinic.com/en/", "sourceUrls": ["https://www.adastraclinic.com/en/"],
+    "phone": "+34655879040", "email": "info@adastraclinic.com", "checkedAt": "2026-09-07"
+  }
+]

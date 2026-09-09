@@ -1,0 +1,75 @@
+{
+  "query": "longevity clinics uk",
+  "results": [
+    {
+      "position": 1,
+      "title": "Longevity Clinic London - Harley Street Physicians",
+      "url": "https://harleystreetphysicians.co.uk/longevity-clinic-london-harley-street/",
+      "snippet": "Our Longevity Clinic offers cutting-edge diagnostics and personalised treatments designed to optimise health and extend vitality. From NAD⁺ testing and vitamin ...",
+      "date": null,
+      "sitelinks": null
+    },
+    {
+      "position": 2,
+      "title": "HUM2N Longevity Clinic London - The New Era of Health ...",
+      "url": "https://www.hum2n.com/",
+      "snippet": "HUM2N Longevity Clinic London offering a personalised and science-based approach. Longevity Clinic Location: 35 Ixworth Place, Chelsea, London SW3 3QX. For ...",
+      "date": null,
+      "sitelinks": null
+    },
+    {
+      "position": 3,
+      "title": "Longevity Medicine at Harpal Clinic in London, UK",
+      "url": "https://www.harpalclinic.co.uk/longevity-medicine/overview/",
+      "snippet": "Longevity medicine is personalised preventive medicine used to combat the effects of ageing. Learn more about emerging longevity treatments.",
+      "date": null,
+      "sitelinks": null
+    },
+    {
+      "position": 4,
+      "title": "UK Longevity Clinic: Longevity Clinic London",
+      "url": "https://uklongevityclinic.co.uk/",
+      "snippet": "UK Longevity Clinic is a leading longevity clinic in London, UK offering preventative medicine, diagnostics, and personalised healthy ageing programmes.",
+      "date": null,
+      "sitelinks": null
+    },
+    {
+      "position": 5,
+      "title": "What Is a Longevity Clinic? - Longevity Health and Fitness",
+      "url": "https://longevityhealthandfitness.co.uk/what-is-a-longevity-clinic/",
+      "snippet": "A longevity clinic is a specialised health and wellness centre dedicated to investing in individuals' well-being for long-term health.",
+      "date": null,
+      "sitelinks": [
+        {
+          "title": "What exactly is a longevity...",
+          "link": "https://longevityhealthandfitness.co.uk/what-is-a-longevity-clinic/#toc_What_exactly_is_a_longevity_clinic"
+        },
+        {
+          "title": "Why are longevity clinics the...",
+          "link": "https://longevityhealthandfitness.co.uk/what-is-a-longevity-clinic/#toc_Why_are_longevity_clinics_the_new_fad"
+        }
+      ]
+    }
+  ],
+  "result_count": 5,
+  "knowledge_graph": null,
+  "answer_box": null,
+  "people_also_ask": [],
+  "search_parameters": {
+    "language": "en",
+    "country": "gb"
+  },
+  "_meta": {
+    "capability": "google-search",
+    "latency_ms": 744,
+    "provenance": {
+      "source": "google-serper",
+      "fetched_at": "2026-09-07T21:00:09.985Z"
+    },
+    "payment": {
+      "method": "x402",
+      "settlement_id": "0x746bea3c11637389aa19e0260ad0ec599fd4bbb54c67ed448924801150f9a5a8",
+      "price_usd": 0.108
+    }
+  }
+}

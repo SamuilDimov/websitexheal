@@ -1,0 +1,75 @@
+{
+  "query": "symptom tracker app",
+  "results": [
+    {
+      "position": 1,
+      "title": "Bearable Symptom Tracker App | Track Pain, Mood & Medication",
+      "url": "https://bearable.app/",
+      "snippet": "You can track an unlimited amount of custom symptoms, moods, and other health metrics for free as well as having access to weekly reports and a customisable ...",
+      "date": null,
+      "sitelinks": null
+    },
+    {
+      "position": 2,
+      "title": "Bearable - Symptom Tracker - App Store - Apple",
+      "url": "https://apps.apple.com/us/app/bearable-symptom-tracker/id1482581097",
+      "snippet": "Bearable helps you discover and manage triggers for changes in your health. Our simple, customizable tracking tools make it easy to understand the correlation ...",
+      "date": null,
+      "sitelinks": null
+    },
+    {
+      "position": 3,
+      "title": "Symptom, Mood & Period Tracker – Apps on Google Play",
+      "url": "https://play.google.com/store/apps/details?id=com.bearable&hl=en_GB",
+      "snippet": "Bearable can help you reclaim control of your well-being by making mood, period, symptom, pain & fatigue tracking simple, convenient, and effective.",
+      "date": null,
+      "sitelinks": null
+    },
+    {
+      "position": 4,
+      "title": "Bearable Symptom Tracker app - Healthify",
+      "url": "https://healthify.nz/apps/b/bearable-symptom-tracker-app",
+      "snippet": "Bearable is a health and symptom tracking app that lets you monitor physical, emotional, and behavioural patterns over time to support mental health",
+      "date": null,
+      "sitelinks": null
+    },
+    {
+      "position": 5,
+      "title": "Best Symptom Tracking App : r/ChronicIllness - Reddit",
+      "url": "https://www.reddit.com/r/ChronicIllness/comments/1jntrlv/best_symptom_tracking_app/",
+      "snippet": "Section Bearable App. guava is good option for symptom tracker. Migraine Buddy worked for me, Google Sheets tracker it has dropdowns, daily ...",
+      "date": "31 Mar 2025",
+      "sitelinks": [
+        {
+          "title": "Has anyone found a good symptom tracker that they really like?",
+          "link": "https://www.reddit.com/r/ChronicIllness/comments/w6brsj/has_anyone_found_a_good_symptom_tracker_that_they/"
+        },
+        {
+          "title": "Is there a good app for tracking symptoms? : r/ChronicIllness - Reddit",
+          "link": "https://www.reddit.com/r/ChronicIllness/comments/1n4yg37/is_there_a_good_app_for_tracking_symptoms/"
+        }
+      ]
+    }
+  ],
+  "result_count": 5,
+  "knowledge_graph": null,
+  "answer_box": null,
+  "people_also_ask": [],
+  "search_parameters": {
+    "language": "en",
+    "country": "gb"
+  },
+  "_meta": {
+    "capability": "google-search",
+    "latency_ms": 702,
+    "provenance": {
+      "source": "google-serper",
+      "fetched_at": "2026-09-07T21:01:31.243Z"
+    },
+    "payment": {
+      "method": "x402",
+      "settlement_id": "0x4bd5c965e149ff895c9d1cad8b6eb3121e2c633c737aa7ece176bf9861ef1570",
+      "price_usd": 0.108
+    }
+  }
+}

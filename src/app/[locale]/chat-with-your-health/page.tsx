@@ -7,17 +7,20 @@ export default function ChatWithYourHealthPage() {
   const t = useTranslations("Feature_ChatWithYourHealth");
 
   /* Helper: wrap <accent>…</accent> in a coloured span via next-intl rich text */
-  function accent(key: string, color = "text-xbrand-light") {
+  function accent(key: string, color = "text-xbrand") {
     return t.rich(key, {
       accent: (chunks) => <span className={color}>{chunks}</span>,
     });
   }
 
+  /* Section headings keep their <accent> markup in the catalog but render plain: accent is reserved for the hero. */
+  const plain = (key: string) => t.rich(key, { accent: (chunks) => <>{chunks}</> });
+
   return (
     <FeatureLandingPage
       heroTitle={accent("heroTitle")}
       heroSubtitle={t("heroSubtitle")}
-      painHeading={accent("painHeading", "text-xbrand")}
+      painHeading={plain("painHeading")}
       painPoints={[
         {
           icon: "hub",
@@ -35,7 +38,7 @@ export default function ChatWithYourHealthPage() {
           detail: t("pain3Detail"),
         },
       ]}
-      howHeading={accent("howHeading", "text-xbrand")}
+      howHeading={plain("howHeading")}
       howItWorks={[
         {
           step: "01",
@@ -53,7 +56,7 @@ export default function ChatWithYourHealthPage() {
           description: t("how3Description"),
         },
       ]}
-      useCasesHeading={accent("useCasesHeading", "text-xbrand")}
+      useCasesHeading={plain("useCasesHeading")}
       useCases={[
         {
           question: t("uc1Question"),
@@ -87,25 +90,22 @@ export default function ChatWithYourHealthPage() {
         },
       ]}
       comparison={{
-        heading: t("compHeading"),
-        headingAccent: t("compHeadingAccent"),
+        heading: "Compare the context",
+        headingAccent: "behind the answer.",
         intro: t("compIntro"),
-        columns: [t("compCol1"), t("compCol2"), t("compCol3"), t("compCol4")],
+        columns: ["WHOOP AI", "xHeal"],
         rows: [
-          { feature: t("compRow1Feature"), values: [t("compRow1Val1"), t("compRow1Val2"), t("compRow1Val3"), t("compRow1Val4")] },
-          { feature: t("compRow2Feature"), values: ["no", t("compRow2Val2"), t("compRow2Val3"), "yes"] },
-          { feature: t("compRow3Feature"), values: ["no", "no", t("compRow3Val3"), "yes"] },
-          { feature: t("compRow4Feature"), values: ["no", "yes", "yes", "yes"] },
-          { feature: t("compRow5Feature"), values: ["no", "no", "no", "yes"] },
-          { feature: t("compRow6Feature"), values: ["no", "no", "no", "yes"] },
-          { feature: t("compRow7Feature"), values: ["no", "no", "no", "yes"] },
-          { feature: t("compRow8Feature"), values: ["no", t("compRow8Val2"), "yes", "yes"] },
-          { feature: t("compRow9Feature"), values: ["no", "no", "no", t("compRow9Val4")] },
+          { feature: "Ask questions about your data", values: ["yes", "yes"] },
+          { feature: "Personalized explanations", values: ["WHOOP data and available health context", "Records, wearable trends and daily logs you add"] },
+          { feature: "Lab context", values: ["Advanced Labs where available; check eligibility", "Uploaded lab reports"] },
+          { feature: "Before choosing a plan", values: ["Check current membership, regions and supported sources", "Check current in-app access and subscription details"] },
         ],
         closingLine: t("compClosingLine"),
-        highlightColumn: 3,
+        highlightColumn: 1,
+        methodology: "WHOOP question-answering and personalized guidance checked against its official April/May 2026 documentation. Other capabilities vary by product, region and plan; confirm current details with each provider.",
+        sources: [{ label: "WHOOP AI guidance", url: "https://www.whoop.com/us/en/thelocker/new-ai-guidance-from-whoop/" }, { label: "Questions you can ask WHOOP AI", url: "https://www.whoop.com/us/en/thelocker/7-ways-to-use-whoop-coach/" }],
       }}
-      testimonialsHeading={accent("testimonialsHeading")}
+      testimonialsHeading={plain("testimonialsHeading")}
       testimonials={[
         {
           quote: t("test1Quote"),
@@ -126,7 +126,7 @@ export default function ChatWithYourHealthPage() {
           image: "/images/testimonials/t-130.png",
         },
       ]}
-      trustHeading={accent("trustHeading", "text-xbrand")}
+      trustHeading={plain("trustHeading")}
       trustItems={[
         { title: t("trust1Title"), detail: t("trust1Detail") },
         { title: t("trust2Title"), detail: t("trust2Detail") },
@@ -142,7 +142,7 @@ export default function ChatWithYourHealthPage() {
         { q: t("faq5Q"), a: t("faq5A") },
       ]}
       pageSlug="chat-with-your-health"
-      ctaHeading={accent("ctaHeading")}
+      ctaHeading={plain("ctaHeading")}
       ctaSubtitle={t("ctaSubtitle")}
     />
   );

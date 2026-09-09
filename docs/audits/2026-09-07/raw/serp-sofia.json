@@ -1,0 +1,66 @@
+{
+  "query": "longevity clinic sofia",
+  "results": [
+    {
+      "position": 1,
+      "title": "Blue Longevity: Клиника по дълголетие в София",
+      "url": "https://blue-longevity.bg/",
+      "snippet": "Blue Longevity Clinic — всичко за дълголетието под един покрив · Научно-обосновани терапии за дълголетие · В ефира на „Преди обед“ по bTV · Прецизна диагностика за ...",
+      "date": null,
+      "sitelinks": null
+    },
+    {
+      "position": 2,
+      "title": "2 млн. евро за клиниките за дълголетие на Blue ...",
+      "url": "https://www.capital.bg/biznes/startup/2025/07/22/4810264_2_mln_evro_za_klinikite_za_dulgoletie_na_blue/",
+      "snippet": "Клиниките за дълголетие Blue Longevity Clinic, които ще отворят врати в София, Атина и Истанбул през септември, привличат 2 млн. евро от ...",
+      "date": "Jul 22, 2025",
+      "sitelinks": null
+    },
+    {
+      "position": 3,
+      "title": "Blue Longevity Clinic | Sofia",
+      "url": "https://www.facebook.com/BlueLongevityClinic/",
+      "snippet": "Запишете се за цялостна оценка в Blue Longevity Clinic: София, Черни връх 51Д +359 89 202 2025 #BlueLongevity #Дълголетие #ПревантивнаМедицина # ...",
+      "date": null,
+      "sitelinks": null
+    },
+    {
+      "position": 4,
+      "title": "Как Илиан Григоров и Blue Longevity Clinic се опитват ...",
+      "url": "https://forbesbulgaria.com/2025/10/10/kak-ilian-grigorov-i-blue-longevity-clinic-se-opitvat-da-napravi-meditsinata-na-dalgoletieto-po-dostapna/",
+      "snippet": "С инвестиция от 2 млн. евро Илиан Григоров и Blue Longevity Clinic целят да пренесат науката за дълголетието от лабораторията в реалния живот.",
+      "date": "Oct 10, 2025",
+      "sitelinks": null
+    },
+    {
+      "position": 5,
+      "title": "Blue Longevity Clinic",
+      "url": "https://www.linkedin.com/company/blue-longevity",
+      "snippet": "Cherni Vrah Blvd 51D,Sofia +359 89 202 2025. Bulgaria's first longevity clinic, we combine preventive medicine, advanced diagnostics, technology, and ...",
+      "date": null,
+      "sitelinks": null
+    }
+  ],
+  "result_count": 5,
+  "knowledge_graph": null,
+  "answer_box": null,
+  "people_also_ask": [],
+  "search_parameters": {
+    "language": "en",
+    "country": "bg"
+  },
+  "_meta": {
+    "capability": "google-search",
+    "latency_ms": 2693,
+    "provenance": {
+      "source": "google-serper",
+      "fetched_at": "2026-09-07T21:00:11.669Z"
+    },
+    "payment": {
+      "method": "x402",
+      "settlement_id": "0x8560775f683dc4ae512b86a60df5ca98df59f7438673986eb3170d942c8446e7",
+      "price_usd": 0.108
+    }
+  }
+}

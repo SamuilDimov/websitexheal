@@ -1,13 +1,13 @@
-import { access } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 import net from "node:net";
 import path from "node:path";
 import process from "node:process";
 import { spawn } from "node:child_process";
 
 const PUBLIC_ORIGIN = "https://xheal.ai";
-// next-intl builds internal rewrite URLs with localhost. Matching that hostname
-// keeps Next from treating its own locale rewrite as an external proxy request.
-const HOST = "localhost";
+// Use the same address for the port probe, server and requests. `localhost`
+// can resolve to different IPv4/IPv6 listeners and validate an unrelated app.
+const HOST = "127.0.0.1";
 const PORT = Number(process.env.VALIDATION_PORT ?? 4173);
 const EXPORT_DIR = process.env.EXPORT_DIR ?? "out";
 const EXTERNAL_VALIDATION_ORIGIN = process.env.VALIDATION_ORIGIN?.replace(
@@ -16,7 +16,7 @@ const EXTERNAL_VALIDATION_ORIGIN = process.env.VALIDATION_ORIGIN?.replace(
 );
 const LOCAL_ORIGIN =
   EXTERNAL_VALIDATION_ORIGIN ?? `http://${HOST}:${PORT}`;
-const SUPPORTED_HREFLANGS = new Set(["en", "bg", "x-default"]);
+const SUPPORTED_HREFLANGS = new Set(["en", "x-default"]);
 const EXPECTED_SHOWCASE_HREFS = [
   "/workouts",
   "/nutrition",
@@ -74,10 +74,15 @@ const EXPECTED_SHOWCASE_IMAGES = new Map([
     ],
   ],
 ]);
+const responsiveImages = JSON.parse(await readFile(new URL("../src/data/responsive-images.json", import.meta.url), "utf8"));
+const clinicCatalog = JSON.parse(await readFile(new URL("../src/data/clinics.json", import.meta.url), "utf8"));
 // Routes that must stay reachable but out of the index. Empty today: every
 // indexable route is translated and in the sitemap, and /smart-devices is
 // removed from the export entirely rather than served as noindex.
-const EXCLUDED_ROUTES = [];
+const EXCLUDED_ROUTES = ["/clinics/submit", "/clinics/connected",
+  ...[...new Set(clinicCatalog.map((c) => c.countrySlug))].filter((country) => clinicCatalog.filter((c) => c.countrySlug === country).length < 3).map((country) => `/clinics/${country}`),
+  ...[...new Set(clinicCatalog.map((c) => `${c.countrySlug}/${c.citySlug}`))].filter((place) => clinicCatalog.filter((c) => `${c.countrySlug}/${c.citySlug}` === place).length < 3).map((place) => `/clinics/${place}`),
+];
 const HISTORICAL_REDIRECTS = new Map([
   [
     "/blog/how-xheal-guided-me-to-the-right-lab-tests",
@@ -89,8 +94,11 @@ const HISTORICAL_REDIRECTS = new Map([
   ],
   [
     "/bg/blog/how-xheal-guided-me-to-the-right-lab-tests",
-    "/bg/blog/how-to-know-which-lab-tests-to-order",
+    "/blog/how-to-know-which-lab-tests-to-order",
   ],
+  ["/bg", "/"],
+  ["/bg/about", "/about"],
+  ["/bg/professionals", "/professionals"],
 ]);
 
 const errors = [];
@@ -326,10 +334,9 @@ async function assertHreflang(url, page) {
   }
 
   const englishUrl = byLanguage.get("en");
-  const bulgarianUrl = byLanguage.get("bg");
   const defaultUrl = byLanguage.get("x-default");
-  if (!englishUrl || !bulgarianUrl || !defaultUrl) {
-    fail(`${url}: hreflang set must contain en, bg, and x-default`);
+  if (!englishUrl || !defaultUrl) {
+    fail(`${url}: hreflang set must contain en and x-default`);
   }
   if (englishUrl && defaultUrl && defaultUrl !== englishUrl) {
     fail(`${url}: x-default must match the English alternate`);
@@ -349,9 +356,6 @@ async function assertHreflang(url, page) {
     }
     if (language === "en" && /^\/en(?:\/|$)/.test(targetUrl.pathname)) {
       fail(`${url}: English hreflang target has an /en prefix`);
-    }
-    if (language === "bg" && !/^\/bg(?:\/|$)/.test(targetUrl.pathname)) {
-      fail(`${url}: Bulgarian hreflang target is not under /bg`);
     }
 
     const targetPage = await requestPublic(targetUrl);
@@ -416,8 +420,8 @@ async function assertInternalLinks(pageUrl, page, internalTargets) {
       continue;
     }
     if (target.origin !== PUBLIC_ORIGIN) continue;
-    if (/^\/en(?:\/|$)/.test(target.pathname)) {
-      fail(`${pageUrl}: anchor targets runtime /en URL ${target.pathname}`);
+    if (/^\/(en|bg)(?:\/|$)/.test(target.pathname)) {
+      fail(`${pageUrl}: anchor targets a non-public locale URL ${target.pathname}`);
     }
     target.hash = "";
     internalTargets.add(target.toString());
@@ -523,7 +527,7 @@ async function assertRobotsRules() {
     ["/about", true],
     ["/guides", true],
     ["/guides/getting-started/welcome", true],
-    ["/bg/guides", true],
+    ["/professionals", true],
     ["/blog", true],
     ["/sitemap.xml", true],
     ["/llms.txt", true],
@@ -555,8 +559,8 @@ async function assertErrorDocument() {
   for (const [artifact, destination] of [
     ["/404.html", "/"],
     ["/404", "/"],
-    ["/bg/404.html", "/bg"],
-    ["/bg/404", "/bg"],
+    ["/bg/404.html", "/"],
+    ["/bg/404", "/"],
   ]) {
     const page = await requestPublic(`${PUBLIC_ORIGIN}${artifact}`);
     if (page.status !== 308) {
@@ -577,7 +581,7 @@ async function assertErrorDocument() {
 
   for (const missing of [
     "/xheal-validation-path-that-does-not-exist",
-    "/bg/xheal-validation-path-that-does-not-exist",
+    "/professionals/xheal-validation-path-that-does-not-exist",
   ]) {
     const page = await requestPublic(`${PUBLIC_ORIGIN}${missing}`);
     if (page.status !== 404) {
@@ -648,8 +652,8 @@ async function assertSpecialRoutes() {
       if (url.origin !== PUBLIC_ORIGIN) {
         fail(`${route}: public URL must use ${PUBLIC_ORIGIN}`);
       }
-      if (/^\/en(?:\/|$)/.test(url.pathname)) {
-        fail(`${route}: public URL contains an /en prefix`);
+      if (/^\/(en|bg)(?:\/|$)/.test(url.pathname)) {
+        fail(`${route}: public URL contains a locale prefix`);
       }
     }
   }
@@ -674,7 +678,9 @@ function assertOrderedImages(context, html, expectedImages) {
   let previousPosition = -1;
 
   for (const image of expectedImages) {
-    const position = imageSources.indexOf(image);
+    const alternatives = [image, ...(responsiveImages[image]?.variants.map((variant) => variant.src) ?? [])];
+    const positions = alternatives.map((src) => imageSources.indexOf(src)).filter((position) => position >= 0);
+    const position = positions.length ? Math.min(...positions) : -1;
     if (position === -1) {
       fail(`${context}: missing image ${image}`);
     } else if (position <= previousPosition) {
@@ -687,24 +693,18 @@ function assertOrderedImages(context, html, expectedImages) {
 async function assertNoJsShowcase() {
   const homepage = await requestPublic(`${PUBLIC_ORIGIN}/`);
   if (homepage.status !== 200) {
-    fail(`/: cannot validate showcase because homepage returned ${homepage.status}`);
+    fail(`/: cannot validate features because homepage returned ${homepage.status}`);
     return;
   }
 
   const trackMatch = homepage.body.match(
-    /<ol\b[^>]*data-feature-track[^>]*>([\s\S]*?)<\/ol>/i,
+    /<ul\b[^>]*class=["'][^"']*\bbento\b[^"']*["'][^>]*>([\s\S]*?)<\/ul>/i,
   );
   if (!trackMatch) {
-    fail("/: no server-rendered feature showcase track found");
+    fail("/: no server-rendered feature bento found");
     return;
   }
   const track = trackMatch[1];
-  const slides = [...track.matchAll(/<li\b[^>]*data-feature-slide[^>]*>/gi)];
-  const ids = slides.map((match) => attributes(match[0]).get("id") ?? "");
-  if (slides.length !== 9) fail(`/: expected 9 feature slides, found ${slides.length}`);
-  if (new Set(ids).size !== 9 || ids.some((id) => !id)) {
-    fail("/: feature slides must have 9 unique nonempty IDs");
-  }
 
   const showcaseAnchors = extractAnchors(track);
   const hrefs = showcaseAnchors.map((anchor) => {
@@ -717,52 +717,27 @@ async function assertNoJsShowcase() {
   });
   for (const href of EXPECTED_SHOWCASE_HREFS) {
     const count = countExact(hrefs, href);
-    if (count !== 1) fail(`/: showcase href ${href} appears ${count} times`);
-  }
-  for (const [href, expectedImages] of EXPECTED_SHOWCASE_IMAGES) {
+    if (count !== 1) fail(`/: bento href ${href} appears ${count} times`);
     const anchor = showcaseAnchors[hrefs.indexOf(href)];
-    const context = `/: showcase card ${href}`;
-    if (!anchor) {
-      fail(`${context} not found`);
-      continue;
-    }
-
-    assertOrderedImages(context, anchor.body, expectedImages);
-    if (
-      expectedImages.length > 1 &&
-      !/data-slideshow-interval=["']1200["']/.test(anchor.body)
-    ) {
-      fail(`${context}: expected a 1200ms slideshow interval`);
+    if (anchor && (!/<h3\b/i.test(anchor.body) || !/<p\b/i.test(anchor.body))) {
+      fail(`/: ${href} must include its title and description without JavaScript`);
     }
   }
 
-  const cards = [...track.matchAll(/<article\b/gi)].length;
-  const headings = [...track.matchAll(/<h4\b[^>]*>([\s\S]*?)<\/h4>/gi)].filter(
-    (match) => visibleText(match[1]),
-  ).length;
-  const descriptions = [
-    ...track.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi),
-  ].filter((match) => visibleText(match[1])).length;
-  if (cards !== 9 || headings !== 9 || descriptions !== 9) {
-    fail(
-      `/: no-JS showcase content incomplete (${cards} cards, ${headings} headings, ${descriptions} descriptions)`,
+  for (const [route, image] of [
+    ["/", "/images/closing-phone.webp"],
+    ["/professionals", "/images/provider-workspace-laptop.webp"],
+  ]) {
+    const page = await requestPublic(`${PUBLIC_ORIGIN}${route}`);
+    const posters = tags(page.body, "img").filter(({ attributes: attrs }) =>
+      attrs.has("data-device-poster") && [image, ...(responsiveImages[image]?.variants.map((variant) => variant.src) ?? [])].includes(attrs.get("src")) && attrs.get("alt"),
     );
-  }
-
-  const sectionTag = homepage.body.match(
-    /<section\b[^>]*class=["'][^"']*feature-showcase[^"']*["'][^>]*>/i,
-  )?.[0];
-  if (!sectionTag) fail("/: feature showcase section not found");
-  else if (attributes(sectionTag).has("data-cinematic")) {
-    fail("/: cinematic mode is enabled in server HTML");
-  }
-  if (/feature-showcase-controls/.test(track)) {
-    fail("/: cinematic controls are present in server HTML");
+    if (posters.length !== 1) fail(`${route}: hero needs an accessible server-rendered device poster`);
   }
 }
 
 async function assertFeatureDetailVisuals() {
-  for (const localePrefix of ["", "/bg"]) {
+  for (const localePrefix of [""]) {
     for (const [href, expectedImages] of EXPECTED_SHOWCASE_IMAGES) {
       const route = `${localePrefix}${href}`;
       const page = await requestPublic(`${PUBLIC_ORIGIN}${route}`);
@@ -780,15 +755,17 @@ async function assertFeatureDetailVisuals() {
       }
 
       const hero = page.body.slice(heroStart, heroEnd);
-      assertOrderedImages(`${route}: feature hero`, hero, expectedImages);
+      // A live device starts on one real, server-rendered poster. The remaining
+      // screenshots become textures after hydration and must all stay reachable.
+      assertOrderedImages(`${route}: feature hero`, hero, [expectedImages[0]]);
+      for (const image of expectedImages) {
+        const asset = await requestPublic(`${PUBLIC_ORIGIN}${image}`);
+        if (asset.status !== 200 || !asset.headers.get("content-type")?.startsWith("image/")) {
+          fail(`${route}: screenshot ${image} is unavailable`);
+        }
+      }
       if (!/data-slideshow-variant=["']landing["']/.test(hero)) {
         fail(`${route}: feature hero is missing the landing presentation`);
-      }
-      if (
-        expectedImages.length > 1 &&
-        !/data-slideshow-interval=["']2500["']/.test(hero)
-      ) {
-        fail(`${route}: expected a 2500ms slideshow interval`);
       }
     }
   }
@@ -911,8 +888,8 @@ async function run() {
     if (parsed.origin !== PUBLIC_ORIGIN) {
       fail(`${url}: sitemap URL must use ${PUBLIC_ORIGIN}`);
     }
-    if (/^\/en(?:\/|$)/.test(parsed.pathname)) {
-      fail(`${url}: sitemap URL has an /en prefix`);
+    if (/^\/(en|bg)(?:\/|$)/.test(parsed.pathname)) {
+      fail(`${url}: sitemap URL has a locale prefix`);
     }
   }
 

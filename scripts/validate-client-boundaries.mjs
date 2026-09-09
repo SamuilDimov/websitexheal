@@ -5,7 +5,7 @@ import process from "node:process";
 const root = process.cwd();
 const sourceRoot = path.join(root, "src");
 const forbidden = new Set(
-  ["blog-posts.ts", "guides.ts", "testimonials.ts"].map((file) =>
+  ["blog-posts.ts", "guides.ts", "testimonials.ts", "clinic-catalog.ts", "clinics.json", "clinic-connections.json"].map((file) =>
     path.join(sourceRoot, "data", file)
   )
 );

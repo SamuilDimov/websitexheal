@@ -21,6 +21,16 @@ env:
   DISTRIBUTION_ID: ${{ vars.AWS_CLOUDFRONT_DISTRIBUTION_ID }}
   LAMBDA_FUNCTION_NAME: ${{ vars.AWS_LAMBDA_FUNCTION_NAME }}
   S3_BUCKET: ${{ vars.AWS_S3_BUCKET }}
+  NEXT_PUBLIC_HUBSPOT_PORTAL_ID: ${{ vars.NEXT_PUBLIC_HUBSPOT_PORTAL_ID }}
+  NEXT_PUBLIC_HUBSPOT_NEWSLETTER_FORM_ID: ${{ vars.NEXT_PUBLIC_HUBSPOT_NEWSLETTER_FORM_ID }}
+  NEXT_PUBLIC_HUBSPOT_NEWSLETTER_SUBSCRIPTION_ID: ${{ vars.NEXT_PUBLIC_HUBSPOT_NEWSLETTER_SUBSCRIPTION_ID }}
+  NEXT_PUBLIC_HUBSPOT_PROFESSIONAL_FORM_ID: ${{ vars.NEXT_PUBLIC_HUBSPOT_PROFESSIONAL_FORM_ID }}
+  NEXT_PUBLIC_HUBSPOT_CLINIC_FORM_ID: ${{ vars.NEXT_PUBLIC_HUBSPOT_CLINIC_FORM_ID }}
+  NEXT_PUBLIC_NEWSLETTER_ENDPOINT: ${{ vars.NEXT_PUBLIC_NEWSLETTER_ENDPOINT }}
+  NEXT_PUBLIC_EARLY_ACCESS_ENDPOINT: ${{ vars.NEXT_PUBLIC_EARLY_ACCESS_ENDPOINT }}
+  NEXT_PUBLIC_CLINIC_REQUEST_ENDPOINT: ${{ vars.NEXT_PUBLIC_CLINIC_REQUEST_ENDPOINT }}
+  NEXT_PUBLIC_XHEAL_APP_ORIGIN: ${{ vars.NEXT_PUBLIC_XHEAL_APP_ORIGIN }}
+  NEXT_PUBLIC_MAP_STYLE_URL: ${{ vars.NEXT_PUBLIC_MAP_STYLE_URL }}
 
 jobs:
   deploy:
@@ -56,17 +66,22 @@ jobs:
           npm run lint
           npm run validate:source
           npm run test:infra
+          npm run test:unit
 
       - name: Build and validate static export
         run: |
           npm run build
           npm run validate:export
+          npm run validate:production
 
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
 
       - name: Test static site in Chromium
         run: npx playwright test --project=chromium
+
+      - name: Test form receipts with intercepted destinations
+        run: npm run test:forms -- --project=chromium
 
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
@@ -121,6 +136,13 @@ jobs:
             --include "*.txt" \
             --include "*.xml" \
             --cache-control "public,max-age=0,must-revalidate" \
+            --only-show-errors
+          aws s3 cp out/vendor/maplibre/ "s3://$S3_BUCKET/vendor/maplibre/" \
+            --recursive \
+            --exclude "*" \
+            --include "*.mjs" \
+            --content-type "text/javascript" \
+            --cache-control "public,max-age=31536000,immutable" \
             --only-show-errors
 
       - name: Publish CloudFront URL router

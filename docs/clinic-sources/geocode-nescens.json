@@ -1,0 +1,28 @@
+{
+  "latitude": 46.4458838,
+  "longitude": 6.2163983,
+  "display_name": "5, Route du Muids, Genolier, District de Nyon, Vaud, 1272, Schweiz/Suisse/Svizzera/Svizra",
+  "bounding_box": {
+    "south": 46.4456616,
+    "north": 46.4460762,
+    "west": 6.2156655,
+    "east": 6.2168364
+  },
+  "place_type": "yes",
+  "importance_score": 0.0000487075608453043,
+  "input_address": "Route du Muids 5 Genolier Switzerland",
+  "found": true,
+  "_meta": {
+    "capability": "address-geocode",
+    "latency_ms": 292,
+    "provenance": {
+      "source": "openstreetmap-nominatim",
+      "fetched_at": "2026-09-07T21:31:22.894Z"
+    },
+    "payment": {
+      "method": "x402",
+      "settlement_id": "0x7342260f38775c2dc5a6ab21ea0640e3c346dbbdf102f581e24f925d4efea998",
+      "price_usd": 0.0216
+    }
+  }
+}

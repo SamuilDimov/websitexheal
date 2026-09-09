@@ -1,128 +1,74 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import MedicalStandardsBadge from "@/components/ui/MedicalStandardsBadge";
-import ComplianceBadges from "@/components/ui/ComplianceBadges";
-import HeroVideo from "@/components/ui/HeroVideo";
-import IntegrationLogosStrip from "@/components/ui/IntegrationLogosStrip";
+import { APP_STORE_URL } from "@/lib/site";
+import Icon from "@/components/ui/Icon";
+import DeviceCanvas from "@/components/ui/DeviceCanvas";
 
+/**
+ * Hero (redesign phase 2).
+ *
+ * One headline, one phone, one ask. The copy sits on a full-bleed hero wash;
+ * the phone stands on the section's bottom edge. Samuil cut the mono eyebrow and the
+ * proof strip (parameters, standards, setup time) from here — the headline
+ * now opens the page cold. The strings stay in the catalog: Proof still uses
+ * the standards line, and `Hero.eyebrow`/`proof1-3` are one edit from coming
+ * back.
+ *
+ * The phone rises through a full 3D turn, follows the cursor, and tilts away
+ * on scroll. Its canvas reserves the layout space throughout the animation.
+ */
 export default function HeroSection() {
   const t = useTranslations("Hero");
 
   return (
-    <section className="relative overflow-clip bg-xbg">
-      {/* Subtle radial glow backdrop */}
-      <div className="absolute inset-0 pointer-events-none bg-radial-glow" aria-hidden />
-      {/* Optional dot matrix overlay for texture */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-[0.07]"
-        aria-hidden
-        style={{
-          backgroundImage: "url(/images/dot-matrix.svg)",
-          backgroundPosition: "50% 0%",
-          backgroundRepeat: "no-repeat",
-          backgroundSize: "contain",
-        }}
-      />
-
-      <div className="relative w-full max-w-[1440px] mx-auto px-10 pt-[160px] pb-[100px] max-[991px]:px-8 max-[991px]:pt-[120px] max-[991px]:pb-[60px] max-[479px]:px-5">
-        <div className="grid grid-cols-[1.4fr_1fr] gap-[80px] max-[991px]:gap-[40px] max-[767px]:grid-cols-1">
-          {/* Left Column */}
-          <div className="grid grid-cols-1 gap-10 max-[767px]:contents">
-            {/* Heading */}
-            <h1 className="t-display1 text-xprimary max-[767px]:order-1">
-              {t("heading")}{" "}
-              <span className="text-xbrand">{t("headingAccent")}</span>
-            </h1>
-
-            {/* Subtitle */}
-            <p className="t-h4 text-xsecondary max-w-[52ch] font-normal max-[767px]:order-2">
-              {t("subtitle")}
-            </p>
-
-            {/* Stats Cards */}
-            <div className="grid grid-cols-3 gap-4 max-[991px]:grid-cols-1 max-[767px]:order-4">
-              {/* Stat 1 */}
-              <div className="surface-card-feature p-5 flex flex-col gap-2 relative overflow-hidden">
-                <div className="t-h3 text-xprimary">{t("stat1Title")}</div>
-                <p className="t-body3 text-xsecondary">{t("stat1Text")}</p>
-              </div>
-
-              {/* Stat 2 */}
-              <div className="surface-card-feature p-5 flex flex-col gap-2 relative overflow-hidden">
-                <div className="t-h3 text-xprimary">{t("stat2Title")}</div>
-                <p className="t-body3 text-xsecondary">{t("stat2Text")}</p>
-              </div>
-
-              {/* Stat 3 (rating + avatars) */}
-              <div className="surface-card-feature p-5 flex flex-col gap-3 relative overflow-hidden">
-                <div className="t-h3 text-xprimary">{t("stat3Title")}</div>
-                <div className="flex items-center gap-[2px]">
-                  {[...Array(5)].map((_, i) => (
-                    <svg key={i} width="18" height="18" viewBox="0 0 24 24" fill="#F6A724" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                    </svg>
-                  ))}
-                </div>
-                {/* Overlapping avatar bubbles */}
-                <div className="flex items-center -space-x-2">
-                  {[
-                    "/images/testimonials/kristiyan.png",
-                    "/images/testimonials/james.jpeg",
-                    "/images/testimonials/jessica.jpeg",
-                    "/images/testimonials/t-015.png",
-                    "/images/testimonials/t-016.png",
-                  ].map((src, i) => (
-                    <Image
-                      key={i}
-                      src={src}
-                      alt=""
-                      width={32}
-                      height={32}
-                      className="rounded-full border-2 border-xcard object-cover"
-                      style={{ width: 32, height: 32, zIndex: 5 - i }}
-                    />
-                  ))}
-                </div>
-              </div>
+    <section id="hero" data-marketing-surface="hero" className="hero-panel relative overflow-hidden pt-[72px]">
+      <div className="x-container relative">
+        <div className="relative">
+          {/* Copy and actions precede the device on mobile. On desktop the
+              device spans both rows, preserving the original two-column hero. */}
+          <div className="grid gap-10 pt-14 md:grid-cols-12 md:grid-rows-[auto_1fr] md:gap-x-8 md:gap-y-6 md:pt-24">
+            <div className="flex flex-col items-start gap-6 md:col-span-7 md:col-start-1 md:row-start-1">
+              <h1 className="t-display1 text-xprimary max-w-[13ch]">{t("heading")}</h1>
+              <p className="t-lead text-xsecondary max-w-[46ch]">{t("lead")}</p>
             </div>
 
-            {/* App Store Badge + Trust Signals */}
-            <div className="flex flex-col gap-4 max-[767px]:order-5">
-              <div className="flex items-center gap-6 flex-wrap">
+            <div className="flex flex-col items-start gap-6 pb-2 md:col-span-7 md:col-start-1 md:row-start-2 md:self-start md:pb-24">
+              <div className="flex flex-wrap items-center gap-6">
                 <a
-                  href="https://apps.apple.com/us/app/xheal/id6748074977"
+                  href={APP_STORE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
+                  className="x-store-badge"
+                  data-magnetic
                 >
                   <Image
                     src="/images/app-store-badge.svg"
                     alt={t("downloadOnAppStore")}
-                    width={180}
-                    height={60}
+                    width={168}
+                    height={56}
                     priority
                   />
                 </a>
-                <MedicalStandardsBadge />
-                <ComplianceBadges />
+                <a href="#how-it-works" className="x-link t-button-sm" data-marketing-action="how-it-works">
+                  {t("secondaryCta")}
+                  <Icon name="arrow_forward" size={16} />
+                </a>
               </div>
-              <span className="t-body3 text-xtertiary">{t("freeToDownload")}</span>
-              <IntegrationLogosStrip />
-            </div>
-          </div>
 
-          {/* Right Column - Product hero artwork */}
-          <div className="flex justify-end self-start max-[767px]:justify-center max-[767px]:order-3">
-            <div className="relative w-[500px] max-w-full max-[767px]:w-full max-[767px]:max-w-[380px]">
-              {/* Subtle blue glow behind artwork */}
-              <div
-                className="absolute inset-0 -z-10 blur-[60px] opacity-50"
-                aria-hidden
-                style={{
-                  background:
-                    "radial-gradient(ellipse 60% 60% at 50% 50%, rgba(71, 100, 255, 0.4) 0%, transparent 70%)",
-                }}
+              <p className="t-caption text-xtertiary max-w-[52ch]">{t("disclaimer")}</p>
+            </div>
+            <div className="relative flex items-end justify-center md:col-span-5 md:col-start-8 md:row-span-2 md:row-start-1 md:justify-end">
+              <DeviceCanvas
+                screen="/images/screens-hero.webp"
+                poster="/images/closing-phone.webp"
+                alt={t("phoneAlt")}
+                posterSizes="(max-width: 536px) calc(59vw - 28px), (max-width: 767px) 288px, 330px"
+                priority
+                entrance="flip"
+                scrollScope="#hero"
+                parallax={0}
+                className="hero-phone-slot w-[86%] max-w-[420px] md:w-full md:max-w-[480px]"
               />
-              <HeroVideo description={t("dashboardAlt")} />
             </div>
           </div>
         </div>
