@@ -1,12 +1,14 @@
 # Product Marketing Context
 
-*Last updated: 2026-09-09. Working context from the English redesign, product-source inspection and the owner's answers. Current refinement branch: `feat/website-audit-refinements`.*
+*Last updated: 2026-09-10. Working context from the English redesign, product-source inspection and the owner's answers. Current refinement branch: `fix/repeated-anchor-navigation`.*
 
 ## Evidence and current scope
 
 - **Owner-confirmed:** consent-based member-to-clinic health-picture sharing already works in the actual xHeal product. The website repository does not contain that entire mobile/backend system.
 - **Owner-confirmed:** the next website feature is a Google Maps-style map of longevity clinics and biohackers, including both researched/unconnected and xHeal-connected listings, clearly labeled. Broad coverage is the goal.
 - **Owner-confirmed:** public website content is English-only. UK/EU cities are an initial research priority, not a permanent geographic limit.
+- **Owner-requested (2026-09-10):** clicking a selected section link must scroll back to its target after manual scrolling. Switching between the consumer and practice landing pages must open the destination at the top; shared pages retain their topic and audience context.
+- **Owner-requested (2026-09-10):** the practice footer should contain relevant, nonduplicated destinations. Its groups are For practices (workspace, walkthrough, practice listing), Resources (sharing, guides, support), Company (about, blog, clinic discovery), and Legal.
 - **Website-observed:** the consumer iOS app is promoted through App Store links. Provider Workspace is presented as early access. The redesign includes a clustered map, searchable directory, source-backed profiles and role-specific listing requests, initially nine locations across five countries. The production provider mapping table is empty pending confirmation.
 - **Source-described:** feature descriptions and release articles explain health records, wearable data, logs, chat, reports, workouts, nutrition and mindfulness. These are not independent runtime verification of every capability.
 - **Pending confirmation:** exact free/paid entitlements, regional availability, professional pricing, clinic inventory, retention/revocation scope and substantiation of quantitative outcome claims.

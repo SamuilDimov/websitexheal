@@ -22,14 +22,10 @@ export function audienceHref(href: string, audience: Audience) {
   return `${url.pathname}${url.search}${url.hash}`;
 }
 
-/** Shared pages keep their topic. Home sections map to their audience equivalent. */
+/** Shared pages keep their topic. Switching landing pages starts at the top. */
 export function audienceSwitchHref(pathname: string, search: string, hash: string, audience: Audience) {
   if (pathname === "/" || pathname === PROFESSIONAL_PATH) {
-    const home = audience === "practices" ? PROFESSIONAL_PATH : "/";
-    if (hash === "#how-it-works" || hash === "#shared-context") return `${home}#how-it-works`;
-    if (hash === "#features" || hash === "#workspace") return `${home}${audience === "practices" ? "#workspace" : "#features"}`;
-    if (hash === "#faq") return `${home}#faq`;
-    return home;
+    return audience === "practices" ? PROFESSIONAL_PATH : "/";
   }
   const params = new URLSearchParams(search);
   params.delete("audience");

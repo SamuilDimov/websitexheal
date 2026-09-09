@@ -124,21 +124,23 @@ test("switching a shared page preserves topic, query and anchor across history",
   await expect(capsule.getByRole("link", { name: "For you", exact: true })).toHaveAttribute("aria-current", "page");
 });
 
-test("How it works maps between audiences and keeps the legacy practice anchor", async ({ page }) => {
+test("How it works links and the legacy practice anchor remain accessible", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const capsule = page.locator(".nav-capsule");
   await capsule.getByRole("link", { name: "How it works", exact: true }).click();
   await expect(page.locator("#how-heading")).toBeInViewport();
   await expect(page.locator("#how-it-works h3")).toHaveCount(3);
-  await expect(capsule.getByRole("link", { name: "For practices", exact: true })).toHaveAttribute("href", "/professionals#how-it-works");
+  await expect(capsule.getByRole("link", { name: "For practices", exact: true })).toHaveAttribute("href", "/professionals");
   await capsule.getByRole("link", { name: "For practices", exact: true }).click();
-  await expect(page).toHaveURL("/professionals#how-it-works");
+  await expect(page).toHaveURL("/professionals");
+  await expect(page.locator("h1")).toBeInViewport();
+  await capsule.getByRole("link", { name: "How it works", exact: true }).click();
   await expect(page.locator("#shared-context-heading")).toBeInViewport();
   await expect(page.locator("#how-it-works h3")).toHaveCount(3);
   await capsule.getByRole("link", { name: "For you", exact: true }).click();
-  await expect(page).toHaveURL("/#how-it-works");
-  await expect(page.locator("#how-heading")).toBeInViewport();
+  await expect(page).toHaveURL("/");
+  await expect(page.locator("h1")).toBeInViewport();
   await page.goto("/professionals#shared-context");
   await expect(page.locator("#shared-context-heading")).toBeInViewport();
 });

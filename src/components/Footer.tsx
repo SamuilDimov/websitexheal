@@ -117,7 +117,7 @@ function SiteFooter() {
       links: isPro ? [
         { href: `${PROFESSIONAL_PATH}#workspace`, label: "Workspace" },
         { href: `${PROFESSIONAL_PATH}#how-it-works`, label: "How it works" },
-        { href: `${PROFESSIONAL_PATH}#early-access`, label: "Request early access" },
+        { href: "/clinics/submit", label: "List your practice" },
       ] : [
         { href: "/flare-up-trigger-patterns", label: t("linkFlareUps") },
         { href: "/chat-with-your-health", label: t("linkChat") },
@@ -128,8 +128,12 @@ function SiteFooter() {
       ],
     },
     {
-      heading: t("colPlans"),
-      links: [
+      heading: isPro ? "Resources" : t("colPlans"),
+      links: isPro ? [
+        { href: "/how-we-handle-data", label: "How sharing works" },
+        { href: "/guides", label: t("guides") },
+        { href: "/support", label: t("linkSupport") },
+      ] : [
         { href: "/workouts", label: t("linkWorkouts") },
         { href: "/nutrition", label: t("linkNutrition") },
         { href: "/mindfulness", label: t("linkMindfulness") },
@@ -138,7 +142,11 @@ function SiteFooter() {
     },
     {
       heading: t("colCompany"),
-      links: [
+      links: isPro ? [
+        { href: "/about", label: t("linkAbout") },
+        { href: "/blog", label: t("linkBlog") },
+        { href: "/clinics", label: "Find clinics" },
+      ] : [
         { href: "/professionals", label: t("linkProfessionals") },
         { href: "/clinics", label: "Find clinics" },
         { href: "/how-we-handle-data", label: "How sharing works" },
@@ -161,7 +169,7 @@ function SiteFooter() {
   return (
     <footer className="border-t x-hairline">
       <div className="x-container flex flex-col gap-14 py-16 md:py-20">
-        <div className="grid gap-10 md:grid-cols-[repeat(4,minmax(0,1fr))_minmax(0,1.4fr)] md:gap-8">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 xl:grid-cols-[repeat(4,minmax(0,1fr))_minmax(0,1.4fr)] xl:gap-8">
           {columns.map((column) => (
             <nav key={column.heading} aria-label={column.heading} className="flex flex-col gap-4">
               <span className="t-eyebrow text-xtertiary">{column.heading}</span>
@@ -180,7 +188,9 @@ function SiteFooter() {
               </ul>
             </nav>
           ))}
-          <NewsletterField />
+          <div className="col-span-2 max-w-md md:col-span-4 xl:col-span-1 xl:max-w-none">
+            <NewsletterField />
+          </div>
         </div>
 
         <div className="flex flex-col gap-8 border-t x-hairline pt-8">
