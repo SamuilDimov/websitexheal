@@ -54,7 +54,7 @@ export default function FeatureTaskWalkthrough({ pageSlug }: { pageSlug: Feature
   return <section className="bg-xbg-2" aria-labelledby="task-walkthrough-heading"><div className="x-container x-section">
     <h2 id="task-walkthrough-heading" className="t-display2 max-w-[28ch]">{task.title}</h2>
     <p className="t-lead text-xsecondary mt-5 max-w-[60ch]">{task.lead}</p>
-    <ol className="grid gap-5 md:grid-cols-3 mt-10">{task.steps.map((step, i) => <li key={step.title} className="x-card p-7"><p className="t-data text-xbrand">0{i + 1}</p><h3 className="t-h4 mt-3">{step.title}</h3><p className="t-body2 text-xsecondary mt-4">{step.text}</p></li>)}</ol>
+    <ol role="list" className="grid gap-5 md:grid-cols-3 mt-10">{task.steps.map((step) => <li key={step.title} className="x-card p-7"><h3 className="t-h4">{step.title}</h3><p className="t-body2 text-xsecondary mt-4">{step.text}</p></li>)}</ol>
     <Link href={`/guides/${task.guide}`} className="x-link mt-7" data-marketing-action="feature-guide">{task.action} →</Link>
   </div></section>;
 }

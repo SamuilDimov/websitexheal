@@ -88,7 +88,7 @@ export default function HowItWorksSection() {
                 className="how-step flex flex-col gap-5 border-t x-hairline py-10 md:min-h-[56vh] md:justify-center md:py-14"
                 data-active={active === index ? "true" : "false"}
               >
-                <WorkflowStepHeading number={index + 1} label={step.label} title={step.title} text={step.text} />
+                <WorkflowStepHeading label={step.label} title={step.title} text={step.text} />
 
                 {/* Mobile: each step carries its own screen */}
                 <div className="mt-4 md:hidden">

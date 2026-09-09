@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import FeatureImageSlideshow from "@/components/sections/FeatureImageSlideshow";
@@ -175,33 +175,11 @@ function StarRating({ rating }: { rating: number }) {
   );
 }
 
-function useInView(threshold = 0.2) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const obs = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          setVisible(true);
-          obs.unobserve(el);
-        }
-      },
-      { threshold }
-    );
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [threshold]);
-  return { ref, visible };
-}
-
 /* ------------------------------------------------------------------ */
 /*  MAIN TEMPLATE                                                      */
 /* ------------------------------------------------------------------ */
 
 export default function FeatureLandingPage(props: FeatureLandingPageProps) {
-  const lineAnim = useInView(0.1);
   const t = useTranslations("FeatureLanding");
   const visualT = useTranslations("WhatYouGet");
   const visual = featureVisuals[props.pageSlug];
@@ -321,34 +299,17 @@ export default function FeatureLandingPage(props: FeatureLandingPageProps) {
             </h2>
           </ScrollReveal>
 
-          <div className="relative w-full max-w-[900px]" ref={lineAnim.ref}>
-            <div className="absolute left-[32px] top-5 bottom-5 w-[2px] bg-xborder overflow-hidden max-[767px]:left-6">
-              <div
-                className="w-full bg-xbrand"
-                style={{
-                  height: lineAnim.visible ? "100%" : "0%",
-                  transition: "height 1.5s ease-out 0.3s",
-                }}
-              />
-            </div>
-
-            <div className="flex flex-col gap-10">
-              {props.howItWorks.map((s, i) => (
-                <ScrollReveal key={s.step} delay={i * 200}>
-                  <div className="grid grid-cols-[64px_1fr] gap-8 items-start max-[767px]:grid-cols-[48px_1fr] max-[767px]:gap-5">
-                    <div className="w-16 h-16 rounded-full bg-xbrand text-white flex items-center justify-center t-h5 flex-shrink-0 relative z-10 max-[767px]:w-12 max-[767px]:h-12 max-[767px]:text-[14px]">
-                      {s.step}
-                    </div>
-                    <div className="surface-card-feature p-8 flex flex-col gap-3">
-                      <h3 className="t-h2 text-xprimary max-[767px]:text-[24px]">
-                        {s.title}
-                      </h3>
-                      <p className="t-body1 text-xsecondary">{s.description}</p>
-                    </div>
-                  </div>
-                </ScrollReveal>
-              ))}
-            </div>
+          <div className="flex w-full max-w-[900px] flex-col gap-10">
+            {props.howItWorks.map((s, i) => (
+              <ScrollReveal key={s.step} delay={i * 200}>
+                <div className="surface-card-feature p-8 flex flex-col gap-3">
+                  <h3 className="t-h2 text-xprimary max-[767px]:text-[24px]">
+                    {s.title}
+                  </h3>
+                  <p className="t-body1 text-xsecondary">{s.description}</p>
+                </div>
+              </ScrollReveal>
+            ))}
           </div>
         </div>
       </section>

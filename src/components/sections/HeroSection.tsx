@@ -2,7 +2,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { APP_STORE_URL } from "@/lib/site";
 import Icon from "@/components/ui/Icon";
-import DeviceCanvas from "@/components/ui/DeviceCanvas";
+import ResponsiveImage from "@/components/ui/ResponsiveImage";
 
 /**
  * Hero (redesign phase 2).
@@ -15,7 +15,8 @@ import DeviceCanvas from "@/components/ui/DeviceCanvas";
  * the standards line, and `Hero.eyebrow`/`proof1-3` are one edit from coming
  * back.
  *
- * The phone is a live 3D model (`HeroModel`), not a render sequence.
+ * The rendered phone has a CSS entrance, idle motion and pointer tilt inside
+ * a fixed layout slot, so animation never moves the surrounding content.
  */
 export default function HeroSection() {
   const t = useTranslations("Hero");
@@ -58,17 +59,21 @@ export default function HeroSection() {
               <p className="t-caption text-xtertiary max-w-[52ch]">{t("disclaimer")}</p>
             </div>
             <div className="relative flex items-end justify-center md:col-span-5 md:col-start-8 md:row-span-2 md:row-start-1 md:justify-end">
-              <DeviceCanvas
-                screen="/images/screens-hero.webp"
-                poster="/images/closing-phone.webp"
-                alt={t("phoneAlt")}
-                posterSizes="(max-width: 536px) calc(59vw - 28px), (max-width: 767px) 288px, 330px"
-                priority
-                entrance="flip"
-                scrollScope="#hero"
-                parallax={0}
-                className="w-[86%] max-w-[420px] md:w-full md:max-w-[480px]"
-              />
+              <div className="hero-phone-slot relative aspect-[1494/2364] w-[86%] max-w-[420px] md:w-full md:max-w-[480px]">
+                <div className="hero-phone__tilt absolute inset-x-0 inset-y-5" data-tilt>
+                  <div className="hero-phone relative h-full w-full">
+                    <ResponsiveImage
+                      src="/images/closing-phone.webp"
+                      alt={t("phoneAlt")}
+                      sizes="(max-width: 536px) calc(59vw - 28px), (max-width: 767px) 288px, 330px"
+                      loading="eager"
+                      fetchPriority="high"
+                      data-hero-phone
+                      className="absolute inset-0 h-full w-full object-contain"
+                    />
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>

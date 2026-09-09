@@ -15,17 +15,17 @@ export default function ProBuiltFor() {
 
   return (
     <section aria-labelledby="pro-built-for" className="border-y x-hairline bg-xbg">
-      <div className="x-container flex flex-col gap-6 py-12 md:flex-row md:items-baseline md:gap-12 md:py-14">
+      <div className="x-container grid gap-6 py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:items-start lg:gap-12 lg:py-14">
         <h2
           id="pro-built-for"
-          className="t-h4 text-xprimary max-w-[22ch] md:max-w-[26ch] md:flex-none"
+          className="t-h4 text-xprimary max-w-[26ch]"
         >
           {t("builtForHeading")}
         </h2>
-        <ScrollReveal className="md:flex-1">
+        <ScrollReveal className="min-w-0">
           <ul role="list" className="flex flex-wrap gap-x-3 gap-y-3">
             {items.map((item) => (
-              <li key={item} className="pro-chip t-data">
+              <li key={item} className="pro-chip t-data max-w-full">
                 {item}
               </li>
             ))}

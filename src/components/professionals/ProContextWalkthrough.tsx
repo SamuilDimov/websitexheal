@@ -44,10 +44,10 @@ export default function ProContextWalkthrough() {
         <p className="t-caption text-xtertiary">Illustrative workflow. The examples below use fictional information.</p>
       </div>
       <ol role="list" className="mt-12 md:mt-16">
-        {steps.map((step, i) => (
+        {steps.map((step) => (
           <li key={step.label} className="grid items-center gap-8 border-t x-hairline py-10 md:grid-cols-12 md:gap-8 md:py-14">
             <div className="flex flex-col gap-5 md:col-span-6">
-              <WorkflowStepHeading number={i + 1} label={step.label} title={step.title} text={step.text} />
+              <WorkflowStepHeading label={step.label} title={step.title} text={step.text} />
             </div>
             <div className="x-card p-6 md:p-7 md:col-span-6 lg:col-span-5 lg:col-start-8">
               <div className="flex items-center gap-3 pb-5 border-b x-hairline">
