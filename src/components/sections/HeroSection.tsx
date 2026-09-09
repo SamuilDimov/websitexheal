@@ -2,7 +2,6 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { APP_STORE_URL } from "@/lib/site";
 import Icon from "@/components/ui/Icon";
-import RollText from "@/components/ui/RollText";
 import DeviceCanvas from "@/components/ui/DeviceCanvas";
 
 /**
@@ -50,11 +49,9 @@ export default function HeroSection() {
                     priority
                   />
                 </a>
-                <a href="#example-summary" className="x-link t-button-sm" data-magnetic data-marketing-action="summary-example">
-                  <span data-magnetic-inner>
-                    <RollText>{t("secondaryCta")}</RollText>
-                    <Icon name="arrow_forward" size={16} />
-                  </span>
+                <a href="#example-summary" className="x-link t-button-sm" data-marketing-action="summary-example">
+                  {t("secondaryCta")}
+                  <Icon name="arrow_forward" size={16} />
                 </a>
               </div>
 
