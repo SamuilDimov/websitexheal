@@ -2105,6 +2105,14 @@ blockquote {
 }
 
 /* How it works: pinned screens */
+.how-device {
+  --how-device-top: max(88px, 14svh);
+  position: sticky;
+  top: var(--how-device-top);
+  align-self: flex-start;
+  /* Fit the 1494:2364 canvas below the header, with room at the viewport bottom. */
+  width: min(360px, 86%, calc((100svh - var(--how-device-top) - 24px) * 1494 / 2364));
+}
 .how-screen {
   opacity: 0;
   transition: opacity 0.4s ease;

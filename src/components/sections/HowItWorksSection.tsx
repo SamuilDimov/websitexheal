@@ -116,12 +116,27 @@ export default function HowItWorksSection() {
               texture on the same device rather than crossfading two flat
               images, so the phone stays one object through the section. */}
           <div className="hidden md:col-span-6 md:flex md:items-start md:justify-center lg:col-span-5 lg:col-start-8">
-            <div className="sticky top-[14vh] w-[min(360px,86%)] self-start">
+            <div className="how-device">
               <DeviceCanvas
                 screen={steps[active].screen.src}
-                poster={steps[active].screen.src}
                 alt={steps[active].alt}
+                posterContent={
+                  <div role="img" aria-label={steps[active].alt} className="flex h-full items-center justify-center">
+                    {/* Match the 90% model fill, including the frame asset's 3% transparent margin. */}
+                    <PhoneFrame chrome className="h-[92.7%]">
+                      <ResponsiveImage
+                        src={steps[active].screen.src}
+                        alt=""
+                        width={steps[active].screen.width}
+                        height={steps[active].screen.height}
+                        sizes="(max-width: 1023px) 24vw, 250px"
+                        className="h-full w-full object-cover"
+                      />
+                    </PhoneFrame>
+                  </div>
+                }
                 entrance="settle"
+                parallax={0}
                 className="w-full"
               />
             </div>

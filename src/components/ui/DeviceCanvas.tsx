@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import ResponsiveImage from "@/components/ui/ResponsiveImage";
 import type { DeviceName, EntranceName } from "@/components/ui/DeviceModel";
 
@@ -22,6 +22,7 @@ const DeviceModel = dynamic(() => import("@/components/ui/DeviceModel"), {
 export default function DeviceCanvas({
   screen,
   poster,
+  posterContent,
   posterSizes,
   alt = "",
   priority = false,
@@ -38,6 +39,8 @@ export default function DeviceCanvas({
 }: {
   screen: string;
   poster?: string;
+  /** A composed fallback, such as a screen inside a phone frame. */
+  posterContent?: ReactNode;
   /** Width of the painted poster, which can be narrower than its canvas box. */
   posterSizes?: string;
   alt?: string;
@@ -92,7 +95,14 @@ export default function DeviceCanvas({
       data-device={device}
       data-device-ready={ready}
     >
-      <ResponsiveImage
+      {posterContent ? (
+        <div
+          data-device-poster
+          className={`absolute inset-0 transition-opacity duration-200 motion-reduce:transition-none ${ready ? "opacity-0" : "opacity-100"}`}
+        >
+          {posterContent}
+        </div>
+      ) : <ResponsiveImage
         src={poster ?? screen}
         alt={alt}
         sizes={posterSizes ?? (device === "laptop" ? "(max-width: 767px) 90vw, 600px" : "(max-width: 767px) 80vw, 480px")}
@@ -100,7 +110,7 @@ export default function DeviceCanvas({
         fetchPriority={priority ? "high" : "auto"}
         data-device-poster
         className={`absolute inset-0 h-full w-full object-contain transition-opacity duration-200 motion-reduce:transition-none ${ready ? "opacity-0" : "opacity-100"}`}
-      />
+      />}
       <div className={`absolute inset-0 transition-opacity duration-200 motion-reduce:transition-none ${ready ? "opacity-100" : "opacity-0"}`}>
         {enhance && <DeviceModel
           screen={screen}
