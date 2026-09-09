@@ -35,8 +35,9 @@ test.describe("server-rendered experience", () => {
   test("both audiences have real product visuals before JavaScript", async ({ page }) => {
     for (const [path, hero] of [["/", "#hero"], ["/professionals", "#pro-hero"]]) {
       await page.goto(path);
-      const poster = page.locator(`${hero} img[data-hero-phone], ${hero} img[data-device-poster]`);
+      const poster = page.locator(`${hero} img[data-device-poster]`);
       await expect(poster).toBeVisible();
+      await expect(poster).toHaveCSS("opacity", "1");
       expect(await poster.evaluate((image) => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
       await expect(poster).not.toHaveAttribute("alt", "");
       await expect(page.locator("h1")).toHaveCount(1);
@@ -70,7 +71,7 @@ test("mobile first action precedes the poster and example events contain only al
   const hero = page.locator("#hero");
   const store = hero.getByRole("link", { name: "Download on the App Store" });
   const action = (await store.boundingBox())!;
-  const device = (await hero.locator("[data-hero-phone]").boundingBox())!;
+  const device = (await hero.locator("[data-device]").boundingBox())!;
   expect(action.y + action.height).toBeLessThan(device.y);
   await hero.getByRole("link", { name: "See an example summary" }).click();
   await page.locator("#example-note summary").click();
@@ -92,8 +93,10 @@ test("mobile first action precedes the poster and example events contain only al
 test("the home hero remains visible when 3D downloads are blocked", async ({ page }) => {
   await page.route("**/models/*.glb", (route) => route.abort());
   await page.goto("/");
-  const phone = page.locator("#hero [data-hero-phone]");
+  await expect(page.locator("#hero [data-device]")).toHaveAttribute("data-device-state", "fallback");
+  const phone = page.locator("#hero [data-device-poster]");
   await expect(phone).toBeVisible();
+  await expect(phone).toHaveCSS("opacity", "1");
   expect(await phone.evaluate((image) => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
   await expect(page.locator("#hero").getByRole("link", { name: "Download on the App Store" })).toBeVisible();
 });

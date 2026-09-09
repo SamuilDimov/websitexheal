@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Component, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import ResponsiveImage from "@/components/ui/ResponsiveImage";
 import type { DeviceName, EntranceName } from "@/components/ui/DeviceModel";
 
@@ -18,6 +18,22 @@ import type { DeviceName, EntranceName } from "@/components/ui/DeviceModel";
 const DeviceModel = dynamic(() => import("@/components/ui/DeviceModel"), {
   ssr: false,
 });
+
+class DeviceBoundary extends Component<{ children: ReactNode; onError: () => void }, { failed: boolean }> {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  componentDidCatch() {
+    this.props.onError();
+  }
+
+  render() {
+    return this.state.failed ? null : this.props.children;
+  }
+}
 
 export default function DeviceCanvas({
   screen,
@@ -59,13 +75,32 @@ export default function DeviceCanvas({
 }) {
   const [ready, setReady] = useState(false);
   const [enhance, setEnhance] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [prepared, setPrepared] = useState(false);
   const container = useRef<HTMLDivElement>(null);
+
+  const handleReady = useCallback((value: boolean) => {
+    setReady(value);
+    if (!value) {
+      setFailed(true);
+      setEnhance(false);
+    }
+  }, []);
+  const handleError = useCallback(() => handleReady(false), [handleReady]);
+  const handlePrepared = useCallback(() => setPrepared(true), []);
+
+  useEffect(() => {
+    if (!enhance || prepared || ready) return;
+    // A stalled chunk, model or texture must resolve to the existing still.
+    const timeout = window.setTimeout(handleError, 8000);
+    return () => window.clearTimeout(timeout);
+  }, [enhance, prepared, ready, handleError]);
 
   useEffect(() => {
     const element = container.current;
     const desktop = window.matchMedia("(min-width: 768px) and (prefers-reduced-motion: no-preference)");
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-    if (!element || connection?.saveData) return;
+    if (!element) return;
     let timer = 0;
     let idle = 0;
     let intersecting = false;
@@ -79,16 +114,19 @@ export default function DeviceCanvas({
     };
     const activate = () => {
       idle = 0;
-      if (!intersecting || !desktop.matches || document.visibilityState !== "visible") return;
+      if (!intersecting || !desktop.matches || connection?.saveData || document.visibilityState !== "visible") return;
       activated = true;
+      setFailed(false);
+      setPrepared(false);
       setEnhance(true);
     };
     const update = () => {
       cancelPending();
-      if (!desktop.matches) {
+      if (!desktop.matches || connection?.saveData) {
         activated = false;
         setEnhance(false);
         setReady(false);
+        setFailed(Boolean(connection?.saveData));
         return;
       }
       if (activated || !intersecting || document.visibilityState !== "visible") return;
@@ -134,6 +172,8 @@ export default function DeviceCanvas({
       style={{ aspectRatio: aspect }}
       data-device={device}
       data-device-ready={showModel}
+      data-device-entrance={entrance}
+      data-device-state={showModel ? "ready" : failed ? "fallback" : enhance ? "loading" : "pending"}
     >
       {posterContent ? (
         <div
@@ -153,8 +193,9 @@ export default function DeviceCanvas({
           className={`absolute inset-0 h-full w-full object-contain ${showModel ? "opacity-0" : "opacity-100"}`}
         />
       )}
+      {entrance === "flip" && <noscript><style>{'[data-device-entrance="flip"] > [data-device-poster] { opacity: 1 !important; }'}</style></noscript>}
       <div data-device-live className={`absolute inset-0 ${showModel ? "opacity-100" : "opacity-0"}`}>
-        {enhance && <DeviceModel
+        {enhance && <DeviceBoundary onError={handleError}><DeviceModel
           screen={screen}
           device={device}
           entrance={entrance}
@@ -164,9 +205,10 @@ export default function DeviceCanvas({
           parallax={parallax}
           tilt={tilt}
           scrollScope={scrollScope}
-          onReady={setReady}
+          onPrepared={handlePrepared}
+          onReady={handleReady}
           className="h-full w-full"
-        />}
+        /></DeviceBoundary>}
       </div>
     </div>
   );

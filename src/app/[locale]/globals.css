@@ -1992,16 +1992,6 @@ blockquote {
   display: block;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-phone {
-    animation:
-      heroPhoneIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) both,
-      heroPhoneFloat 6s ease-in-out 0.9s infinite;
-  }
-  .hero-phone__tilt {
-    transform: perspective(1400px)
-      translate3d(calc(var(--tilt-tx, 0px) * 0.5), calc(var(--tilt-ty, 0px) * 0.5), 0)
-      rotateX(calc(var(--tilt-x, 0deg) * 0.5)) rotateY(calc(var(--tilt-y, 0deg) * 0.5));
-  }
   .hero-panel h1,
   .hero-panel .t-lead,
   .hero-panel .t-eyebrow {
@@ -2011,26 +2001,14 @@ blockquote {
     animation-delay: 0.08s;
   }
 }
-/* Motion stays inside the phone's reserved slot, with room above and below. */
-@keyframes heroPhoneIn {
-  from {
-    transform: translateY(10px) rotate(-2deg) scale(0.98);
-  }
-  to {
-    transform: translateY(0) rotate(0) scale(1);
-  }
-}
-@keyframes heroPhoneFloat {
-  0%, 100% {
-    transform: translateY(0) rotate(0);
-  }
-  50% {
-    transform: translateY(-8px) rotate(0.6deg);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-phone__tilt {
-    transform: none;
+/* The hero enters from below. Showing a finished still before that entrance
+   makes the same phone disappear and reappear in a different pose. Reserve
+   its space while preparing; mobile, reduced motion and failures get the still.
+   DeviceCanvas supplies a noscript override for the static HTML experience. */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  [data-device-entrance="flip"][data-device-state="pending"] > [data-device-poster],
+  [data-device-entrance="flip"][data-device-state="loading"] > [data-device-poster] {
+    opacity: 0;
   }
 }
 @keyframes heroTextIn {

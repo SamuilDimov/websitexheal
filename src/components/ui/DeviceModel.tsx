@@ -193,6 +193,7 @@ export default function DeviceModel({
   parallax = 0.06,
   tilt = 12,
   scrollScope,
+  onPrepared,
   onReady,
   className = "",
 }: {
@@ -239,6 +240,8 @@ export default function DeviceModel({
   tilt?: number;
   /** CSS selector whose scroll drives the exit; only `flip` has one. */
   scrollScope?: string;
+  /** Assets are prepared even if an offscreen entrance is waiting to play. */
+  onPrepared?: () => void;
   onReady?: (ready: boolean) => void;
   className?: string;
 }) {
@@ -257,6 +260,8 @@ export default function DeviceModel({
     const host = hostRef.current;
     if (!host) return;
     let disposed = false;
+    let contextLost = false;
+    host.dataset.devicePhase = "preparing";
 
     /** The server-rendered poster remains visible if the live model fails. */
     const fallback = () => {
@@ -303,6 +308,10 @@ export default function DeviceModel({
     scene.add(deviceGroup);
 
     const config = ENTRANCES[entrance];
+    const intro = { t: reduced ? 1 : 0 };
+    let exitProgress = 0;
+    let visible = false;
+    let canStart = false;
     /** Pose units: poses are fractions of the device's own height. */
     let height = 15.7;
     /** The dimension the camera frames, which is not always that height. */
@@ -373,6 +382,26 @@ export default function DeviceModel({
       place();
     };
 
+    // The entrance approaches the current scroll pose, not a separate fixed
+    // resting pose. Scroll updates during the turn are retained and blended
+    // throughout, so finishing the turn never waits for another input to snap
+    // the phone to its exit position.
+    const applyPose = () => {
+      const rest: DevicePose = config.to;
+      const exit: DevicePose | null = config.exit;
+      const p = reduced ? 0 : Math.max(0, Math.min(1, (exitProgress - 0.15) / 0.85));
+      const target: DevicePose = exit && scrollScope ? {
+        y: lerp(rest.y, exit.y, p),
+        x: lerp(rest.x ?? 0, exit.x ?? 0, p),
+        rot: [
+          lerp(rest.rot[0], exit.rot[0], p),
+          lerp(rest.rot[1], exit.rot[1], p),
+          lerp(rest.rot[2], exit.rot[2], p),
+        ],
+      } : rest;
+      setPose(config.from, target, intro.t);
+    };
+
     /**
      * Pointer parallax. The aim is taken from the cursor's position across the
      * whole viewport rather than across the device's own box: tracking the box
@@ -381,11 +410,15 @@ export default function DeviceModel({
      * toward, never set directly, so a flick of the mouse does not jerk it.
      */
     const onPointer = (event: PointerEvent) => {
-      if (!tilt) return;
+      if (!tilt || !visible || document.hidden) return;
       const nx = (event.clientX / (window.innerWidth || 1)) * 2 - 1;
       const ny = (event.clientY / (window.innerHeight || 1)) * 2 - 1;
       aimYaw = nx * tilt * R;
       aimPitch = -ny * tilt * 0.66 * R;
+    };
+    const onPointerLeave = () => {
+      aimYaw = 0;
+      aimPitch = 0;
     };
 
     /**
@@ -412,7 +445,7 @@ export default function DeviceModel({
     // Run after GSAP updates the pose, on the same clock as the entrance.
     // Pointer events only change the aim; they never start the render loop.
     const tick = () => {
-      if (disposed) return;
+      if (disposed || contextLost || !visible || document.hidden) return;
       // Ease the pointer tilt here rather than in the pointer handler, so the
       // device keeps turning after the cursor stops instead of snapping to
       // wherever it was last seen.
@@ -431,16 +464,43 @@ export default function DeviceModel({
     window.addEventListener("scroll", onScroll, { passive: true });
     if (tilt && !reduced && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
       window.addEventListener("pointermove", onPointer, { passive: true });
+      document.addEventListener("pointerleave", onPointerLeave);
     }
 
     let introTween: gsap.core.Tween | undefined;
     let trigger: ScrollTrigger | undefined;
-    let entranceObserver: IntersectionObserver | undefined;
+    let startEntrance: (() => void) | undefined;
 
+    const updateVisibility = () => {
+      if (!visible || document.hidden) {
+        introTween?.pause();
+        return;
+      }
+      if (introTween) introTween.resume();
+      else if (canStart) startEntrance?.();
+      needsRender = true;
+    };
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      canStart = entrance === "flip" || entry.intersectionRatio >= 0.3;
+      updateVisibility();
+    }, { threshold: [0, 0.3] });
+    visibilityObserver.observe(host);
+    document.addEventListener("visibilitychange", updateVisibility);
+
+    const onContextLost = (event: Event) => {
+      event.preventDefault();
+      contextLost = true;
+      introTween?.pause();
+      fallback();
+    };
+    renderer.domElement.addEventListener("webglcontextlost", onContextLost);
+
+    const initialScreen = screenRef.current;
     Promise.all([
       loadDevice(MODELS[device]),
       new Promise<THREE.Texture>((resolve, reject) =>
-        new THREE.TextureLoader().load(screenRef.current, resolve, undefined, reject),
+        new THREE.TextureLoader().load(initialScreen, resolve, undefined, reject),
       ),
     ])
       .then(([template, texture]) => {
@@ -563,13 +623,15 @@ export default function DeviceModel({
 
         // Reset to the opening pose before revealing the live layer so the
         // preparation frame can never flash ahead of the entrance.
-        const opening = reduced ? config.to : config.from;
-        setPose(opening, config.to, 0);
+        applyPose();
         onScroll();
         renderFrame();
         gsap.ticker.add(tick);
+        onPrepared?.();
+        if (screenRef.current !== initialScreen) swapRef.current?.(screenRef.current);
 
         if (reduced) {
+          host.dataset.devicePhase = "settled";
           onReady?.(true);
           return;
         }
@@ -581,57 +643,45 @@ export default function DeviceModel({
           onReady?.(true);
         };
 
-        const play = () => {
+        startEntrance = () => {
+          if (disposed || introTween) return;
           introTween = gsap.to(
-            { t: 0 },
+            intro,
             {
               t: 1,
               duration: config.duration,
               delay: config.delay,
               ease: config.ease,
-              onStart: () => { if (entrance !== "flip") reveal(); },
-              onUpdate() {
-                const progress = this.targets()[0].t as number;
-                setPose(config.from, config.to, progress);
-                // Keep the poster until the flipping phone has entered its slot.
-                if (progress >= 0.25) reveal();
+              onStart: () => {
+                host.dataset.devicePhase = "entering";
+                reveal();
               },
-              onComplete: reveal,
+              onUpdate: applyPose,
+              onComplete: () => {
+                applyPose();
+                host.dataset.devicePhase = "settled";
+                reveal();
+              },
             },
           );
         };
 
-        // The hero is above the fold and plays on load; everything else waits
-        // until it is actually looked at, which is what makes the entrance an
-        // entrance rather than something that happened while you scrolled past.
-        if (entrance === "flip") {
-          play();
-        } else {
-          entranceObserver = new IntersectionObserver(
-            ([entry]) => {
-              if (!entry.isIntersecting) return;
-              entranceObserver?.disconnect();
-              play();
-            },
-            { threshold: 0.3 },
-          );
-          entranceObserver.observe(host);
-        }
-
         if (config.exit && scrollScope) {
-          const exit = config.exit;
           trigger = ScrollTrigger.create({
             trigger: scrollScope,
             start: "top top",
             end: "bottom 20%",
             onUpdate: (self) => {
-              if (introTween?.isActive()) return;
-              // The first 15 % of the section's exit keeps the pose.
-              const p = Math.max(0, (self.progress - 0.15) / 0.85);
-              setPose(config.to, exit, Math.min(1, p));
+              exitProgress = self.progress;
+              applyPose();
             },
           });
+          exitProgress = trigger.progress;
+          applyPose();
         }
+        // Load and restored-scroll entry use the same path as returning to a
+        // visible tab. Playback never needs a pointer or scroll event to start.
+        updateVisibility();
       })
       .catch(fallback);
 
@@ -640,9 +690,12 @@ export default function DeviceModel({
       swapRef.current = null;
       gsap.ticker.remove(tick);
       observer.disconnect();
+      visibilityObserver.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("pointermove", onPointer);
-      entranceObserver?.disconnect();
+      document.removeEventListener("pointerleave", onPointerLeave);
+      document.removeEventListener("visibilitychange", updateVisibility);
+      renderer.domElement.removeEventListener("webglcontextlost", onContextLost);
       introTween?.kill();
       trigger?.kill();
       // Only this instance's own texture and material; the geometry and the
@@ -653,11 +706,12 @@ export default function DeviceModel({
       }
       scene.environment?.dispose();
       renderer.dispose();
+      renderer.forceContextLoss();
       renderer.domElement.remove();
     };
     // `screen` is deliberately not a dependency: it is read through a ref and
     // changes are handled by the swap below, without a rebuild.
-  }, [device, entrance, fill, fitBy, envIntensity, parallax, tilt, scrollScope, onReady]);
+  }, [device, entrance, fill, fitBy, envIntensity, parallax, tilt, scrollScope, onPrepared, onReady]);
 
   useEffect(() => {
     swapRef.current?.(screen);
