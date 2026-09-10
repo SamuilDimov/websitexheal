@@ -13,7 +13,7 @@ import HealthSummaryExample from "@/components/HealthSummaryExample";
 import FeatureTaskWalkthrough from "@/components/feature-landing/FeatureTaskWalkthrough";
 import { Link } from "@/i18n/navigation";
 import Icon from "@/components/ui/Icon";
-import { APP_STORE_URL } from "@/lib/site";
+import AppDownloadLinks from "@/components/ui/AppDownloadLinks";
 import {
   featureVisuals,
   type FeatureVisualSlug,
@@ -216,20 +216,7 @@ export default function FeatureLandingPage(props: FeatureLandingPageProps) {
               {/* CTA */}
               <div style={{ animation: "fadeInUp 0.6s ease-out 0.6s both" }}>
                 <div className="flex items-center gap-6 flex-wrap">
-                  <a
-                    href={APP_STORE_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-block"
-                  >
-                    <Image
-                      src="/images/app-store-badge.svg"
-                      alt={t("downloadOnAppStore")}
-                      width={180}
-                      height={60}
-                      priority
-                    />
-                  </a>
+                  <AppDownloadLinks width={180} priority />
                 </div>
                 <p className="t-body3 text-xtertiary mt-2">{t("freeToDownload")}</p>
                 <ProofLine className="mt-5 border-t x-hairline pt-5" />
@@ -492,19 +479,7 @@ export default function FeatureLandingPage(props: FeatureLandingPageProps) {
             </p>
           </ScrollReveal>
           <ScrollReveal delay={300}>
-            <a
-              href={APP_STORE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-block"
-            >
-              <Image
-                src="/images/app-store-badge.svg"
-                alt={t("downloadOnAppStore")}
-                width={200}
-                height={67}
-              />
-            </a>
+            <div className="flex justify-center"><AppDownloadLinks width={200} /></div>
             <p className="t-body3 text-xtertiary mt-2">{t("freeToDownload")}</p>
           </ScrollReveal>
         </div>

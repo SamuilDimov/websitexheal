@@ -1,4 +1,5 @@
 import ClinicHandoff from "@/components/clinics/ClinicHandoff";
+import NewsletterSignup from "@/components/NewsletterSignup";
 import type { ClinicSummary } from "@/lib/clinics";
 
 if (process.env.XHEAL_HANDOFF_FIXTURE !== "1") throw new Error("Remove the validation-handoff fixture before building the public website.");
@@ -17,5 +18,6 @@ export default function HandoffFixture() {
     <div data-testid="expired" className="mt-6"><ClinicHandoff clinic={{ ...clinic, slug: "expired-fixture", connection: { ...clinic.connection!, validUntil: "2026-09-02T00:00:00Z" } }} /></div>
     <div data-testid="unavailable" className="mt-6"><ClinicHandoff clinic={{ ...clinic, slug: "unavailable-fixture" }} appOrigin="" /></div>
     <div data-testid="unconnected" className="mt-6"><ClinicHandoff clinic={{ ...clinic, slug: "unconnected-fixture", connection: null }} /></div>
+    <div id="sign-up" className="mt-12 max-w-md"><NewsletterSignup /></div>
   </div>;
 }

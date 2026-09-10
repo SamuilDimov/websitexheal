@@ -6,8 +6,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { isProfessionalPath, PROFESSIONAL_PATH } from "@/lib/audience";
 import { useAudience } from "@/components/AudienceProvider";
-import { APP_STORE_URL } from "@/lib/site";
-import NewsletterSignup from "@/components/NewsletterSignup";
+import AppDownloadLinks from "@/components/ui/AppDownloadLinks";
 import { featureMeta } from "@/data/cross-links";
 
 /**
@@ -15,7 +14,7 @@ import { featureMeta } from "@/data/cross-links";
  *
  * The page ends on the download, not on a form. The closing section carries
  * the App Store call to action with a QR code for desktop visitors, then the
- * footer holds the sitemap, a newsletter signup, socials, the compliance
+ * footer holds the sitemap, socials, the compliance
  * disclaimer and the wordmark.
  *
  * The professional homepage has its own demo form. Shared pages in
@@ -31,7 +30,7 @@ export default function Footer() {
     <div data-surface={surface} data-nav-surface={surface} data-marketing-surface="footer" className="relative z-[1] bg-xbg text-xprimary">
       {isPro
         ? !isProfessionalPath(pathname) && <PracticeClosing />
-        : !pathname.startsWith("/clinics") && !hasFeatureClosing && <ClosingSection />}
+        : !pathname.startsWith("/clinics") && !hasFeatureClosing && <ClosingSection isHome={pathname === "/"} />}
       <SiteFooter />
     </div>
   );
@@ -43,8 +42,8 @@ function PracticeClosing() {
       <div className="grid gap-8 md:grid-cols-[3fr_2fr] md:items-end md:gap-16">
         <div className="flex flex-col gap-5">
           <p className="t-eyebrow text-xtertiary">For practices · Provider Workspace</p>
-          <h2 id="practice-next-heading" className="t-display2 max-w-[20ch]">Bring your practice into one workspace.</h2>
-          <p className="t-lead text-xsecondary max-w-[48ch]">Use Provider Workspace to manage services, bookings and documents, and review the health information clients choose to share.</p>
+          <h2 id="practice-next-heading" className="t-display2 max-w-[20ch]">Bring useful context into your next appointment.</h2>
+          <p className="t-lead text-xsecondary max-w-[48ch]">Review the health information clients choose to share, alongside the bookings and documents your team works with every day.</p>
         </div>
         <div className="flex flex-col items-start gap-5 md:pb-1">
           <Link href={`${PROFESSIONAL_PATH}#book-demo`} className="x-btn x-btn--primary">Book a Demo →</Link>
@@ -55,7 +54,7 @@ function PracticeClosing() {
   );
 }
 
-function ClosingSection() {
+function ClosingSection({ isHome = false }: { isHome?: boolean }) {
   const t = useTranslations("Closing");
 
   return (
@@ -63,25 +62,12 @@ function ClosingSection() {
       <div className="x-container x-section">
         <div className="grid items-center gap-12 md:grid-cols-[7fr_5fr] md:gap-16">
           <div className="flex flex-col items-start gap-6">
-            <h2 id="closing-heading" className="t-display2 text-xprimary max-w-[16ch]">
-              {t("heading")}
+            <h2 id="closing-heading" className={`t-display2 text-xprimary ${isHome ? "max-w-[22ch]" : "max-w-[16ch]"}`}>
+              {t(isHome ? "homeHeading" : "heading")}
             </h2>
-            <p className="t-lead text-xsecondary max-w-[44ch]">{t("body")}</p>
+            <p className="t-lead text-xsecondary max-w-[44ch] text-balance">{t(isHome ? "homeBody" : "body")}</p>
             <div className="mt-2 flex flex-wrap items-center gap-6">
-              <a
-                href={APP_STORE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                data-magnetic
-                className="x-store-badge"
-              >
-                <Image
-                  src="/images/app-store-badge.svg"
-                  alt={t("downloadOnAppStore")}
-                  width={168}
-                  height={56}
-                />
-              </a>
+              <AppDownloadLinks />
               <div className="hidden items-center gap-3 md:flex">
                 <Image
                   src="/images/qr-code.avif"
@@ -95,7 +81,7 @@ function ClosingSection() {
             </div>
           </div>
 
-          <div className="relative mx-auto flex w-full max-w-[380px] justify-center md:max-w-none md:justify-end">
+          <div className="relative mx-auto flex w-full max-w-[380px] items-center justify-center md:max-w-none md:justify-end">
             <DeviceCanvas
               screen="/images/screens-hero.webp"
               poster="/images/closing-phone.webp"
@@ -111,35 +97,30 @@ function ClosingSection() {
 
 function SiteFooter() {
   const t = useTranslations("Footer");
+  const tNav = useTranslations("Navbar");
+  const tPro = useTranslations("ProNavbar");
+  const tAudience = useTranslations("AudienceSwitch");
   const { isPro, homeHref } = useAudience();
 
   const columns = [
     {
-      heading: isPro ? "For practices" : t("colProduct"),
+      heading: tAudience(isPro ? "professional" : "consumer"),
       links: isPro ? [
-        { href: `${PROFESSIONAL_PATH}#workspace`, label: "Workspace" },
-        { href: `${PROFESSIONAL_PATH}#how-it-works`, label: "How it works" },
-        { href: "/clinics/submit", label: "List your practice" },
+        { href: `${PROFESSIONAL_PATH}#workspace`, label: tPro("workspace") },
+        { href: `${PROFESSIONAL_PATH}#how-it-works`, label: tPro("howItWorks") },
+        { href: `${PROFESSIONAL_PATH}#pricing`, label: tPro("pricing") },
       ] : [
-        { href: "/flare-up-trigger-patterns", label: t("linkFlareUps") },
-        { href: "/chat-with-your-health", label: t("linkChat") },
-        { href: "/health-awareness", label: t("linkScore") },
-        { href: "/health-timeline", label: t("linkTimeline") },
-        { href: "/specialist-ready-reports", label: t("linkReports") },
-        { href: "/log-life-events", label: t("linkLog") },
+        { href: `${homeHref}#features`, label: tNav("features") },
+        { href: `${homeHref}#how-it-works`, label: tNav("howItWorks") },
+        { href: "/clinics", label: tNav("findProviders") },
       ],
     },
     {
-      heading: isPro ? "Resources" : t("colPlans"),
-      links: isPro ? [
-        { href: "/how-we-handle-data", label: "How sharing works" },
+      heading: t("colResources"),
+      links: [
         { href: "/guides", label: t("guides") },
+        { href: "/how-we-handle-data", label: t("linkData") },
         { href: "/support", label: t("linkSupport") },
-      ] : [
-        { href: "/workouts", label: t("linkWorkouts") },
-        { href: "/nutrition", label: t("linkNutrition") },
-        { href: "/mindfulness", label: t("linkMindfulness") },
-        { href: "/guides", label: t("guides") },
       ],
     },
     {
@@ -147,15 +128,11 @@ function SiteFooter() {
       links: isPro ? [
         { href: "/about", label: t("linkAbout") },
         { href: "/blog", label: t("linkBlog") },
-        { href: "/clinics", label: "Find clinics" },
+        { href: "/clinics/submit?role=practice", label: t("linkListPractice") },
       ] : [
-        { href: "/professionals", label: t("linkProfessionals") },
-        { href: "/clinics", label: "Find clinics" },
-        { href: "/how-we-handle-data", label: "How sharing works" },
+        { href: PROFESSIONAL_PATH, label: tAudience("professional") },
         { href: "/about", label: t("linkAbout") },
-        { href: `${homeHref}#how-it-works`, label: "How it works" },
         { href: "/blog", label: t("linkBlog") },
-        { href: "/support", label: t("linkSupport") },
       ],
     },
     {
@@ -171,7 +148,7 @@ function SiteFooter() {
   return (
     <footer className="border-t x-hairline">
       <div className="x-container flex flex-col gap-14 py-16 md:py-20">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 xl:grid-cols-[repeat(4,minmax(0,1fr))_minmax(0,1.4fr)] xl:gap-8">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4 xl:gap-8">
           {columns.map((column) => (
             <nav key={column.heading} aria-label={column.heading} className="flex flex-col gap-4">
               <span className="t-eyebrow text-xtertiary">{column.heading}</span>
@@ -190,9 +167,6 @@ function SiteFooter() {
               </ul>
             </nav>
           ))}
-          <div className="col-span-2 max-w-md md:col-span-4 xl:col-span-1 xl:max-w-none">
-            <NewsletterField />
-          </div>
         </div>
 
         <div className="flex flex-col gap-8 border-t x-hairline pt-8">
@@ -207,17 +181,6 @@ function SiteFooter() {
         </div>
       </div>
     </footer>
-  );
-}
-
-function NewsletterField() {
-  const t = useTranslations("Newsletter");
-
-  return (
-    <div id="sign-up" className="flex flex-col gap-4">
-      <p className="t-body3 text-xsecondary">{t("shortDescription")}</p>
-      <NewsletterSignup />
-    </div>
   );
 }
 

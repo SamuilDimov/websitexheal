@@ -204,8 +204,8 @@ test("a failed animation chunk keeps the page usable", async ({ page }) => {
   await expect(slot).toHaveAttribute("data-device-state", "fallback", { timeout: 15_000 });
   expect(blocked).toBe(true);
   await expect(slot.locator("[data-device-poster]")).toHaveCSS("opacity", "1");
-  await page.locator("#hero").getByRole("link", { name: "See how it works" }).click();
-  await expect(page.locator("#how-heading")).toBeInViewport();
+  await page.locator("#features a[href='/specialist-ready-reports#example-summary']").click();
+  await expect(page.locator("#example-summary-heading")).toBeInViewport();
 });
 
 test("a lost graphics context falls back and can initialize cleanly again", async ({ page }) => {

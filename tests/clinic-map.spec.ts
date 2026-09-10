@@ -3,8 +3,11 @@ import { expect, test } from "@playwright/test";
 test("search, selection, Back and connected-only empty states", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/clinics");
-  await expect(page.locator(".clinic-result-bar")).toContainText("9 matching");
-  await page.getByLabel("Search a place, provider or service").fill("London");
+  await expect(page.locator("h1")).toHaveText("Find providers.");
+  await expect(page.getByRole("button", { name: "Search", exact: true })).toBeInViewport();
+  await expect(page.getByLabel("Provider type", { exact: true })).toBeHidden();
+  await expect(page.locator(".clinic-result-bar")).toContainText("9 providers");
+  await page.getByLabel("Search by provider, place or service").fill("London");
   await page.getByRole("button", { name: "Search", exact: true }).click();
   await expect(page.locator(".clinic-result")).toHaveCount(4);
   expect(page.url()).not.toContain("London");
@@ -14,8 +17,9 @@ test("search, selection, Back and connected-only empty states", async ({ page })
   await expect(page).toHaveURL(/selected=holosophy-london/);
   await page.keyboard.press("Escape");
   await expect(page.locator(".clinic-preview")).toHaveCount(0);
-  await page.getByLabel("xHeal-connected", { exact: true }).check();
-  await expect(page.getByRole("heading", { name: "No listings match this search." })).toBeVisible();
+  await page.getByRole("button", { name: "More filters", exact: true }).click();
+  await page.getByLabel("xHeal-connected only", { exact: true }).check();
+  await expect(page.getByRole("heading", { name: "No providers found." })).toBeVisible();
   await page.goBack();
   await expect(page.locator(".clinic-result")).toHaveCount(4);
   await page.getByLabel("Country", { exact: true }).selectOption("germany");
@@ -24,14 +28,18 @@ test("search, selection, Back and connected-only empty states", async ({ page })
   await page.reload();
   await expect(page.locator(".clinic-result")).toHaveCount(1);
   await expect(page.getByLabel("Country", { exact: true })).toHaveValue("germany");
+  await page.getByRole("button", { name: "Clear filters", exact: true }).click();
+  await expect(page.locator(".clinic-result")).toHaveCount(9);
+  await expect(page.getByLabel("Search by provider, place or service")).toHaveValue("");
+  await expect(page).toHaveURL("/clinics");
 });
 
 test("unconnected profile has sourced contact details and preserves correction identity", async ({ page }) => {
   await page.goto("/clinics/providers/holosophy-london?audience=practices");
   await expect(page.locator("h1")).toHaveText("Holosophy");
   await expect(page.getByRole("heading", { name: "Contact this provider directly." })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Continue in xHeal" })).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "Visit official website" })).toHaveAttribute("href", "https://holosophy.co.uk/");
+  await expect(page.getByRole("link", { name: "Share your health picture" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Visit provider website" })).toHaveAttribute("href", "https://holosophy.co.uk/");
   await page.getByRole("link", { name: "Claim this profile or suggest a correction" }).click();
   await expect(page).toHaveURL(/listing=holosophy-london/);
   await expect(page).toHaveURL(/audience=practices/);
@@ -59,18 +67,22 @@ test("switching audiences retains clinic filters and the selected provider", asy
 test("filters expose available services and recover from a connected-only empty view", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/clinics?country=germany");
-  await expect(page.locator(".clinic-result-bar")).toContainText("1 matching");
+  await expect(page.locator(".clinic-result-bar")).toContainText("1 provider");
   const services = page.getByLabel("Service", { exact: true });
   await expect(services.locator('option[value="Red light therapy"]')).toHaveJSProperty("disabled", true);
   await expect(services.locator('option[value="Health screening"]')).toHaveText("Health screening (1)");
   await services.selectOption("Health screening");
-  await page.getByLabel("xHeal-connected", { exact: true }).check();
-  await expect(page.getByRole("heading", { name: "No listings match this search." })).toBeVisible();
-  await page.getByRole("button", { name: "Show all matching providers" }).click();
+  await page.getByRole("button", { name: "More filters", exact: true }).click();
+  await page.getByLabel("xHeal-connected only", { exact: true }).check();
+  await expect(page.getByRole("heading", { name: "No providers found." })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("button", { name: "More filters (1)", exact: true })).toHaveAttribute("aria-expanded", "true");
+  await expect(page.getByLabel("xHeal-connected only", { exact: true })).toBeChecked();
+  await page.getByRole("button", { name: "Show all providers", exact: true }).click();
   await expect(page.locator(".clinic-result")).toHaveCount(1);
   await expect(services).toHaveValue("Health screening");
   await page.getByLabel("Country", { exact: true }).selectOption("united-kingdom");
-  await expect(page.locator(".clinic-result-bar")).toContainText("1 matching");
+  await expect(page.locator(".clinic-result-bar")).toContainText("1 provider");
   await expect(services.locator('option[value="Red light therapy"]')).toHaveJSProperty("disabled", false);
   await services.selectOption("Red light therapy");
   await expect(page.locator(".clinic-result")).toHaveCount(2);
@@ -119,7 +131,7 @@ test("catalogue loading failures have a retry and preserve filters", async ({ pa
   fail = false;
   await page.getByRole("button", { name: "Try again", exact: true }).click();
   await expect(page.locator(".clinic-notice[role='alert']")).toHaveCount(0);
-  await expect(page.locator(".clinic-result-bar")).toContainText("1 matching");
+  await expect(page.locator(".clinic-result-bar")).toContainText("1 provider");
 });
 
 test("clinic templates fit phone, tablet and desktop widths", async ({ page }) => {
@@ -140,7 +152,7 @@ test.describe("clinic pages without JavaScript", () => {
     await page.goto("/clinics/united-kingdom/london");
     await expect(page.locator(".clinic-result")).toHaveCount(4);
     await page.locator(".clinic-results").getByRole("link", { name: "Holosophy", exact: true }).click();
-    await expect(page.getByRole("link", { name: "Visit official website" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Visit provider website" })).toBeVisible();
     await page.goto("/clinics/bulgaria/sofia");
     await expect(page.locator("meta[name='robots']")).toHaveAttribute("content", /noindex/);
     const sitemap = await (await request.get("/sitemap.xml")).text();

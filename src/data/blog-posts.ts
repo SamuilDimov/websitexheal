@@ -773,7 +773,7 @@ const blogPostsEn: BlogPost[] = [
   // ─── CHRONIC CONDITION MANAGEMENT ───────────────────────
   {
     slug: "what-happens-48-hours-before-a-flare-up",
-    title: "Flare-Up Warning Signs: What Wearable Research Can—and Cannot—Tell You",
+    title: "Flare-Up Warning Signs: Wearable Research and Its Limits",
     seoTitle: "Flare-Up Warning Signs: Wearable Research and Its Limits",
     date: "Feb 20, 2026",
     lastUpdated: "Sep 09, 2026",
@@ -1128,7 +1128,7 @@ const blogPostsEn: BlogPost[] = [
     date: "Feb 10, 2026",
     lastUpdated: "Sep 09, 2026",
     excerpt:
-      "Learn what heart rate variability measures, why personal context matters and what a wearable trend can—and cannot—tell you.",
+      "Learn what heart rate variability measures, why your own baseline matters and where wearable trends fall short.",
     metaDescription:
       "What does HRV mean? Learn how heart rate variability is measured, why your baseline matters and why a wearable reading cannot diagnose or predict illness.",
     image: "/images/blog/hrv-explained.jpg",
@@ -1373,7 +1373,7 @@ const blogPostsEn: BlogPost[] = [
   },
   {
     slug: "your-apple-watch-tracks-47-metrics",
-    title: "What Your Apple Watch Adds—and What It Cannot Explain",
+    title: "Apple Watch Health Data: What It Shows and What It Misses",
     seoTitle: "What Apple Watch Health Metrics Cannot Tell You",
     date: "Feb 08, 2026",
     lastUpdated: "Sep 09, 2026",

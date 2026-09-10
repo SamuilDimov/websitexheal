@@ -4,8 +4,10 @@ import JsonLd from "@/components/JsonLd";
 import { organizationId } from "@/lib/structured-data";
 import ClientMessagesProvider from "@/components/ClientMessagesProvider";
 import ProHero from "@/components/professionals/ProHero";
+import ProDataTypes from "@/components/professionals/ProDataTypes";
 import ProContextWalkthrough from "@/components/professionals/ProContextWalkthrough";
 import ProStack from "@/components/professionals/ProStack";
+import ProPricing from "@/components/professionals/ProPricing";
 import ProClosing from "@/components/professionals/ProClosing";
 
 /**
@@ -67,10 +69,12 @@ export default async function ProfessionalsPage({
       <JsonLd data={jsonLd} />
       <div data-nav-surface="dark" className="pro-view relative">
         <ProHero />
+        <ProDataTypes />
         <ProStack />
         <div id="how-it-works" className="scroll-mt-[88px]">
           <ProContextWalkthrough />
         </div>
+        <ProPricing />
         <ClientMessagesProvider locale={locale} namespaces={["Pro"]}>
           <ProClosing />
         </ClientMessagesProvider>

@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import Icon from "@/components/ui/Icon";
 import DeviceCanvas from "@/components/ui/DeviceCanvas";
+import ComplianceStrip from "@/components/sections/ComplianceStrip";
 
 /**
  * Professionals hero.
@@ -66,19 +66,12 @@ export default function ProHero() {
           </div>
 
           <div className="flex flex-col items-start gap-6 pb-2 md:col-span-6 md:col-start-1 md:row-start-2 md:self-start md:pb-16">
-            <div className="flex flex-wrap items-center gap-6">
-              <Link href="#book-demo" className="x-btn x-btn--primary" data-magnetic>
-                <span data-magnetic-inner>{t("heroCta")}</span>
-              </Link>
-              <Link href="#workspace" className="x-link t-button-sm" data-magnetic>
-                <span data-magnetic-inner>
-                  {t("heroSecondary")}
-                  <Icon name="arrow_forward" size={16} />
-                </span>
-              </Link>
-            </div>
+            <Link href="#book-demo" className="x-btn x-btn--primary" data-magnetic>
+              <span data-magnetic-inner>{t("heroCta")}</span>
+            </Link>
 
-            <p className="t-caption text-xtertiary max-w-[46ch]">{t("heroNote")}</p>
+            <p className="t-caption text-xtertiary max-w-[46ch] whitespace-pre-line">{t("heroNote")}</p>
+            <ComplianceStrip compact />
           </div>
         </div>
       </div>

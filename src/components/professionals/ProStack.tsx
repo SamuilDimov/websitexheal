@@ -4,16 +4,8 @@ import ScrollReveal from "@/components/ui/ScrollReveal";
 import Image from "next/image";
 
 /**
- * The five modules.
- *
- * One entry per item in the workspace's own sidebar — Analytics, Services,
- * Appointments, Clients, Documents — in the order the product lists them.
- * Nothing here is aspirational; if a module is not in the sidebar it is not
- * on this page.
- *
- * The sidebar's own icon is the marker. An 01/02/03 rail was here first and
- * came out: these are five places in one app, not five steps in a sequence,
- * and numbering them promised an order the product does not have.
+ * Six workspace modules, each with an icon and a short description.
+ * The unnumbered grid presents workspace areas rather than sequential steps.
  */
 const MODULES = [
   { key: "analytics", icon: "monitoring" },
@@ -21,6 +13,7 @@ const MODULES = [
   { key: "appointments", icon: "event_note" },
   { key: "clients", icon: "groups" },
   { key: "documents", icon: "description" },
+  { key: "intent", icon: "target" },
 ] as const;
 
 export default function ProStack() {
@@ -33,30 +26,37 @@ export default function ProStack() {
           <div className="flex flex-col gap-4">
             <h2
               id="pro-stack-heading"
-              className="t-display2 text-xprimary max-w-[18ch]"
+              className="t-display2 text-xprimary max-w-[24ch]"
             >
               {t("stackHeading")}
             </h2>
+            <p className="t-lead text-xsecondary max-w-[60ch]">{t("stackLead")}</p>
           </div>
         </ScrollReveal>
 
         <ScrollReveal>
-          <a
-            href="/images/provider-workspace-current.webp"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={t("stackScreenshotOpen")}
-            className="block overflow-hidden rounded-2xl border border-xborder-subtle focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-xbrand"
-          >
-            <Image
-              src="/images/provider-workspace-current.webp"
-              alt={t("stackScreenshotAlt")}
-              width={1998}
-              height={1052}
-              sizes="(max-width: 1280px) 100vw, 1280px"
-              className="h-auto w-full"
-            />
-          </a>
+          <figure>
+            <a
+              href="/images/provider-workspace-current.webp"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t("stackScreenshotOpen")}
+              className="block overflow-hidden rounded-2xl border border-xborder-subtle focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-xbrand"
+            >
+              <Image
+                src="/images/provider-workspace-current.webp"
+                alt={t("stackScreenshotAlt")}
+                width={1998}
+                height={1052}
+                sizes="(max-width: 1280px) 100vw, 1280px"
+                className="h-auto w-full"
+              />
+            </a>
+            <figcaption className="mt-4 flex flex-col gap-1 t-caption text-xtertiary">
+              <span>{t("stackScreenshotCaption")}</span>
+              <span>{t("stackScreenshotNote")}</span>
+            </figcaption>
+          </figure>
         </ScrollReveal>
 
         <ul role="list" className="grid grid-cols-1 gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">

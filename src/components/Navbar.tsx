@@ -40,7 +40,7 @@ export default function Navbar() {
   const links = [
     { href: isPro ? `${PROFESSIONAL_PATH}#workspace` : "/#features", label: isPro ? tPro("workspace") : t("features") },
     { href: `${homeHref}#how-it-works`, label: t("howItWorks") },
-    { href: "/clinics", label: t("findProviders") },
+    { href: isPro ? `${PROFESSIONAL_PATH}#pricing` : "/clinics", label: isPro ? tPro("pricing") : t("findProviders") },
   ];
   const isCurrent = (href: string) => href.includes("#")
     ? href === `${pathname}${hash === "#shared-context" ? "#how-it-works" : hash}`

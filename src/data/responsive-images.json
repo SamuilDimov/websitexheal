@@ -404,7 +404,7 @@
     ]
   },
   "/images/provider-workspace-laptop.webp": {
-    "width": 1800,
+    "width": 1799,
     "height": 1384,
     "variants": [
       {
@@ -422,8 +422,8 @@
     ]
   },
   "/images/provider-workspace.webp": {
-    "width": 2200,
-    "height": 1248,
+    "width": 2560,
+    "height": 1655,
     "variants": [
       {
         "src": "/images/optimized/provider-workspace-384.webp",

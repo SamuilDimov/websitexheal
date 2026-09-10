@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import HeroSection from "@/components/sections/HeroSection";
 import HowItWorksSection from "@/components/sections/HowItWorksSection";
 import FeatureBentoSection from "@/components/sections/FeatureBentoSection";
+import WorksWithSection from "@/components/sections/WorksWithSection";
 import ClientMessagesProvider from "@/components/ClientMessagesProvider";
 import JsonLd from "@/components/JsonLd";
 import { consumerAppIdentity } from "@/lib/structured-data";
@@ -51,6 +52,7 @@ export default async function Home({
           namespaces={["HowItWorks"]}
         >
           <HeroSection />
+          <WorksWithSection />
           <div id="features" className="scroll-mt-[88px]">
             <FeatureBentoSection />
           </div>

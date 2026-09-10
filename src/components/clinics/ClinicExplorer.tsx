@@ -2,13 +2,13 @@
 
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
-import { MapPin, Search, LocateFixed, List, Map as MapIcon, X, ArrowUpRight } from "lucide-react";
+import { MapPin, Search, LocateFixed, List, Map as MapIcon, X, ArrowUpRight, SlidersHorizontal } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { boundsOverlap, clinicPath, clinicTypes, filterClinics, isConnected, parseBounds, type Bounds, type ClinicRegion, type ClinicSummary } from "@/lib/clinics";
+import { boundsOverlap, clinicPath, clinicTypes, filterClinics, parseBounds, type Bounds, type ClinicRegion, type ClinicSummary } from "@/lib/clinics";
 import ClinicStatus from "@/components/clinics/ClinicStatus";
 import { marketingEvent } from "@/lib/marketing-events";
 
-const ClinicMap = dynamic(() => import("@/components/clinics/ClinicMap"), { ssr: false, loading: () => <p className="clinic-map-message">Loading the map… You can already browse the results.</p> });
+const ClinicMap = dynamic(() => import("@/components/clinics/ClinicMap"), { ssr: false, loading: () => <p className="clinic-map-message">Loading map…</p> });
 type Filters = { query: string; country: string; type: string; service: string; connected: boolean; bounds: Bounds | null; selected: string };
 const EMPTY: Filters = { query: "", country: "", type: "", service: "", connected: false, bounds: null, selected: "" };
 
@@ -16,6 +16,7 @@ export default function ClinicExplorer({ initial, regions, services, defaultCoun
   const defaults = useMemo(() => ({ ...EMPTY, country: defaultCountry, query: defaultQuery, connected: connectedOnly }), [defaultCountry, defaultQuery, connectedOnly]);
   const [filters, setFilters] = useState<Filters>(defaults);
   const [query, setQuery] = useState(defaultQuery);
+  const [moreFilters, setMoreFilters] = useState(connectedOnly);
   const [data, setData] = useState(initial);
   const [loading, setLoading] = useState(false);
   const [facetsLoaded, setFacetsLoaded] = useState(false);
@@ -78,6 +79,7 @@ export default function ClinicExplorer({ initial, regions, services, defaultCoun
         service: services.includes(service) ? service : "", connected: params.has("connected") ? params.get("connected") === "1" : defaults.connected,
         bounds: parseBounds(params.get("bounds")), selected: params.get("selected")?.slice(0, 120) ?? "" };
       setFilters(next); setQuery(next.query); setPendingBounds(null); setPageSize(24);
+      setMoreFilters(Boolean(next.type || next.connected));
       void load(next);
     };
     const resize = () => { if (desktop.matches) setMapEnabled(true); };
@@ -110,7 +112,8 @@ export default function ClinicExplorer({ initial, regions, services, defaultCoun
     previewRef.current?.focus({ preventScroll: true });
     document.querySelector(`[data-clinic-slug="${CSS.escape(selectedSlug)}"]`)?.scrollIntoView({ block: "nearest", behavior: "instant" });
   }, [selectedSlug]);
-  const connectedCount = results.filter((c) => isConnected(c)).length;
+  const hasFilters = Boolean(appliedQuery || country || type || service || connected || bounds);
+  const extraFilterCount = Number(Boolean(type)) + Number(connected);
   const update = (changes: Partial<Filters>, search = true) => {
     const next = { ...filters, ...changes };
     setFilters(next); setPageSize(24); setPendingBounds(null);
@@ -133,7 +136,7 @@ export default function ClinicExplorer({ initial, regions, services, defaultCoun
     update({ selected: slug }, false);
   };
   const closePreview = () => { update({ selected: "" }, false); restoreFocus.current?.focus({ preventScroll: true }); };
-  const reset = () => { setQuery(""); update(EMPTY); };
+  const reset = () => { setQuery(""); setMoreFilters(false); update(EMPTY); };
 
   const locate = () => {
     if (!navigator.geolocation) { setNotice("Location is unavailable in this browser. Search for a city instead."); return; }
@@ -144,34 +147,40 @@ export default function ClinicExplorer({ initial, regions, services, defaultCoun
       const lng = Math.round(coords.longitude * 10) / 10, lat = Math.round(coords.latitude * 10) / 10;
       const wrap = (n: number) => ((n + 180) % 360 + 360) % 360 - 180;
       setQuery(""); update({ query: "", country: "", bounds: [wrap(lng - .2), Math.max(-90, lat - .2), wrap(lng + .2), Math.min(90, lat + .2)] });
-      setNotice("Showing a broad area around your location. Your precise location was not saved.");
-    }, () => { if (mounted.current) setNotice("Location wasn't available. You can still search by city or country."); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
+      setNotice("Showing your area. Your exact location is not saved.");
+    }, () => { if (mounted.current) setNotice("Location wasn't available. Search for a city instead."); }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
   };
 
-  return <section className="clinic-explorer" aria-label="Find clinics and biohacking providers">
+  return <section className="clinic-explorer" aria-label="Find providers">
     <form className="clinic-toolbar" onSubmit={(event) => { event.preventDefault(); update({ query, bounds: null }); }}>
-      <div className="clinic-search"><Search size={20} aria-hidden="true" /><label htmlFor="clinic-query" className="sr-only">Search a place, provider or service</label><input id="clinic-query" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="City, provider or service" maxLength={100} /><button type="submit" className="x-btn x-btn--primary">Search</button></div>
+      <div className="clinic-search"><Search size={20} aria-hidden="true" /><label htmlFor="clinic-query" className="sr-only">Search by provider, place or service</label><input id="clinic-query" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="City, provider or service" maxLength={100} /><button type="submit" className="x-btn x-btn--primary">Search</button></div>
       <div className="clinic-filters">
         <label><span id="clinic-country-label">Country</span><select aria-labelledby="clinic-country-label" value={filters.country} onChange={(e) => { setQuery(""); update({ country: e.target.value, bounds: null, query: "" }); }}><option value="">All countries</option>{regions.map((r) => <option key={r.slug} value={r.slug}>{r.name} ({r.count})</option>)}</select></label>
-        <label><span id="clinic-type-label">Provider type</span><select aria-labelledby="clinic-type-label" value={filters.type} onChange={(e) => update({ type: e.target.value })}><option value="">All types</option>{Object.entries(clinicTypes).map(([id, label]) => <option key={id} value={id} disabled={facetsReady && !typeCounts[id] && type !== id}>{label}{facetsReady ? ` (${typeCounts[id] || 0})` : ""}</option>)}</select></label>
         <label><span id="clinic-service-label">Service</span><select aria-labelledby="clinic-service-label" value={filters.service} onChange={(e) => update({ service: e.target.value })}><option value="">All services</option>{services.map((s) => <option key={s} value={s} disabled={facetsReady && !serviceCounts[s] && service !== s}>{s}{facetsReady ? ` (${serviceCounts[s] || 0})` : ""}</option>)}</select></label>
-        <label className="clinic-connected-filter"><input type="checkbox" checked={filters.connected} onChange={(e) => update({ connected: e.target.checked })} /> xHeal-connected</label>
+      </div>
+      <div className="clinic-filter-actions">
         <button type="button" className="clinic-location" onClick={locate}><LocateFixed size={17} aria-hidden="true" /> Use my location</button>
+        <button type="button" className="clinic-location" aria-expanded={moreFilters} aria-controls="clinic-more-filters" onClick={() => setMoreFilters((open) => !open)}><SlidersHorizontal size={17} aria-hidden="true" /> More filters{extraFilterCount > 0 && ` (${extraFilterCount})`}</button>
+        {hasFilters && <button type="button" className="clinic-location" onClick={reset}><X size={17} aria-hidden="true" /> Clear filters</button>}
+      </div>
+      <div id="clinic-more-filters" className="clinic-filters clinic-more-filters" hidden={!moreFilters}>
+        <label><span id="clinic-type-label">Provider type</span><select aria-labelledby="clinic-type-label" value={filters.type} onChange={(e) => update({ type: e.target.value })}><option value="">All types</option>{Object.entries(clinicTypes).map(([id, label]) => <option key={id} value={id} disabled={facetsReady && !typeCounts[id] && type !== id}>{label}{facetsReady ? ` (${typeCounts[id] || 0})` : ""}</option>)}</select></label>
+        <label className="clinic-connected-filter"><input type="checkbox" checked={filters.connected} onChange={(e) => update({ connected: e.target.checked })} /> xHeal-connected only</label>
       </div>
     </form>
     <div className="clinic-result-bar">
-      <p role="status" aria-live="polite">{loading ? "Updating results…" : `${results.length} ${filters.bounds ? "providers in this area" : "matching providers"} · ${connectedCount} xHeal-connected`}</p>
+      <p role="status" aria-live="polite">{loading ? "Updating results…" : `${results.length} ${results.length === 1 ? "provider" : "providers"}${filters.bounds ? " in this area" : ""}`}</p>
       <div className="clinic-view-switch" role="group" aria-label="Results view">
         <button type="button" aria-pressed={!mapVisible} onClick={() => setMapVisible(false)}><List size={16} /> List</button>
         <button type="button" aria-pressed={mapVisible} onClick={() => { setMapVisible(true); setMapEnabled(true); }}><MapIcon size={16} /> Map</button>
       </div>
     </div>
     {notice && <p className="clinic-notice" role="status">{notice}</p>}
-    {error && <p className="clinic-notice" role="alert">Some listings couldn’t be loaded. Showing the available results. <button onClick={() => void load(filters)} className="underline">Try again</button></p>}
+    {error && <p className="clinic-notice" role="alert">Some listings couldn’t be loaded. <button onClick={() => void load(filters)} className="underline">Try again</button></p>}
     <div className="clinic-workspace" data-view={mapVisible ? "map" : "list"}>
       <div className="clinic-results" aria-label="Provider results" aria-busy={loading}>
-        <p className="t-caption text-xsecondary px-5 pt-4">Alphabetical within your filters. A connection is not a quality ranking.</p>
-        {!results.length && !loading && <div className="clinic-empty"><MapPin size={32} aria-hidden="true" /><h2 className="t-h4">No listings match this search.</h2><p className="t-body2 text-xsecondary">{filters.connected ? "There are no confirmed xHeal connections matching these filters. You can still contact listed providers directly." : "Try a wider area or fewer filters. Our initial selection does not cover every provider."}</p>{filters.connected && <button type="button" className="x-link" onClick={() => update({ connected: false })}>Show all matching providers</button>}{filters.bounds && <button type="button" className="x-link" onClick={() => update({ bounds: null })}>Remove the area boundary</button>}<button type="button" className="x-btn x-btn--primary" onClick={reset}>Clear filters & widen area</button><Link href="/clinics/submit">Suggest a provider →</Link></div>}
+        <p className="t-caption text-xsecondary px-5 pt-4">Sorted A–Z</p>
+        {!results.length && !loading && <div className="clinic-empty"><MapPin size={32} aria-hidden="true" /><h2 className="t-h4">No providers found.</h2><p className="t-body2 text-xsecondary">{filters.connected ? "No xHeal-connected providers here yet. Try all providers." : "Try another location or fewer filters."}</p>{filters.connected && <button type="button" className="x-btn x-btn--primary" onClick={() => update({ connected: false })}>Show all providers</button>}{filters.bounds && <button type="button" className="x-link" onClick={() => update({ bounds: null })}>Search all areas</button>}<button type="button" className={filters.connected ? "x-link" : "x-btn x-btn--primary"} onClick={reset}>Reset search</button></div>}
         <ul>{results.slice(0, visibleCount).map((clinic) => <li key={clinic.id} className="clinic-result" data-clinic-slug={clinic.slug} data-selected={clinic.slug === filters.selected}>
           <p className="t-data text-xsecondary">{clinicTypes[clinic.type]} · {clinic.city}</p>
           <h2 className="t-h4 mt-2"><Link href={clinicPath(clinic)} prefetch={false}>{clinic.name}</Link></h2>
@@ -183,8 +192,8 @@ export default function ClinicExplorer({ initial, regions, services, defaultCoun
       </div>
       <div className="clinic-map-panel">
         {mapEnabled && !mapError && <ClinicMap key={attempt} clinics={results} selected={selected} bounds={filters.bounds} onSelect={select} onMove={setPendingBounds} onError={() => setMapError(true)} />}
-        {!mapEnabled && <div className="clinic-map-message"><MapIcon size={32} /><p>Explore the map alongside the directory.</p><button type="button" className="x-btn x-btn--primary" onClick={() => setMapEnabled(true)}>Load interactive map</button></div>}
-        {mapError && <div className="clinic-map-message"><p>The map couldn’t load. All provider profiles are available in the list.</p><button type="button" className="x-btn" onClick={() => { setMapError(false); setAttempt((n) => n + 1); }}>Retry map</button><button type="button" className="x-link" onClick={() => setMapVisible(false)}>Browse the list</button></div>}
+        {!mapEnabled && <div className="clinic-map-message"><MapIcon size={32} /><button type="button" className="x-btn x-btn--primary" onClick={() => setMapEnabled(true)}>Load map</button></div>}
+        {mapError && <div className="clinic-map-message"><p>The map couldn’t load.</p><button type="button" className="x-btn" onClick={() => { setMapError(false); setAttempt((n) => n + 1); }}>Retry map</button><button type="button" className="x-link" onClick={() => setMapVisible(false)}>Browse the list</button></div>}
         {pendingBounds && <button type="button" className="clinic-area-button x-btn x-btn--primary" onClick={() => update({ bounds: pendingBounds })}>Search this area</button>}
         {!pendingBounds && filters.bounds && <button type="button" className="clinic-area-button x-btn" onClick={() => update({ bounds: null })}>Search beyond this area</button>}
         <span className="clinic-map-legend"><i /> Listed <i className="connected" /> xHeal-connected</span>
@@ -193,10 +202,9 @@ export default function ClinicExplorer({ initial, regions, services, defaultCoun
         <button type="button" className="clinic-preview-close" onClick={closePreview} aria-label="Close preview"><X size={20} /></button>
         <p className="t-data text-xsecondary">{selected.city}, {selected.country}</p><h2 className="t-h3 mt-2 pr-8">{selected.name}</h2>
         <div className="mt-3"><ClinicStatus clinic={selected} /></div><p className="t-body3 text-xsecondary mt-4">{selected.summary}</p>
-        <Link href={clinicPath(selected)} prefetch={false} className="x-btn x-btn--primary mt-5">View services and contact details <ArrowUpRight size={17} /></Link>
+        <Link href={clinicPath(selected)} prefetch={false} className="x-btn x-btn--primary mt-5">View profile <ArrowUpRight size={17} /></Link>
       </aside>}
     </div>
-    <noscript><p className="clinic-notice">Browse the profiles below or choose a country from the links beneath the directory. Interactive search and the map use JavaScript.</p></noscript>
-    <p className="t-caption text-xsecondary mt-4">Place, service and type filters can be shared by copying the page URL. Free-text searches stay in this tab. <Link href="/clinics/methodology" className="underline">About these listings</Link>.</p>
+    <noscript><p className="clinic-notice">Open a profile or browse by country below. Enable JavaScript to use search and the map.</p></noscript>
   </section>;
 }

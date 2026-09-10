@@ -335,6 +335,11 @@
     "headingAccent": "за здравето си"
   },
   "Compliance": {
+    "label": "Поверителност и съответствие",
+    "badgesLabel": "Съответствие",
+    "hipaaLabel": "Съответствие с HIPAA",
+    "gdprLabel": "Съответствие с GDPR",
+    "privacyLink": "Прочетете Политиката за поверителност",
     "hipaa": "HIPAA",
     "gdpr": "GDPR",
     "compliant": "Съответствие"
@@ -344,6 +349,10 @@
     "label": "Разсъждения по медицински стандарти"
   },
   "Integrations": {
+    "healthPlatforms": "Здравни платформи",
+    "wearablesActivity": "Носими устройства и активност",
+    "recordsLogs": "Документи и ежедневни записи",
+    "connectionsLink": "Как работят връзките",
     "appleHealth": "Apple Health",
     "appleWatch": "Apple Watch",
     "myChart": "MyChart by Epic",
