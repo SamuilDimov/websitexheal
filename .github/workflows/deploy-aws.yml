@@ -62,6 +62,7 @@ jobs:
         run: |
           npm ci
           npm ci --prefix infra/aws/lambda/newsletter
+          npm ci --prefix infra/aws/lambda/demo
 
       - name: Validate source and infrastructure handlers
         run: |
@@ -96,6 +97,9 @@ jobs:
 
       - name: Deploy newsletter Lambda and verify API before website upload
         run: node scripts/deploy-newsletter.mjs
+
+      - name: Deploy demo email Lambda and verify API before website upload
+        run: node scripts/deploy-demo.mjs
 
       - name: Deploy preorder Lambda
         run: |

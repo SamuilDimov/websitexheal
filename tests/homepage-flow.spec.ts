@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 const featurePaths = [
   "/flare-up-trigger-patterns", "/chat-with-your-health", "/health-awareness",
-  "/health-timeline", "/specialist-ready-reports", "/log-life-events",
+  "/health-timeline", "/specialist-ready-reports#example-summary", "/log-life-events",
   "/workouts", "/nutrition", "/mindfulness",
 ];
 
@@ -34,12 +34,13 @@ test.describe("server-rendered experience", () => {
     }
   });
 
-  test("features and How it works remain accessible without hydration", async ({ page }) => {
+  test("features and the example report remain accessible without hydration", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("#features h3")).toHaveCount(9);
-    await page.locator("#hero").getByRole("link", { name: "See how it works" }).click();
-    await expect(page.locator("#how-heading")).toBeInViewport();
-    await expect(page.locator("#how-it-works h3")).toHaveCount(3);
+    await expect(page.locator(".how-step h3")).toHaveCount(3);
+    await page.locator("#features a[href='/specialist-ready-reports#example-summary']").click();
+    await expect(page).toHaveURL(/\/specialist-ready-reports#example-summary$/);
+    await expect(page.locator("#example-summary-heading")).toBeInViewport();
   });
 });
 
@@ -57,18 +58,18 @@ test("mobile first action precedes the poster and navigation events contain only
   const action = (await store.boundingBox())!;
   const device = (await hero.locator("[data-device]").boundingBox())!;
   expect(action.y + action.height).toBeLessThan(device.y);
-  await hero.getByRole("link", { name: "See how it works" }).click();
-  await expect(page.locator("#how-heading")).toBeInViewport();
   await expect(store).toHaveAttribute("href", "https://apps.apple.com/us/app/xheal/id6748074977");
   await expect(store).toHaveAttribute("target", "_blank");
   // WebKit can hand App Store URLs to a native handler rather than expose a
   // browser popup. This test measures link intent, not an install or app launch.
   await store.click();
+  await page.locator("#features a[href='/specialist-ready-reports#example-summary']").click();
+  await expect(page.locator("#example-summary-heading")).toBeInViewport();
   await expect.poll(() => page.evaluate(() => (window as unknown as { marketingEvents: unknown[] }).marketingEvents.length)).toBe(2);
   const events = await page.evaluate(() => (window as unknown as { marketingEvents: unknown[] }).marketingEvents);
   expect(events).toEqual([
-    { event: "task_link_clicked", action: "how-it-works", surface: "hero" },
     { event: "app_store_clicked", surface: "hero" },
+    { event: "task_link_clicked", action: "summary-example", surface: "other" },
   ]);
 });
 

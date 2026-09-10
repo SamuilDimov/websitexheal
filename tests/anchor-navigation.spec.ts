@@ -15,7 +15,7 @@ for (const mobile of [false, true]) {
       await page.goto(path);
       await page.evaluate(() => document.fonts.ready);
       const sections = path === "/professionals"
-        ? ["workspace", "how-it-works", "book-demo"]
+        ? ["workspace", "how-it-works", "pricing", "book-demo"]
         : ["features", "how-it-works"];
 
       for (const id of sections) {

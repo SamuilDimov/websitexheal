@@ -14,7 +14,7 @@ type Tile = {
     | "/chat-with-your-health"
     | "/health-awareness"
     | "/health-timeline"
-    | "/specialist-ready-reports"
+    | "/specialist-ready-reports#example-summary"
     | "/log-life-events"
     | "/workouts"
     | "/nutrition"
@@ -31,7 +31,7 @@ const actions: Record<string, string> = {
   "flare-ups": "Explore symptom tracking",
   chat: "See health chat",
   log: "Explore life-event logging",
-  reports: "See appointment reports",
+  reports: "Read an example report",
   workouts: "Explore workouts",
   nutrition: "Explore meal planning",
   mindfulness: "Explore mindfulness",
@@ -67,7 +67,7 @@ export default function FeatureBentoSection() {
     { id: "log", href: "/log-life-events", icon: "add_notes", title: t("feature6Title"), line: b("log") },
     {
       id: "reports",
-      href: "/specialist-ready-reports",
+      href: "/specialist-ready-reports#example-summary",
       icon: "clinical_notes",
       title: t("feature4Title"),
       line: b("reports"),
@@ -107,6 +107,7 @@ export default function FeatureBentoSection() {
               <ScrollReveal delay={Math.min(index, 7) * 60} className="h-full">
                 <Link
                   href={tile.href}
+                  data-marketing-action={tile.id === "reports" ? "summary-example" : undefined}
                   className={`bento__tile x-card group flex h-full flex-col gap-4 p-5 md:p-6 ${
                     tile.large ? "bento__tile--large overflow-hidden" : ""
                   }`}

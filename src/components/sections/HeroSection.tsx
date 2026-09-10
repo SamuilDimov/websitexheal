@@ -1,18 +1,14 @@
-import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { APP_STORE_URL } from "@/lib/site";
-import Icon from "@/components/ui/Icon";
+import AppDownloadLinks from "@/components/ui/AppDownloadLinks";
+import ComplianceStrip from "@/components/sections/ComplianceStrip";
 import DeviceCanvas from "@/components/ui/DeviceCanvas";
 
 /**
  * Hero (redesign phase 2).
  *
  * One headline, one phone, one ask. The copy sits on a full-bleed hero wash;
- * the phone stands on the section's bottom edge. Samuil cut the mono eyebrow and the
- * proof strip (parameters, standards, setup time) from here — the headline
- * now opens the page cold. The strings stay in the catalog: Proof still uses
- * the standards line, and `Hero.eyebrow`/`proof1-3` are one edit from coming
- * back.
+ * the phone stands on the section's bottom edge. The category and first-source
+ * hint introduce the appointment-preparation journey.
  *
  * The phone rises through a full 3D turn, follows the cursor, and tilts away
  * on scroll. Its canvas reserves the layout space throughout the animation.
@@ -28,34 +24,16 @@ export default function HeroSection() {
               device spans both rows, preserving the original two-column hero. */}
           <div className="grid gap-10 pt-14 md:grid-cols-12 md:grid-rows-[auto_1fr] md:gap-x-8 md:gap-y-6 md:pt-24">
             <div className="flex flex-col items-start gap-6 md:col-span-7 md:col-start-1 md:row-start-1">
+              <p className="t-eyebrow text-xtertiary">{t("eyebrow")}</p>
               <h1 className="t-display1 text-xprimary max-w-[13ch]">{t("heading")}</h1>
               <p className="t-lead text-xsecondary max-w-[46ch]">{t("lead")}</p>
             </div>
 
             <div className="flex flex-col items-start gap-6 pb-2 md:col-span-7 md:col-start-1 md:row-start-2 md:self-start md:pb-24">
-              <div className="flex flex-wrap items-center gap-6">
-                <a
-                  href={APP_STORE_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="x-store-badge"
-                  data-magnetic
-                >
-                  <Image
-                    src="/images/app-store-badge.svg"
-                    alt={t("downloadOnAppStore")}
-                    width={168}
-                    height={56}
-                    priority
-                  />
-                </a>
-                <a href="#how-it-works" className="x-link t-button-sm" data-marketing-action="how-it-works">
-                  {t("secondaryCta")}
-                  <Icon name="arrow_forward" size={16} />
-                </a>
-              </div>
+              <AppDownloadLinks priority />
 
-              <p className="t-caption text-xtertiary max-w-[52ch]">{t("disclaimer")}</p>
+              <p className="t-caption text-xtertiary max-w-[52ch]">{t("startHint")}</p>
+              <ComplianceStrip />
             </div>
             <div className="relative flex items-end justify-center md:col-span-5 md:col-start-8 md:row-span-2 md:row-start-1 md:justify-end">
               <DeviceCanvas

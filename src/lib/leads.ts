@@ -11,7 +11,7 @@ export function leadTarget(kind: LeadKind): LeadTarget | null {
   const form = kind === "newsletter" ? process.env.NEXT_PUBLIC_HUBSPOT_NEWSLETTER_FORM_ID
     : kind === "professional" ? process.env.NEXT_PUBLIC_HUBSPOT_PROFESSIONAL_FORM_ID
     : process.env.NEXT_PUBLIC_HUBSPOT_CLINIC_FORM_ID;
-  if (!portal || !form) return null;
+  if (!portal || !form) return kind === "professional" ? { url: "/api/demo", provider: "endpoint" } : null;
   return {
     url: `https://api.hsforms.com/submissions/v3/integration/submit/${encodeURIComponent(portal)}/${encodeURIComponent(form)}`,
     provider: "hubspot",
@@ -36,7 +36,7 @@ export async function submitLead(kind: LeadKind, details: LeadDetails, target = 
     legalConsentOptions: { consent: { consentToProcess: true, text: consent,
       ...(target.subscriptionTypeId ? { communications: [{ value: true, subscriptionTypeId: target.subscriptionTypeId, text: "I agree to receive the xHeal newsletter. I can unsubscribe at any time." }] } : {}),
     } },
-  } : { ...details, source: kind === "professional" ? "professionals" : kind, ...(kind === "professional" ? { practice: details.company } : {}) };
+  } : { ...details, source: kind === "professional" ? "professionals" : kind, ...(kind === "professional" ? { practice: details.company, consent: true } : {}) };
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), 15000);
   try {
@@ -47,6 +47,7 @@ export async function submitLead(kind: LeadKind, details: LeadDetails, target = 
     if (!receipt || typeof receipt !== "object" || Array.isArray(receipt) || receipt.errors?.length
       || (target.provider === "endpoint" && receipt.accepted !== true)
       || (target.provider === "hubspot" && typeof receipt.inlineMessage !== "string" && typeof receipt.redirectUri !== "string")) throw new Error("Receipt not confirmed");
+    return { localPreview: receipt.localPreview === true, alreadyAccepted: receipt.alreadyAccepted === true };
   } finally {
     window.clearTimeout(timer);
   }

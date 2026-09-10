@@ -3,6 +3,7 @@
 # dependencies
 /node_modules
 /infra/aws/lambda/newsletter/node_modules/
+/infra/aws/lambda/demo/node_modules/
 /.pnp
 .pnp.*
 .yarn/*

@@ -37,12 +37,17 @@ for (const { path, width } of views) {
     // Reproduce the reported seam with the closing boundary partway down the
     // viewport. Compare the composed page against the same frame without the
     // dome: canvas-only assertions miss an opaque footer covering the effect.
+    const beforeClosing = await domeFrame(dome);
     await page.locator("[data-dome-section='closing']").evaluate((element) => {
       window.scrollTo({ top: scrollY + element.getBoundingClientRect().top - 350, behavior: "instant" });
     });
-    const { data: shown, info } = await sharp(await page.screenshot()).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+    // WebKit can capture the previous canvas before dispatching the scroll
+    // event. Wait for the new pose before comparing the composited frames.
+    await expect.poll(async () => (await domeFrame(dome)).hash).not.toBe(beforeClosing.hash);
+    // Sample the CSS-pixel bands below at the same scale on Retina WebKit.
+    const { data: shown, info } = await sharp(await page.screenshot({ scale: "css" })).removeAlpha().raw().toBuffer({ resolveWithObject: true });
     await dome.evaluate((element) => { (element as HTMLElement).style.opacity = "0"; });
-    const hidden = await sharp(await page.screenshot()).removeAlpha().raw().toBuffer();
+    const hidden = await sharp(await page.screenshot({ scale: "css" })).removeAlpha().raw().toBuffer();
     await dome.evaluate((element) => { (element as HTMLElement).style.opacity = ""; });
     for (const [label, start, end] of [["above", 180, 330], ["below", 370, 650]] as const) {
       let changed = 0;

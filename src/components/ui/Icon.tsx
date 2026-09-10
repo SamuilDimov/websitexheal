@@ -68,6 +68,7 @@ import {
   SlidersHorizontal,
   Sparkles,
   Stethoscope,
+  Target,
   Timer,
   TrendingUp,
   Triangle,
@@ -190,6 +191,7 @@ export const ICONS = {
   // Provider Workspace sidebar
   storefront: Store,
   groups: Users,
+  target: Target,
 } satisfies Record<string, LucideIcon>;
 
 export type IconName = keyof typeof ICONS;

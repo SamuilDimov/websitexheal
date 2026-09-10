@@ -1,11 +1,24 @@
 import assert from "node:assert/strict";
 import { test, afterEach } from "node:test";
-import { leadEmail, submitLead } from "../src/lib/leads.ts";
+import { leadEmail, leadTarget, submitLead } from "../src/lib/leads.ts";
 
 const originalFetch = globalThis.fetch;
 Object.defineProperty(globalThis, "window", { configurable: true, value: { location: { origin: "https://xheal.ai", pathname: "/clinics/submit" }, setTimeout, clearTimeout } });
 Object.defineProperty(globalThis, "document", { configurable: true, value: { title: "Clinic request" } });
 afterEach(() => { globalThis.fetch = originalFetch; });
+
+test("professional requests default to the demo API while retaining explicit integration overrides", t => {
+  const keys = ["NEXT_PUBLIC_EARLY_ACCESS_ENDPOINT", "NEXT_PUBLIC_HUBSPOT_PORTAL_ID", "NEXT_PUBLIC_HUBSPOT_PROFESSIONAL_FORM_ID"];
+  const original = keys.map(key => process.env[key]);
+  t.after(() => keys.forEach((key, index) => { if (original[index] === undefined) delete process.env[key]; else process.env[key] = original[index]; }));
+  keys.forEach(key => { delete process.env[key]; });
+  assert.deepEqual(leadTarget("professional"), { url: "/api/demo", provider: "endpoint" });
+  process.env.NEXT_PUBLIC_HUBSPOT_PORTAL_ID = "12345";
+  process.env.NEXT_PUBLIC_HUBSPOT_PROFESSIONAL_FORM_ID = "test-form";
+  assert.equal(leadTarget("professional")?.provider, "hubspot");
+  process.env.NEXT_PUBLIC_EARLY_ACCESS_ENDPOINT = "/api/demo";
+  assert.deepEqual(leadTarget("professional"), { url: "/api/demo", provider: "endpoint" });
+});
 
 test("HubSpot submits consent and accepts only the documented receipt", async () => {
   let payload: Record<string, unknown> = {};
@@ -29,9 +42,11 @@ test("HTML fallbacks, error receipts and transport failures are never success", 
 test("custom endpoints require explicit acceptance and retain the practice field", async () => {
   let payload: Record<string, unknown> = {};
   globalThis.fetch = async (_url, options) => { payload = JSON.parse(String(options?.body)); return Response.json({ accepted: true }); };
-  await submitLead("professional", { email: "sample@example.com", company: "Test Practice" }, { url: "https://forms.example.com", provider: "endpoint" });
+  await submitLead("professional", { email: "sample@example.com", company: "Test Practice", message: "Show us documents.\nWe have two locations." }, { url: "https://forms.example.com", provider: "endpoint" });
   assert.equal(payload.practice, "Test Practice");
   assert.equal(payload.source, "professionals");
+  assert.equal(payload.message, "Show us documents.\nWe have two locations.");
+  assert.equal(payload.consent, true);
   globalThis.fetch = async () => Response.json({ success: true });
   await assert.rejects(submitLead("professional", { email: "sample@example.com" }, { url: "https://forms.example.com", provider: "endpoint" }));
 });

@@ -12,8 +12,8 @@ export default function HealthSummaryExample() {
   return <section id="example-summary" aria-labelledby="example-summary-heading" className="bg-xbg-2 scroll-mt-24" data-marketing-example="appointment-summary">
     <div className="x-container x-section">
       <p className="t-eyebrow text-xtertiary">Illustrative layout · fictional data</p>
-      <h2 id="example-summary-heading" className="t-display2 mt-4 max-w-[24ch]">A clearer summary starts with your sources.</h2>
-      <p className="t-lead text-xsecondary mt-5 max-w-[62ch]">See how a record, a wearable trend and a note can become useful appointment context. This simplified example explains the workflow; your report depends on the information you add and the report type.</p>
+      <h2 id="example-summary-heading" className="t-display2 mt-4 max-w-[24ch]">A report you can read before you share.</h2>
+      <p className="t-lead text-xsecondary mt-5 max-w-[62ch]">See how a lab result, a sleep trend and a dated note can sit together in an appointment summary, with their sources and the questions you want to ask. This simplified example uses fictional data; your report depends on the information you add and the report type.</p>
       <div className="grid gap-6 lg:grid-cols-2 mt-10">
         <div>
           <h3 className="t-h4 mb-4">Start with the information</h3>

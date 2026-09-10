@@ -19,7 +19,7 @@ test("newsletter needs consent, prevents duplicate submission and confirms only 
     await pending;
     await route.fulfill({ json: { accepted: true } });
   });
-  await page.goto("/clinics/methodology");
+  await page.goto("/validation-handoff");
   const details = page.getByRole("form", { name: "Submit", exact: true });
   await details.getByRole("textbox").nth(0).fill("Test");
   await details.getByRole("textbox").nth(1).fill("Person");
@@ -42,20 +42,26 @@ test("a malformed professional receipt preserves values and retry can succeed", 
   let requests = 0;
   await page.route("https://api.hsforms.com/**", async (route) => {
     requests += 1;
+    expect(route.request().postDataJSON().fields).toEqual(expect.arrayContaining([
+      expect.objectContaining({ name: "company", value: "Test Practice" }),
+      expect.objectContaining({ name: "message", value: "Please show us the workspace." }),
+    ]));
     await route.fulfill({ json: requests === 1 ? {} : { inlineMessage: "Accepted" } });
   });
   await page.goto("/professionals#book-demo");
   const form = page.getByRole("form", { name: "Book a Demo" });
   await form.getByLabel("Work email", { exact: true }).fill("test@example.com");
-  await form.getByLabel("Practice or business name").fill("Test Practice");
+  await form.getByLabel("Practice name", { exact: false }).fill("Test Practice");
+  await form.getByLabel("Message (optional)", { exact: true }).fill("Please show us the workspace.");
   await form.getByRole("checkbox").check();
   await form.getByRole("button", { name: "Book a Demo" }).click();
   await expect(form.getByRole("alert")).toContainText("We couldn’t confirm receipt");
   await expect(form.getByLabel("Work email", { exact: true })).toHaveValue("test@example.com");
-  await expect(form.getByLabel("Practice or business name")).toHaveValue("Test Practice");
+  await expect(form.getByLabel("Practice name", { exact: false })).toHaveValue("Test Practice");
+  await expect(form.getByLabel("Message (optional)", { exact: true })).toHaveValue("Please show us the workspace.");
   expect(await page.evaluate(() => (window as unknown as { marketingEvents: unknown[] }).marketingEvents)).toEqual([]);
   await form.getByRole("button", { name: "Book a Demo" }).click();
-  await expect(page.getByText("Your demo request was received. We'll contact you to arrange a time.", { exact: true })).toBeVisible();
+  await expect(page.getByRole("status").filter({ hasText: "Your demo request was received." })).toContainText("We'll contact you to arrange a time.");
   expect(requests).toBe(2);
 });
 
@@ -92,8 +98,10 @@ test("a practice representative can request profile confirmation using the exist
     fields = route.request().postDataJSON().fields;
     return route.fulfill({ json: { inlineMessage: "Accepted" } });
   });
-  await page.goto("/clinics/submit?listing=holosophy-london");
+  await page.goto("/clinics/submit?listing=holosophy-london&role=practice");
   const form = page.getByRole("form", { name: "Send listing request" });
+  await expect(form.getByRole("radio", { name: "A practice representative" })).toBeChecked();
+  await form.getByRole("radio", { name: "A member or visitor" }).check();
   await expect(form.getByRole("option", { name: "Request profile ownership verification" })).toHaveCount(0);
   await form.getByRole("radio", { name: "A practice representative" }).check();
   await form.getByRole("combobox").selectOption("claim");

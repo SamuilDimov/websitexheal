@@ -3139,6 +3139,23 @@ blockquote {
   border-color: var(--accent);
 }
 
+.pro-demo-form .pro-field,
+.pro-demo-form .x-btn {
+  min-height: 52px;
+  font-size: 16px;
+}
+.pro-demo-form textarea.pro-field {
+  height: auto;
+  min-height: 132px;
+  padding-block: 14px;
+  border-radius: 24px;
+  line-height: 1.5;
+  resize: vertical;
+}
+.pro-demo-form .pro-field:focus-visible {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+
 /* Entrances are decoration; the finished state is the content. Under reduced
    motion every surface above starts where it ends. */
 @media (prefers-reduced-motion: reduce) {

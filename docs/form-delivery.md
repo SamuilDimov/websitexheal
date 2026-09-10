@@ -1,13 +1,31 @@
 # Website form delivery
 
-Newsletter, professional access and clinic requests share `LeadForm` and
+Professional demo and clinic requests share `LeadForm` and
 `src/lib/leads.ts`. Fields remain present after failure; submission is locked
 while pending and aborts after 15 seconds. HTML fallbacks, empty responses,
 errors and non-2xx responses do not produce a success state.
 
-## HubSpot
+## Professional demo email
 
-The owner selected HubSpot. Its portal/form IDs have not yet been supplied.
+The default professional form submits to `POST /api/demo`, using the same
+submit-in-place pattern as the newsletter. Practice name and work email are
+required; the message is optional. The server sends the request to
+`support@xheal.ai` through Amazon SES and sets Reply-To to the requester's email.
+It reports acceptance only after SES returns a message ID and the delivery
+ledger records it. The confirmation says the team will arrange a demo time.
+
+See [demo-delivery.md](demo-delivery.md) for infrastructure, local live testing
+and retry handling. Explicit legacy HubSpot or JSON endpoint configuration is
+still supported. Set `NEXT_PUBLIC_EARLY_ACCESS_ENDPOINT=/api/demo` to prefer
+the email handler when legacy HubSpot identifiers are present.
+
+The newsletter signup has been removed from both audiences' footers. Its
+separate `NewsletterSignup` component and API remain available; UI regression
+tests mount the component only in the isolated test fixture.
+
+## Optional HubSpot form overrides
+
+The dedicated newsletter adapter uses HubSpot. For legacy `LeadForm` overrides,
 Configure the public build-time values in `.env.local` for development and
 GitHub Actions repository variables for deployment (see `.env.example`):
 
@@ -19,8 +37,10 @@ GitHub Actions repository variables for deployment (see `.env.example`):
 | `NEXT_PUBLIC_HUBSPOT_PROFESSIONAL_FORM_ID` | Provider access form |
 | `NEXT_PUBLIC_HUBSPOT_CLINIC_FORM_ID` | Listing, claim and correction form |
 
-Form fields must accept the contact properties `email`, optionally `company`,
-and for clinic requests `website` and `message`. The request's listing slug,
+Form fields must accept the contact properties `email`, `company` and optional
+`message` for professional requests, and `website` and `message` for clinic
+requests. A professional form override must notify `support@xheal.ai` through
+its own workflow. The request's listing slug,
 requester role (member/visitor or practice representative) and request type are
 included in `message`, preserving the existing HubSpot field contract. Only the
 representative branch offers profile confirmation; either branch can suggest a
@@ -32,7 +52,6 @@ The adapter sends explicit processing consent and newsletter communication
 consent when a subscription type is configured. It omits tracking cookies and
 query strings from HubSpot page context. HubSpot's documented JSON receipt
 (`inlineMessage` or `redirectUri`) confirms form acceptance, not inbox delivery.
-The newsletter thank-you asks the visitor to complete any inbox confirmation.
 
 After configuration, submit designated test addresses for each form. Verify
 the contact and correct form activity, subscription/confirmation state, list or
@@ -46,8 +65,8 @@ timeout/retry, listing identity, both requester roles and data-minimized accepta
 browser suite covers the unconfigured email-draft and no-JavaScript paths.
 
 The same isolated build mounts `tests/fixtures/clinic-handoff-page.tsx` at a
-temporary `/validation-handoff` route to test sharing links, expiry and missing
-configuration. `finally` removes that source route; a guard rejects normal builds
+temporary `/validation-handoff` route to test sharing links, expiry, missing
+configuration and the retained newsletter component. `finally` removes that source route; a guard rejects normal builds
 if an interrupted process leaves it behind. Run this script separately from
 normal builds. The synthetic origin is `https://app.example.test`, intercepted by
 Playwright. The fixture never changes `src/data/clinic-connections.json`.
@@ -62,15 +81,15 @@ follow-up responsibility when activating the HubSpot forms.
 `NEXT_PUBLIC_NEWSLETTER_ENDPOINT`, `NEXT_PUBLIC_EARLY_ACCESS_ENDPOINT` or
 `NEXT_PUBLIC_CLINIC_REQUEST_ENDPOINT` takes precedence for that form. They receive
 JSON with `email`, optional `company`, `website`, `message`, and `source`.
-Professional requests also include `practice` for the previous contract.
+Professional requests also include `practice` and `consent: true`.
 The endpoint must support the site's CORS origin and return
 `{"accepted":true}` **after durable acceptance**. It must perform its own input
 validation, abuse controls and downstream delivery. The dormant band-preorder
 Lambda is a different contract and is not used for these forms.
 
-## Unconfigured form
+## Unconfigured clinic form
 
-The button explicitly opens an email draft to `support@xheal.ai`. The screen
+An unconfigured clinic request explicitly opens an email draft to `support@xheal.ai`. The screen
 tells the visitor that the website has not sent the request and that they need
 to send the draft. This path never emits a confirmed-receipt event.
 

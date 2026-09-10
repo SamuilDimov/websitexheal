@@ -41,6 +41,10 @@ export default async function TermsConditionsPage({
             className="rich-text w-full max-w-[72ch]"
             dangerouslySetInnerHTML={{ __html: legal.termsConditions.content }}
           />
+          <div className="rich-text mt-12 w-full max-w-[72ch]">
+            <h2>Website asset credits</h2>
+            <p>The laptop model is adapted from <a href="https://sketchfab.com/3d-models/macbook-pro-m3-16-inch-2024-8e34fc2b303144f78490007d91ff57c4" target="_blank" rel="noopener noreferrer">MacBook Pro M3 16-inch 2024 by jackbaeten</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Materials, proportions and screen content have been modified for this website.</p>
+          </div>
         </div>
       </section>
     </>
