@@ -1,5 +1,12 @@
 import { expect, test } from "@playwright/test";
 
+test.beforeEach(async ({ page }) => {
+  // Keep real scrolling and motion preferences, but use the device fallback.
+  // Software-GPU shader startup can block CI's main thread for several seconds;
+  // device-animation.spec.ts exercises the live models and their handoff.
+  await page.route("**/models/*.glb", route => route.abort());
+});
+
 for (const mobile of [false, true]) {
   const view = mobile ? "mobile" : "desktop";
 

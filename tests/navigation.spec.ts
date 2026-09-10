@@ -1,5 +1,11 @@
 import { expect, test } from "@playwright/test";
 
+test.beforeEach(async ({ page }) => {
+  // Navigation also has to work with the static-device fallback. Live WebGL
+  // startup is covered by device-animation.spec.ts, including slow CI GPUs.
+  await page.route("**/models/*.glb", route => route.abort());
+});
+
 test("switches audiences and restores the correct header and closing", async ({ page }) => {
   await page.goto("/");
   const capsule = page.locator(".nav-capsule");
