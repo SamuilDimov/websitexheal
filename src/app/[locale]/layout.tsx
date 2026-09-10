@@ -48,8 +48,8 @@ export async function generateMetadata({
       translated: true,
     }),
     icons: {
-      icon: "/favicon.png",
-      apple: "/apple-touch-icon.png",
+      icon: { url: "/favicon.png", type: "image/png", sizes: "48x48" },
+      apple: { url: "/apple-touch-icon.png", sizes: "180x180" },
     },
   };
 }

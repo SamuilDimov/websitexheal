@@ -1,6 +1,6 @@
 const BRAND_BLUE = "#4764ff";
 const BRAND_DARK = "#141933";
-const LOGO_URL = "https://xheal.ai/images/logo.svg";
+const LOGO_URL = "https://xheal.ai/images/logo-email.png";
 
 export function escapeHtml(value) {
   return value.replace(
