@@ -27,7 +27,7 @@ aws(["apigatewayv2", "update-stage", "--api-id", "7lykqeemra", "--stage-name", "
 })]);
 execFileSync("aws", ["iam", "put-role-policy", "--profile", profile, "--region", region,
   "--role-name", "xheal-website-github-deploy", "--policy-name", "DemoLambdaRelease", "--policy-document", JSON.stringify({
-    Version: "2012-10-17", Statement: [{ Effect: "Allow", Action: ["lambda:GetFunctionConfiguration", "lambda:UpdateFunctionCode", "lambda:PublishVersion", "lambda:UpdateAlias"],
+    Version: "2012-10-17", Statement: [{ Effect: "Allow", Action: ["lambda:GetFunction", "lambda:GetFunctionConfiguration", "lambda:UpdateFunctionCode", "lambda:PublishVersion", "lambda:UpdateAlias"],
       Resource: [`arn:aws:lambda:${region}:${account}:function:xheal-website-demo`, `arn:aws:lambda:${region}:${account}:function:xheal-website-demo:live`],
     }],
   }),
