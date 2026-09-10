@@ -112,10 +112,9 @@
 }
 
 
-/* ===== REDESIGN PHASE 1 — LIGHT SURFACE TOKENS (additive) =====
-   The v2 dark values above stay the default until phase 2 flips <html> to
-   data-surface="light". Any section can opt back into the dark system with
-   data-surface="dark" (the Digital Twin chapter, the closing download). */
+/* ===== LIGHT SURFACE TOKENS =====
+   The consumer view uses data-surface="light" throughout. The practice view
+   and individual accent cards opt into data-surface="dark". */
 :root {
   --ground: #f7f8fc;
   --ground-2: #eef0f7;
@@ -1965,25 +1964,13 @@ blockquote {
   background: var(--hero-wash);
 }
 
-/* Homepage with the DotDome layer: the page ground is painted by <body>, the
-   dome sits fixed above it (z -1 inside the isolated wrapper), and the light
-   sections go translucent so the lattice runs under all of them. Dark
-   sections keep their own opaque surfaces and simply cover it. */
-.home-dome section.bg-xbg:not([data-surface="dark"]),
-.home-dome header.bg-xbg {
+/* Both landing pages share one background plane through the walkthrough and
+   closing. The canvas feathers its own boundaries in document space, so an
+   opaque closing wrapper cannot slice the lattice at a section seam. */
+.landing-dome #how-it-works > section,
+.landing-dome [data-marketing-surface="footer"] {
   background-color: transparent;
 }
-/* The `:not()` above matters: a plain `.home-dome section.bg-xbg` rule
-   out-specifies the `[data-surface="dark"]` rule that paints `--bg-primary`,
-   so any dark section inside the wrapper would silently lose its ground. */
-/* The FAQ is the one banded light section inside the window (see `WINDOWS` in
-   DotDome.tsx); every other `bg-xbg-2` band keeps its full `--ground-2`. */
-.home-dome section#faq.bg-xbg-2 {
-  background-color: color-mix(in srgb, var(--ground-2) 62%, transparent);
-}
-/* The closing + footer wrapper sits outside the homepage wrapper and owns the
-   dark background; Footer.tsx gives it `relative z-[1]` so it paints after the
-   dome layer and the dome ends where the closing begins. */
 .closing-phone {
   height: auto;
   display: block;

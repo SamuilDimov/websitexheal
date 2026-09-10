@@ -20,7 +20,7 @@ export function leadTarget(kind: LeadKind): LeadTarget | null {
 }
 
 export function leadEmail(kind: LeadKind, details: LeadDetails) {
-  const subject = { newsletter: "Subscribe to the xHeal newsletter", professional: "Provider Workspace early access", clinic: "Clinic listing request" }[kind];
+  const subject = { newsletter: "Subscribe to the xHeal newsletter", professional: "Book a Provider Workspace demo", clinic: "Clinic listing request" }[kind];
   const body = [`Email: ${details.email}`, details.company && `Practice: ${details.company}`, details.website && `Website: ${details.website}`, details.message,
     kind === "newsletter" && "I would like to receive the xHeal newsletter. I can unsubscribe at any time."].filter(Boolean).join("\n");
   return `mailto:support@xheal.ai?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;

@@ -67,7 +67,7 @@ export default function ProHero() {
 
           <div className="flex flex-col items-start gap-6 pb-2 md:col-span-6 md:col-start-1 md:row-start-2 md:self-start md:pb-16">
             <div className="flex flex-wrap items-center gap-6">
-              <Link href="#early-access" className="x-btn x-btn--primary" data-magnetic>
+              <Link href="#book-demo" className="x-btn x-btn--primary" data-magnetic>
                 <span data-magnetic-inner>{t("heroCta")}</span>
               </Link>
               <Link href="#workspace" className="x-link t-button-sm" data-magnetic>

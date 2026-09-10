@@ -1,6 +1,6 @@
 # Product Marketing Context
 
-*Last updated: 2026-09-10. Working context from the English redesign, product-source inspection and the owner's answers. Current refinement branch: `fix/repeated-anchor-navigation`.*
+*Last updated: 2026-09-10. Working context from the English redesign, product-source inspection and the owner's answers. Current refinement branch: `fix/consumer-surface-and-dome`.*
 
 ## Evidence and current scope
 
@@ -9,7 +9,9 @@
 - **Owner-confirmed:** public website content is English-only. UK/EU cities are an initial research priority, not a permanent geographic limit.
 - **Owner-requested (2026-09-10):** clicking a selected section link must scroll back to its target after manual scrolling. Switching between the consumer and practice landing pages must open the destination at the top; shared pages retain their topic and audience context.
 - **Owner-requested (2026-09-10):** the practice footer should contain relevant, nonduplicated destinations. Its groups are For practices (workspace, walkthrough, practice listing), Resources (sharing, guides, support), Company (about, blog, clinic discovery), and Legal.
-- **Website-observed:** the consumer iOS app is promoted through App Store links. Provider Workspace is presented as early access. The redesign includes a clustered map, searchable directory, source-backed profiles and role-specific listing requests, initially nine locations across five countries. The production provider mapping table is empty pending confirmation.
+- **Owner-requested (2026-09-10):** the consumer closing and footer should follow the light page surface. Restore the scroll-driven particle dome with a continuous walkthrough-to-closing transition, and give the practice landing page the same effect structure in its dark palette. Restore “Find providers” in the primary desktop and mobile menus for both audiences.
+- **Owner-requested (2026-09-10):** restore the existing “Book a Demo” copy and form integration from `feat/audience-consistency` (`36b6360`), including header, hero, closing form and email handoff. Requests lead to arranging a demo time; they do not imply a confirmed appointment.
+- **Website-observed:** the consumer iOS app is promoted through App Store links. Provider Workspace is presented through a demo-request journey. The redesign includes a clustered map, searchable directory, source-backed profiles and role-specific listing requests, initially nine locations across five countries. The production provider mapping table is empty pending confirmation.
 - **Source-described:** feature descriptions and release articles explain health records, wearable data, logs, chat, reports, workouts, nutrition and mindfulness. These are not independent runtime verification of every capability.
 - **Pending confirmation:** exact free/paid entitlements, regional availability, professional pricing, clinic inventory, retention/revocation scope and substantiation of quantitative outcome claims.
 
@@ -19,7 +21,7 @@ Use this distinction in future copy. The sources are the current components and 
 
 **One-liner:** xHeal brings health records, wearable trends and everyday notes into one understandable health picture that people can use between appointments and share with connected clinics.
 
-**What it does:** The consumer app connects information people choose to add, helps them explore patterns, and prepares health context for care conversations. Members can already share their picture with clinics through a consent-based flow. Provider Workspace is marketed separately in early access; the discovery map links to the existing sharing flow when a production recipient mapping is confirmed.
+**What it does:** The consumer app connects information people choose to add, helps them explore patterns, and prepares health context for care conversations. Members can already share their picture with clinics through a consent-based flow. Provider Workspace is marketed separately through a demo; the discovery map links to the existing sharing flow when a production recipient mapping is confirmed.
 
 **Product category:** Personal health intelligence / health-record and symptom-tracking companion. “Digital Twin” is xHeal's explanation of the connected health picture, not a familiar search category to assume visitors understand.
 
@@ -144,7 +146,7 @@ These are observed page claims, not independent verification of every listing. �
 |---|---|
 | Digital Twin | xHeal's connected representation of the information a member chooses to add; explain its actual limits. |
 | Health picture | Plain-language description of useful connected member context; exact scope depends on the sharing flow. |
-| Provider Workspace | Professional web experience currently marketed as early access. |
+| Provider Workspace | Professional web experience with a “Book a Demo” next step. |
 | Listed | Eligible public listing, with sources and review date; not an xHeal partnership or clinical endorsement. |
 | Profile confirmed | Provider identity/profile ownership has been checked. |
 | xHeal-connected | A specific eligible recipient is operationally linked to xHeal's sharing flow. |
@@ -194,7 +196,7 @@ requires a confirmed reviewer, date and scope; a legacy name alone is not shown.
 
 **Conversion actions:**
 - Consumer pages: App Store visit → install → first useful product action.
-- Professional pages: request received → qualified conversation → workspace activation and actual use.
+- Professional pages: demo request received → demo arranged → workspace activation and actual use.
 - Map: relevant profile found → useful next action (site/directions/contact or sharing).
 - Connected profile: consent grant → recipient access/review, where observable in the existing system.
 

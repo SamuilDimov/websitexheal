@@ -15,7 +15,7 @@ for (const mobile of [false, true]) {
       await page.goto(path);
       await page.evaluate(() => document.fonts.ready);
       const sections = path === "/professionals"
-        ? ["workspace", "how-it-works", "early-access"]
+        ? ["workspace", "how-it-works", "book-demo"]
         : ["features", "how-it-works"];
 
       for (const id of sections) {
@@ -37,7 +37,7 @@ for (const mobile of [false, true]) {
             window.scrollTo({ top: scrollY + element.getBoundingClientRect().top + distance, behavior: "instant" });
           }, offset);
           await expect.poll(targetTop).not.toBe(88);
-          if (id !== "early-access") await expect(link).toHaveAttribute("aria-current", "location");
+          if (id !== "book-demo") await expect(link).toHaveAttribute("aria-current", "location");
 
           await openMenu();
           if (offset > 0) await link.click();

@@ -22,7 +22,7 @@ import { PROFESSIONAL_PATH } from "@/lib/audience";
  * The capsule is audience-aware. `/professionals` is the same company seen
  * from the buying side, so the switch, the links and the call to action all
  * change with it: the consumer view asks for a download, the professional
- * view asks for early access. Shared topics keep that audience in the URL.
+ * view asks for a demo. Shared topics keep that audience in the URL.
  */
 export default function Navbar() {
   const t = useTranslations("Navbar");
@@ -40,6 +40,7 @@ export default function Navbar() {
   const links = [
     { href: isPro ? `${PROFESSIONAL_PATH}#workspace` : "/#features", label: isPro ? tPro("workspace") : t("features") },
     { href: `${homeHref}#how-it-works`, label: t("howItWorks") },
+    { href: "/clinics", label: t("findProviders") },
   ];
   const isCurrent = (href: string) => href.includes("#")
     ? href === `${pathname}${hash === "#shared-context" ? "#how-it-works" : hash}`
@@ -96,7 +97,12 @@ export default function Navbar() {
     background.forEach(({ element }) => { element.inert = true; });
     const button = menuButtonRef.current;
     const frame = requestAnimationFrame(() => {
-      menuRef.current?.querySelector<HTMLElement>("a")?.focus();
+      const menu = menuRef.current;
+      // Opening focus must not override a link already chosen by the user
+      // before this frame, or Enter can activate the audience switch instead.
+      if (menu && !menu.contains(document.activeElement)) {
+        menu.querySelector<HTMLElement>("a")?.focus({ preventScroll: true });
+      }
     });
     const desktop = window.matchMedia("(min-width: 1200px)");
     const closeOnDesktop = () => { if (desktop.matches) setIsOpen(false); };
@@ -106,7 +112,7 @@ export default function Navbar() {
       desktop.removeEventListener("change", closeOnDesktop);
       document.body.style.overflow = overflow;
       background.forEach(({ element, inert }) => { element.inert = inert; });
-      button?.focus();
+      button?.focus({ preventScroll: true });
     };
   }, [isOpen]);
 
@@ -156,7 +162,7 @@ export default function Navbar() {
             <div className="ml-auto flex items-center gap-1.5 min-[1200px]:ml-1">
               {isPro ? (
                 <Link
-                  href={`${PROFESSIONAL_PATH}#early-access`}
+                  href={`${PROFESSIONAL_PATH}#book-demo`}
                   onClick={() => setIsOpen(false)}
                   className="nav-capsule__cta"
                 >
@@ -226,7 +232,7 @@ export default function Navbar() {
           <div className="nav-sheet__footer">
             {isPro ? (
               <Link
-                href={`${PROFESSIONAL_PATH}#early-access`}
+                href={`${PROFESSIONAL_PATH}#book-demo`}
                 onClick={() => setIsOpen(false)}
                 className="nav-sheet__cta"
                 tabIndex={isOpen ? 0 : -1}

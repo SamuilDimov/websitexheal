@@ -9,7 +9,8 @@ const MODEL_LICENCE = "https://creativecommons.org/licenses/by/4.0/";
 
 export default function ProClosing() {
   const t = useTranslations("Pro");
-  return <section id="early-access" aria-labelledby="pro-closing-heading" className="scroll-mt-[88px] bg-xbg-2">
+  return <section id="book-demo" data-dome-section="closing" aria-labelledby="pro-closing-heading" className="relative scroll-mt-[88px]">
+    <span id="early-access" aria-hidden="true" className="absolute top-0 scroll-mt-[88px]" />
     <div className="x-container x-section grid gap-12 md:grid-cols-12 md:gap-10">
       <div className="md:col-span-6">
         <p className="t-eyebrow text-xtertiary">{t("closingEyebrow")}</p>

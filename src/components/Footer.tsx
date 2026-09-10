@@ -13,20 +13,22 @@ import { featureMeta } from "@/data/cross-links";
 /**
  * Closing chapter and footer (redesign phase 2).
  *
- * The page ends on the download, not on a form. A dark closing section carries
+ * The page ends on the download, not on a form. The closing section carries
  * the App Store call to action with a QR code for desktop visitors, then the
  * footer holds the sitemap, a newsletter signup, socials, the compliance
  * disclaimer and the wordmark.
  *
- * The professional homepage has its own early-access form. Shared pages in
+ * The professional homepage has its own demo form. Shared pages in
  * that view end with a link back to it and retain the practice sitemap.
+ * The entire ending follows the audience's light or dark surface.
  */
 export default function Footer() {
   const { pathname, isPro } = useAudience();
   const hasFeatureClosing = Object.hasOwn(featureMeta, pathname.replace(/^\//, "").replace(/\/$/, ""));
+  const surface = isPro ? "dark" : "light";
 
   return (
-    <div data-surface="dark" data-nav-surface="dark" data-marketing-surface="footer" className="relative z-[1] bg-xbg text-xprimary">
+    <div data-surface={surface} data-nav-surface={surface} data-marketing-surface="footer" className="relative z-[1] bg-xbg text-xprimary">
       {isPro
         ? !isProfessionalPath(pathname) && <PracticeClosing />
         : !pathname.startsWith("/clinics") && !hasFeatureClosing && <ClosingSection />}
@@ -40,12 +42,12 @@ function PracticeClosing() {
     <section aria-labelledby="practice-next-heading" className="x-container x-section">
       <div className="grid gap-8 md:grid-cols-[3fr_2fr] md:items-end md:gap-16">
         <div className="flex flex-col gap-5">
-          <p className="t-eyebrow text-xtertiary">For practices · Early access</p>
-          <h2 id="practice-next-heading" className="t-display2 max-w-[20ch]">Bring the context into your practice.</h2>
-          <p className="t-lead text-xsecondary max-w-[48ch]">Explore how client-shared records, trends and notes could fit your appointment workflow.</p>
+          <p className="t-eyebrow text-xtertiary">For practices · Provider Workspace</p>
+          <h2 id="practice-next-heading" className="t-display2 max-w-[20ch]">Bring your practice into one workspace.</h2>
+          <p className="t-lead text-xsecondary max-w-[48ch]">Use Provider Workspace to manage services, bookings and documents, and review the health information clients choose to share.</p>
         </div>
         <div className="flex flex-col items-start gap-5 md:pb-1">
-          <Link href={`${PROFESSIONAL_PATH}#early-access`} className="x-btn x-btn--primary">Request early access →</Link>
+          <Link href={`${PROFESSIONAL_PATH}#book-demo`} className="x-btn x-btn--primary">Book a Demo →</Link>
           <Link href={`${PROFESSIONAL_PATH}#how-it-works`} className="x-link">See how it works →</Link>
         </div>
       </div>
@@ -57,7 +59,7 @@ function ClosingSection() {
   const t = useTranslations("Closing");
 
   return (
-    <section aria-labelledby="closing-heading" className="relative overflow-hidden">
+    <section data-dome-section="closing" aria-labelledby="closing-heading" className="relative overflow-hidden">
       <div className="x-container x-section">
         <div className="grid items-center gap-12 md:grid-cols-[7fr_5fr] md:gap-16">
           <div className="flex flex-col items-start gap-6">

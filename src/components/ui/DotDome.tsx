@@ -3,19 +3,18 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Page background: a sphere of short indigo dashes laid out on latitude
- * rings, drawn on a fixed layer behind the homepage. Scroll drives it: a set
+ * Page background: a sphere of short blue dashes laid out on latitude
+ * rings, drawn on a fixed layer behind both landing pages. Scroll drives it: a set
  * of keyframes moves the sphere's centre, radius, tilt and surface, and a
  * separate envelope (see `WINDOWS`) decides where on the page it is visible
- * at all — one stretch at the end, Proof through the FAQ. It also idles round
- * its vertical axis and turns with the scroll.
+ * at all — the walkthrough through the closing. It also idles round its
+ * vertical axis and turns with the scroll.
  *
  * Reference: the Three.js particle dome on tranquil-495tmg.peachworlds.com
- * (black ground, additive cyan glow). This is the light-ground reading of the
- * same idea: one brand colour, opacity by depth instead of bloom, no library.
- * It is a 2D canvas with a hand-rolled perspective projection; ~3k dashes
- * per frame is cheap, and the dependency-free route keeps `three` (≈150 KB
- * gzipped) out of the bundle for a decoration.
+ * (black ground, additive cyan glow). Indigo on light and ice blue on dark
+ * share the same choreography, with depth opacity rather than bloom.
+ * It is a 2D canvas with a hand-rolled perspective projection, keeping the
+ * decoration independent of the optional Three.js device renderer.
  *
  * - Front-facing dashes are darker, back-facing ones fade to nothing, which
  *   is what reads as volume without any glow.
@@ -66,37 +65,23 @@ type Key = {
 };
 
 const KEYS: readonly Key[] = [
-  // Above the window, so never drawn. They still matter: the lattice grows
-  // out of the pose it is holding when Proof arrives, so the last of these is
-  // the shape it opens from.
-  { sel: "#hero", p: 0.5, cx: 0.5, cy: 1.06, r: [0.66, 0.56], tilt: 0, shape: "sphere", band: [0, 1], gain: 1 },
-  { sel: '[aria-labelledby="problem-heading"]', p: 0.5, cx: 0.5, cy: 0.6, r: [0.5, 0.36], tilt: 0.15, shape: "needle", band: [-1, 1], gain: 1.3 },
-  { sel: "#how-it-works", p: 0.5, cx: 0.38, cy: 0.55, r: [0.6, 0.42], tilt: 0.25, shape: "funnel", band: [-1, 1], gain: 1.05 },
-  { sel: '[aria-labelledby="signals-heading"]', p: 0.5, cx: 0.5, cy: 0.62, r: [0.55, 0.45], tilt: 1.15, shape: "lens", band: [-1, 1], gain: 1.1 },
-  { sel: "#features", p: 0.5, cx: 0.15, cy: 0.85, r: [0.62, 0.46], tilt: 0.7, shape: "sphere", band: [-1, 1], gain: 0.85 },
-  { sel: "#digital-twin", p: 0.5, cx: 0.5, cy: 0.5, r: [0.3, 0.2], tilt: 0.5, shape: "needle", band: [-1, 1], gain: 0.6 },
-
-  // The visible run: five poses across Proof and the FAQ, so the shape is
-  // still travelling when the closing arrives. It rises as a funnel from the
-  // bottom edge, opens into a bowl hanging from the top, swings down into a
-  // globe, flattens into a lens behind the questions, then tips into a ring
-  // and drifts off to the left as the page ends.
-  { sel: '[aria-labelledby="proof-heading"]', p: 0.2, cx: 0.58, cy: 1.05, r: [0.55, 0.4], tilt: 0.1, shape: "funnel", band: [-1, 1], gain: 0.8 },
-  { sel: '[aria-labelledby="proof-heading"]', p: 0.45, cx: 0.5, cy: -0.08, r: [0.62, 0.52], tilt: 0, shape: "sphere", band: [-1, 0], gain: 0.95 },
-  { sel: '[aria-labelledby="proof-heading"]', p: 0.78, cx: 0.44, cy: 0.34, r: [0.66, 0.5], tilt: 0.55, shape: "sphere", band: [-1, 1], gain: 1 },
-  { sel: "#faq", p: 0.45, cx: 0.5, cy: 0.52, r: [0.6, 0.46], tilt: 1.15, shape: "lens", band: [-1, 1], gain: 1.05 },
-  { sel: "#faq", p: 0.9, cx: 0.3, cy: 0.72, r: [0.54, 0.44], tilt: 0.85, shape: "ring", band: [-1, 1], gain: 1 },
+  // The original funnel → bowl → globe → lens → ring choreography now runs
+  // alongside the walkthrough and closing on either landing page.
+  { sel: "#how-it-works", p: 0, cx: 0.5, cy: 0.5, r: [0.3, 0.2], tilt: 0.5, shape: "needle", band: [-1, 1], gain: 0.6 },
+  { sel: "#how-it-works", p: 0.16, cx: 0.58, cy: 1.05, r: [0.55, 0.4], tilt: 0.1, shape: "funnel", band: [-1, 1], gain: 0.8 },
+  { sel: "#how-it-works", p: 0.4, cx: 0.5, cy: -0.08, r: [0.62, 0.52], tilt: 0, shape: "sphere", band: [-1, 0], gain: 0.95 },
+  { sel: "#how-it-works", p: 0.7, cx: 0.44, cy: 0.34, r: [0.66, 0.5], tilt: 0.55, shape: "sphere", band: [-1, 1], gain: 1 },
+  { sel: '[data-dome-section="closing"]', p: 0.55, cx: 0.5, cy: 0.52, r: [0.6, 0.46], tilt: 1.15, shape: "lens", band: [-1, 1], gain: 1.05 },
+  { sel: '[data-dome-section="closing"]', p: 0.94, cx: 0.3, cy: 0.72, r: [0.54, 0.44], tilt: 0.85, shape: "ring", band: [-1, 1], gain: 1 },
 ];
 
 /**
- * Where the lattice is allowed to show: one stretch at the end of the page,
- * Proof through the FAQ, the last thing before the dark close. Everything
- * above it — hero, Problem, How it works, Signals, Features, Digital Twin —
- * is plain light ground with nothing drawn. Ranges are read from the live
- * layout (`from` element's top to `to` element's bottom).
+ * The walkthrough and closing own one continuous window. Live bounds follow
+ * both the pinned desktop phone and the taller mobile steps.
+ * The hero and feature cards keep their own opaque backgrounds.
  */
 const WINDOWS: readonly { from: string; to: string }[] = [
-  { from: '[aria-labelledby="proof-heading"]', to: "#faq" },
+  { from: "#how-it-works", to: '[data-dome-section="closing"]' },
 ];
 
 type Pose = {
@@ -144,9 +129,8 @@ const smooth = (u: number) => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
  * Overall opacity from the windows, tied to how much of the screen the range
  * owns rather than to a scroll fraction: it rises as the range's top travels
  * from the bottom of the viewport to the top, and falls again over the last
- * viewport before its end. So the lattice is invisible while Features still
- * holds the screen, is at full strength once Proof fills it, and is gone by
- * the time the closing has risen into place.
+ * viewport before its end. The lattice rises with the walkthrough and fades
+ * as the closing gives way to the footer menus.
  */
 function envelopeAt(ranges: [number, number][], scrollY: number, vh: number): number {
   const fade = Math.max(1, vh * 0.9);
@@ -197,7 +181,7 @@ function poseAt(stops: { key: Key; y: number }[], scrollY: number, width: number
   };
 }
 
-export default function DotDome({ className = "" }: { className?: string }) {
+export default function DotDome({ className = "", surface = "light" }: { className?: string; surface?: "light" | "dark" }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -206,8 +190,8 @@ export default function DotDome({ className = "" }: { className?: string }) {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const BRAND = "71, 100, 255";
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const brand = surface === "dark" ? "105, 164, 255" : "71, 100, 255";
 
     let width = 0;
     let height = 0;
@@ -217,14 +201,12 @@ export default function DotDome({ className = "" }: { className?: string }) {
     const empty = new Float32Array(0);
     const shapes: Record<Shape, Float32Array> = { sphere: empty, needle: empty, funnel: empty, lens: empty, ring: empty };
     let count3 = 0;
-    let visible = true;
     let raf = 0;
     let last = 0;
     let angle = 0;
     let scrollY = window.scrollY;
     let stops: { key: Key; y: number }[] = [];
     let ranges: [number, number][] = [];
-    let dirty = true;
     const measure = () => {
       stops = keyStops();
       ranges = windowRanges();
@@ -292,8 +274,7 @@ export default function DotDome({ className = "" }: { className?: string }) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, width, height);
 
-      // Outside the two windows there is nothing to draw; a cleared canvas
-      // costs a fill and skips the ~3k projections.
+      // Outside the visible window, clear the canvas and skip projection.
       const env = envelopeAt(ranges, scrollY, height);
       if (env <= 0.004) return;
 
@@ -317,6 +298,16 @@ export default function DotDome({ className = "" }: { className?: string }) {
       const sinA = Math.sin(theta);
       const cosT = Math.cos(pose.tilt);
       const sinT = Math.sin(pose.tilt);
+      // Feather the document-space start/end rather than hiding the canvas
+      // under an opaque section. The walkthrough/closing seam has no mask.
+      const feather = Math.max(160, height * 0.4);
+      const rowOpacity = new Float32Array(height);
+      for (let y = 0; y < height; y++) {
+        const documentY = scrollY + y;
+        for (const [start, end] of ranges) {
+          rowOpacity[y] = Math.max(rowOpacity[y], smooth((documentY - start) / feather) * smooth((end - documentY) / feather));
+        }
+      }
 
       // Alpha buckets so each stroke style is set once per frame. Twenty-eight
       // steps put the banding below what the eye picks up on a full-height
@@ -354,7 +345,7 @@ export default function DotDome({ className = "" }: { className?: string }) {
         // Weight toward the lower part of the sphere: quieter at the top,
         // full at the base, the way the reference dome brightens downward.
         const drop = Math.min(1, Math.max(0, (sy - (cy - radius)) / (2 * radius)));
-        a *= (0.4 + 0.6 * drop * drop) * pose.gain * env;
+        a *= (0.4 + 0.6 * drop * drop) * pose.gain * env * rowOpacity[Math.max(0, Math.min(height - 1, Math.round(sy)))];
         if (a < 0.01) continue;
 
         // Dash along the meridian: the screen direction toward the pole.
@@ -375,13 +366,13 @@ export default function DotDome({ className = "" }: { className?: string }) {
       ctx.lineWidth = 1.15;
       for (let b = 0; b < buckets; b++) {
         const alpha = ((b + 0.5) / buckets) / 1.6;
-        ctx.strokeStyle = `rgba(${BRAND}, ${alpha.toFixed(3)})`;
+        ctx.strokeStyle = `rgba(${brand}, ${alpha.toFixed(3)})`;
         ctx.stroke(paths[b]);
       }
     };
 
     const tick = (now: number) => {
-      if (!visible || document.hidden) {
+      if (document.hidden || motion.matches || envelopeAt(ranges, scrollY, height) <= 0.004) {
         raf = 0;
         return;
       }
@@ -390,17 +381,17 @@ export default function DotDome({ className = "" }: { className?: string }) {
       // Idle: one revolution in roughly two minutes.
       angle += dt * 0.05;
       draw();
-      dirty = false;
       raf = requestAnimationFrame(tick);
     };
 
     const start = () => {
-      if (reduced) {
-        // No idle spin, but the lattice still follows the scroll position.
-        if (dirty) {
-          draw();
-          dirty = false;
-        }
+      // The canvas is fixed, so its own intersection never tells us whether
+      // the walkthrough is visible. Use the actual animation window instead.
+      if (document.hidden || motion.matches || envelopeAt(ranges, scrollY, height) <= 0.004) {
+        if (raf) cancelAnimationFrame(raf);
+        raf = 0;
+        // Reduced motion gets a still pose at the current scroll position.
+        if (!document.hidden) draw();
         return;
       }
       if (!raf) {
@@ -409,49 +400,38 @@ export default function DotDome({ className = "" }: { className?: string }) {
       }
     };
 
-    build();
-    measure();
-    start();
-
-    const ro = new ResizeObserver(() => {
+    const resize = () => {
       build();
       measure();
-      draw();
-    });
-    ro.observe(canvas);
-
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        visible = entry.isIntersecting;
-        if (visible) start();
-      },
-      { threshold: 0 },
-    );
-    io.observe(canvas);
-
-    const onVisibility = () => {
-      if (!document.hidden) start();
+      start();
     };
-    document.addEventListener("visibilitychange", onVisibility);
+    resize();
+
+    const ro = new ResizeObserver(resize);
+    ro.observe(canvas);
+    const home = canvas.closest(".landing-dome");
+    if (home) ro.observe(home);
+
+    document.addEventListener("visibilitychange", start);
+    motion.addEventListener("change", start);
 
     const onScroll = () => {
       scrollY = window.scrollY;
       measure();
-      dirty = true;
-      if (reduced && visible) start();
+      start();
     };
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("load", measure);
+    window.addEventListener("load", resize);
 
     return () => {
       ro.disconnect();
-      io.disconnect();
-      document.removeEventListener("visibilitychange", onVisibility);
+      document.removeEventListener("visibilitychange", start);
+      motion.removeEventListener("change", start);
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("load", measure);
+      window.removeEventListener("load", resize);
       if (raf) cancelAnimationFrame(raf);
     };
-  }, []);
+  }, [surface]);
 
   return <canvas ref={ref} aria-hidden="true" className={`dot-dome pointer-events-none ${className}`} />;
 }

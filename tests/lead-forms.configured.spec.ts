@@ -44,18 +44,18 @@ test("a malformed professional receipt preserves values and retry can succeed", 
     requests += 1;
     await route.fulfill({ json: requests === 1 ? {} : { inlineMessage: "Accepted" } });
   });
-  await page.goto("/professionals#early-access");
-  const form = page.getByRole("form", { name: "Request early access" });
+  await page.goto("/professionals#book-demo");
+  const form = page.getByRole("form", { name: "Book a Demo" });
   await form.getByLabel("Work email", { exact: true }).fill("test@example.com");
   await form.getByLabel("Practice or business name").fill("Test Practice");
   await form.getByRole("checkbox").check();
-  await form.getByRole("button", { name: "Request early access" }).click();
+  await form.getByRole("button", { name: "Book a Demo" }).click();
   await expect(form.getByRole("alert")).toContainText("We couldn’t confirm receipt");
   await expect(form.getByLabel("Work email", { exact: true })).toHaveValue("test@example.com");
   await expect(form.getByLabel("Practice or business name")).toHaveValue("Test Practice");
   expect(await page.evaluate(() => (window as unknown as { marketingEvents: unknown[] }).marketingEvents)).toEqual([]);
-  await form.getByRole("button", { name: "Request early access" }).click();
-  await expect(page.getByText("Your early-access request was received.", { exact: true })).toBeVisible();
+  await form.getByRole("button", { name: "Book a Demo" }).click();
+  await expect(page.getByText("Your demo request was received. We'll contact you to arrange a time.", { exact: true })).toBeVisible();
   expect(requests).toBe(2);
 });
 

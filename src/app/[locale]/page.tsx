@@ -45,7 +45,7 @@ export default async function Home({
   return (
     <>
       <JsonLd data={jsonLd} />
-      <div className="home-dome relative isolate">
+      <div className="relative">
         <ClientMessagesProvider
           locale={locale}
           namespaces={["HowItWorks"]}

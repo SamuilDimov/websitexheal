@@ -15,8 +15,8 @@ export default function LeadForm({ kind, listing = "", compact = false }: { kind
   const hydrated = useSyncExternalStore(subscribe, () => true, () => false);
   const configured = Boolean(leadTarget(kind));
   const id = `lead-${kind}`;
-  const submitLabel = kind === "newsletter" ? "Subscribe" : kind === "professional" ? "Request early access" : "Send listing request";
-  const emailLabel = kind === "newsletter" ? "Email subscription request" : kind === "professional" ? "Email early-access request" : "Email listing request";
+  const submitLabel = kind === "newsletter" ? "Subscribe" : kind === "professional" ? "Book a Demo" : "Send listing request";
+  const emailLabel = kind === "newsletter" ? "Email subscription request" : kind === "professional" ? "Email demo request" : "Email listing request";
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -48,7 +48,7 @@ export default function LeadForm({ kind, listing = "", compact = false }: { kind
     }
   }
 
-  if (status === "sent") return <p role="status" className="t-body2 text-xprimary">{kind === "newsletter" ? "Your subscription request was received." : kind === "professional" ? "Your early-access request was received." : "Your listing request was received."}</p>;
+  if (status === "sent") return <p role="status" className="t-body2 text-xprimary">{kind === "newsletter" ? "Your subscription request was received." : kind === "professional" ? "Your demo request was received. We'll contact you to arrange a time." : "Your listing request was received."}</p>;
 
   return <form method="post" onSubmit={submit} className="flex flex-col gap-4" aria-label={submitLabel}>
     {kind === "clinic" && <>

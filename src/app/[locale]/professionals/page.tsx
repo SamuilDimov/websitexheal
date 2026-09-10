@@ -15,10 +15,8 @@ import ProClosing from "@/components/professionals/ProClosing";
  * person keeps, this page sells the workspace a practice works in. It is one
  * page, not a section, and the switch in the nav is the seam between the two.
  *
- * `data-surface="dark"` flips the whole page onto the v2 dark token set. The
- * consumer redesign is a light site with one dark chapter; this is its
- * mirror, and it also means the Provider Workspace screenshots sit on their
- * own ground instead of floating on lavender.
+ * AudienceProvider supplies the dark surface and the shared scroll-driven
+ * dome. Both landing pages follow hero, product, walkthrough and closing.
  */
 export async function generateMetadata({
   params,
@@ -67,7 +65,7 @@ export default async function ProfessionalsPage({
   return (
     <>
       <JsonLd data={jsonLd} />
-      <div data-surface="dark" data-nav-surface="dark" className="pro-view relative isolate bg-xbg">
+      <div data-nav-surface="dark" className="pro-view relative">
         <ProHero />
         <ProStack />
         <div id="how-it-works" className="scroll-mt-[88px]">
