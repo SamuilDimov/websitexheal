@@ -9,8 +9,6 @@ import { clinicPath, clinicTypes, isConnected, type Clinic, type ClinicRegion } 
 
 export default function ClinicDirectory({ title, lead, path = "/clinics", clinics = getClinics(), country = "", city = "", connectedOnly = false }: { title: string; lead: string; path?: string; clinics?: Clinic[]; country?: string; city?: string; connectedOnly?: boolean }) {
   const services = [...new Set(getClinics().flatMap((c) => c.services))].sort();
-  const place = city || getCountries().find((entry) => entry.slug === country)?.name;
-  const reviewed = new Date(`${index.updatedAt}T12:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
   const trail = [{ name: "Home", path: "/" }, { name: "Find providers", path: "/clinics" }, ...(path !== "/clinics" ? [{ name: city || (country ? clinics[0]?.country : "Connected providers") || title, path }] : [])];
   return <>
     <JsonLd data={breadcrumbs(trail)} />
@@ -27,18 +25,8 @@ export default function ClinicDirectory({ title, lead, path = "/clinics", clinic
       <section><h2 className="t-h4">Browse by country</h2><div className="flex flex-wrap gap-x-6 gap-y-3 mt-4">{getCountries().map((c) => <Link key={c.slug} href={`/clinics/${c.slug}`} prefetch={false} className="x-link">{c.name} ({c.clinics.length})</Link>)}</div>
         {country && <div className="flex flex-wrap gap-x-6 gap-y-3 mt-4">{getCities().filter((c) => c.country === country).map((c) => <Link key={`${c.country}/${c.slug}`} href={`/clinics/${c.country}/${c.slug}`} prefetch={false} className="x-link">{c.name}</Link>)}</div>}
       </section>
-      <details className="mt-8 border-y border-xborder py-5">
-        <summary className="t-body2 cursor-pointer">About this directory</summary>
-        <div className="t-body3 text-xsecondary mt-4 max-w-[70ch] space-y-3">
-          <p>{place && <>{clinics.length} {clinics.length === 1 ? "location" : "locations"} in {place}. </>}{index.total} locations across {index.regions.length} countries in total. Coverage is growing. Sources checked {reviewed} (UTC).</p>
-          <p>Providers are listed A–Z. Listings and xHeal connections are not quality ratings.</p>
-          <p>“xHeal-connected” means you can choose to share through xHeal. Browsing shares no health data.</p>
-          <div className="flex flex-wrap gap-5"><Link href="/clinics/connected" className="x-link">About sharing →</Link><Link href="/clinics/methodology" className="x-link">How we check listings →</Link></div>
-        </div>
-      </details>
-      <div className="flex flex-wrap gap-x-8 gap-y-4 mt-6">
-        <Link href="/clinics/submit" className="x-link">Suggest a provider →</Link>
-        <Link href="/clinics/submit?role=practice" className="x-link">List your practice →</Link>
+      <div className="mt-8 border-t border-xborder pt-6">
+        <Link href="/clinics/submit" className="x-link">Add a provider →</Link>
       </div>
       {country === "united-kingdom" && !city && <section className="border-t border-xborder mt-12 pt-10 rich-text max-w-[850px]">
         <h2>Choosing a longevity service in the UK</h2>
@@ -48,7 +36,7 @@ export default function ClinicDirectory({ title, lead, path = "/clinics", clinic
         <h3>Plan the whole visit</h3>
         <p>Confirm the location, total price and preparation instructions directly with the provider. If you are travelling, ask how many visits are involved and how results or follow-up will be handled after you return home. Prices, opening hours and appointment availability are not verified by this directory.</p>
         <h3>Help extend the UK coverage</h3>
-        <p>Know a provider outside London? <Link href="/clinics/submit">Suggest a location with its official website</Link>. Each physical location needs its own address and source review before publication. Being listed is separate from having an xHeal sharing connection.</p>
+        <p>Know a provider outside London? <Link href="/clinics/submit">Add a provider</Link> with its official website. Each physical location needs its own address and source review before publication. Being listed is separate from having an xHeal sharing connection.</p>
       </section>}
       {city === "London" && <section className="border-t border-xborder mt-12 pt-10 rich-text">
         <h2>London: compare the service before choosing the setting</h2>

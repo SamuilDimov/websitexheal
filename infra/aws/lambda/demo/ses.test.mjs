@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createSesSubmit } from "./ses.mjs";
+import { providerEmail } from "./index.mjs";
 
 const details = { practice: "Test Practice", email: "practice@example.com", message: "Show us sharing.\nWe have two locations." };
 function memoryLedger() {
@@ -30,6 +31,24 @@ test("SES sends the complete request to support and stores the confirmed message
   assert.ok(payload.Content.Simple.Body.Text.Data.includes(details.message));
   assert.equal([...ledger.records.values()][0].messageId, "ses-123");
   assert.ok(!JSON.stringify([...ledger.records]).includes(details.email));
+});
+
+test("provider requests use their own email template and do not collide with demo acceptance", async () => {
+  const ledger = memoryLedger();
+  const sent = [];
+  const client = { send: async command => { sent.push(command.input); return { MessageId: `ses-${sent.length}` }; } };
+  await createSesSubmit({ ledger, client })(details);
+  const submit = createSesSubmit({ ledger, client, formatEmail: providerEmail });
+  const provider = { company: details.practice, email: details.email, website: "https://practice.example.com/", message: details.message };
+  assert.deepEqual(await submit(provider), { alreadyAccepted: false });
+  assert.deepEqual(await submit(provider), { alreadyAccepted: true });
+  assert.equal(sent.length, 2);
+  assert.deepEqual(sent[1].Destination, { ToAddresses: ["support@xheal.ai"] });
+  assert.deepEqual(sent[1].ReplyToAddresses, [details.email]);
+  assert.equal(sent[1].Content.Simple.Subject.Data, "Provider listing request: Test Practice");
+  assert.ok(sent[1].Content.Simple.Body.Text.Data.includes(provider.website));
+  assert.ok(sent[1].Content.Simple.Body.Text.Data.includes(details.message));
+  assert.equal(ledger.records.size, 2);
 });
 
 test("accepted retries and concurrent duplicates do not send another email", async () => {

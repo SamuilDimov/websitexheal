@@ -29,7 +29,7 @@ export default function Footer() {
   return (
     <div data-surface={surface} data-nav-surface={surface} data-marketing-surface="footer" className="relative z-[1] bg-xbg text-xprimary">
       {isPro
-        ? !isProfessionalPath(pathname) && <PracticeClosing />
+        ? !isProfessionalPath(pathname) && pathname !== "/clinics/submit" && <PracticeClosing />
         : !pathname.startsWith("/clinics") && !hasFeatureClosing && <ClosingSection isHome={pathname === "/"} />}
       <SiteFooter />
     </div>
@@ -128,7 +128,7 @@ function SiteFooter() {
       links: isPro ? [
         { href: "/about", label: t("linkAbout") },
         { href: "/blog", label: t("linkBlog") },
-        { href: "/clinics/submit?role=practice", label: t("linkListPractice") },
+        { href: "/clinics/submit", label: t("linkAddProvider") },
       ] : [
         { href: PROFESSIONAL_PATH, label: tAudience("professional") },
         { href: "/about", label: t("linkAbout") },

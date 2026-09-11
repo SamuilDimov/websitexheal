@@ -20,6 +20,27 @@ test("professional requests default to the demo API while retaining explicit int
   assert.deepEqual(leadTarget("professional"), { url: "/api/demo", provider: "endpoint" });
 });
 
+test("provider requests default to direct delivery and include processing consent", async t => {
+  const keys = ["NEXT_PUBLIC_CLINIC_REQUEST_ENDPOINT", "NEXT_PUBLIC_HUBSPOT_PORTAL_ID", "NEXT_PUBLIC_HUBSPOT_CLINIC_FORM_ID"];
+  const original = keys.map(key => process.env[key]);
+  t.after(() => keys.forEach((key, index) => { if (original[index] === undefined) delete process.env[key]; else process.env[key] = original[index]; }));
+  keys.forEach(key => { delete process.env[key]; });
+  assert.deepEqual(leadTarget("clinic"), { url: "/api/provider-request", provider: "endpoint" });
+  let payload: Record<string, unknown> = {};
+  globalThis.fetch = async (_url, options) => { payload = JSON.parse(String(options?.body)); return Response.json({ accepted: true }); };
+  await submitLead("clinic", { company: "Test Provider", email: "sample@example.com", website: "https://provider.example.com/", message: "Listing: test-provider\nUpdate the address." });
+  assert.equal(payload.company, "Test Provider");
+  assert.equal(payload.website, "https://provider.example.com/");
+  assert.equal(payload.message, "Listing: test-provider\nUpdate the address.");
+  assert.equal(payload.source, "clinic");
+  assert.equal(payload.consent, true);
+  process.env.NEXT_PUBLIC_HUBSPOT_PORTAL_ID = "12345";
+  process.env.NEXT_PUBLIC_HUBSPOT_CLINIC_FORM_ID = "test-form";
+  assert.equal(leadTarget("clinic")?.provider, "hubspot");
+  process.env.NEXT_PUBLIC_CLINIC_REQUEST_ENDPOINT = "https://forms.example.com/providers";
+  assert.deepEqual(leadTarget("clinic"), { url: "https://forms.example.com/providers", provider: "endpoint" });
+});
+
 test("HubSpot submits consent and accepts only the documented receipt", async () => {
   let payload: Record<string, unknown> = {};
   globalThis.fetch = async (_url, options) => { payload = JSON.parse(String(options?.body)); return Response.json({ inlineMessage: "Thank you" }); };

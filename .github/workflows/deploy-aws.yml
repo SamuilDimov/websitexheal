@@ -98,7 +98,7 @@ jobs:
       - name: Deploy newsletter Lambda and verify API before website upload
         run: node scripts/deploy-newsletter.mjs
 
-      - name: Deploy demo email Lambda and verify API before website upload
+      - name: Deploy demo and provider email Lambda and verify APIs before website upload
         run: node scripts/deploy-demo.mjs
 
       - name: Deploy preorder Lambda

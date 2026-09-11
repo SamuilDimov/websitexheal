@@ -24,6 +24,7 @@ const stage = aws(["apigatewayv2", "get-stage", "--api-id", "7lykqeemra", "--sta
 aws(["apigatewayv2", "update-stage", "--api-id", "7lykqeemra", "--stage-name", "$default", "--route-settings", JSON.stringify({
   ...stage.RouteSettings,
   "POST /api/demo": { ThrottlingRateLimit: 2, ThrottlingBurstLimit: 5, DetailedMetricsEnabled: false },
+  "POST /api/provider-request": { ThrottlingRateLimit: 2, ThrottlingBurstLimit: 5, DetailedMetricsEnabled: false },
 })]);
 execFileSync("aws", ["iam", "put-role-policy", "--profile", profile, "--region", region,
   "--role-name", "xheal-website-github-deploy", "--policy-name", "DemoLambdaRelease", "--policy-document", JSON.stringify({

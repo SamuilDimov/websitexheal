@@ -1,5 +1,5 @@
 AWSTemplateFormatVersion: "2010-09-09"
-Description: xHeal demo requests to support via the existing CloudFront API origin
+Description: xHeal demo and provider requests to support via the existing CloudFront API origin
 Parameters:
   ApiId:
     Type: String
@@ -119,6 +119,19 @@ Resources:
     Properties:
       ApiId: !Ref ApiId
       RouteKey: POST /api/demo
+      Target: !Sub integrations/${Integration}
+  ProviderInvokePermission:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref Live
+      Action: lambda:InvokeFunction
+      Principal: apigateway.amazonaws.com
+      SourceArn: !Sub "arn:${AWS::Partition}:execute-api:${AWS::Region}:${AWS::AccountId}:${ApiId}/*/POST/api/provider-request"
+  ProviderRoute:
+    Type: AWS::ApiGatewayV2::Route
+    Properties:
+      ApiId: !Ref ApiId
+      RouteKey: POST /api/provider-request
       Target: !Sub integrations/${Integration}
 Outputs:
   LambdaAlias:

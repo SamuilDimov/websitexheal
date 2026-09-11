@@ -2,14 +2,14 @@ import { createHash, randomUUID } from "node:crypto";
 import { SESv2Client, SendEmailCommand } from "@aws-sdk/client-sesv2";
 import { demoEmail } from "./index.mjs";
 
-export function createSesSubmit({ ledger, client = new SESv2Client({ maxAttempts: 1 }) } = {}) {
+export function createSesSubmit({ ledger, client = new SESv2Client({ maxAttempts: 1 }), formatEmail = demoEmail } = {}) {
   return async details => {
-    const email = demoEmail(details);
+    const email = formatEmail(details);
     const key = createHash("sha256").update(JSON.stringify(email)).digest("hex");
     const owner = randomUUID();
     const status = await ledger.claim(key, owner);
     if (status === "ACCEPTED") return { alreadyAccepted: true };
-    if (status !== "CLAIMED") throw new Error("Demo request is already being processed");
+    if (status !== "CLAIMED") throw new Error("Email request is already being processed");
     let receipt;
     try {
       receipt = await client.send(new SendEmailCommand({

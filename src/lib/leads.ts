@@ -11,7 +11,8 @@ export function leadTarget(kind: LeadKind): LeadTarget | null {
   const form = kind === "newsletter" ? process.env.NEXT_PUBLIC_HUBSPOT_NEWSLETTER_FORM_ID
     : kind === "professional" ? process.env.NEXT_PUBLIC_HUBSPOT_PROFESSIONAL_FORM_ID
     : process.env.NEXT_PUBLIC_HUBSPOT_CLINIC_FORM_ID;
-  if (!portal || !form) return kind === "professional" ? { url: "/api/demo", provider: "endpoint" } : null;
+  if (!portal || !form) return kind === "professional" ? { url: "/api/demo", provider: "endpoint" }
+    : kind === "clinic" ? { url: "/api/provider-request", provider: "endpoint" } : null;
   return {
     url: `https://api.hsforms.com/submissions/v3/integration/submit/${encodeURIComponent(portal)}/${encodeURIComponent(form)}`,
     provider: "hubspot",
@@ -20,8 +21,8 @@ export function leadTarget(kind: LeadKind): LeadTarget | null {
 }
 
 export function leadEmail(kind: LeadKind, details: LeadDetails) {
-  const subject = { newsletter: "Subscribe to the xHeal newsletter", professional: "Book a Provider Workspace demo", clinic: "Clinic listing request" }[kind];
-  const body = [`Email: ${details.email}`, details.company && `Practice: ${details.company}`, details.website && `Website: ${details.website}`, details.message,
+  const subject = { newsletter: "Subscribe to the xHeal newsletter", professional: "Book a Provider Workspace demo", clinic: "Provider listing request" }[kind];
+  const body = [`Email: ${details.email}`, details.company && `${kind === "clinic" ? "Provider" : "Practice"}: ${details.company}`, details.website && `Website: ${details.website}`, details.message,
     kind === "newsletter" && "I would like to receive the xHeal newsletter. I can unsubscribe at any time."].filter(Boolean).join("\n");
   return `mailto:support@xheal.ai?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
@@ -36,7 +37,7 @@ export async function submitLead(kind: LeadKind, details: LeadDetails, target = 
     legalConsentOptions: { consent: { consentToProcess: true, text: consent,
       ...(target.subscriptionTypeId ? { communications: [{ value: true, subscriptionTypeId: target.subscriptionTypeId, text: "I agree to receive the xHeal newsletter. I can unsubscribe at any time." }] } : {}),
     } },
-  } : { ...details, source: kind === "professional" ? "professionals" : kind, ...(kind === "professional" ? { practice: details.company, consent: true } : {}) };
+  } : { ...details, source: kind === "professional" ? "professionals" : kind, ...(kind === "professional" ? { practice: details.company, consent: true } : kind === "clinic" ? { consent: true } : {}) };
   const controller = new AbortController();
   const timer = window.setTimeout(() => controller.abort(), 15000);
   try {

@@ -40,10 +40,11 @@ test("unconnected profile has sourced contact details and preserves correction i
   await expect(page.getByRole("heading", { name: "Contact this provider directly." })).toBeVisible();
   await expect(page.getByRole("link", { name: "Share your health picture" })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Visit provider website" })).toHaveAttribute("href", "https://holosophy.co.uk/");
-  await page.getByRole("link", { name: "Claim this profile or suggest a correction" }).click();
+  await page.getByRole("link", { name: "Update this listing" }).click();
   await expect(page).toHaveURL(/listing=holosophy-london/);
   await expect(page).toHaveURL(/audience=practices/);
-  await expect(page.getByText("About listing: holosophy-london")).toBeVisible();
+  await expect(page.getByLabel("Provider or practice name", { exact: true })).toHaveValue("Holosophy");
+  await expect(page.getByLabel("Official website", { exact: true })).toHaveValue("https://holosophy.co.uk/");
 });
 
 test("switching audiences retains clinic filters and the selected provider", async ({ page }) => {

@@ -3139,12 +3139,12 @@ blockquote {
   border-color: var(--accent);
 }
 
-.pro-demo-form .pro-field,
-.pro-demo-form .x-btn {
+:is(.pro-demo-form, .provider-request-form) .pro-field,
+:is(.pro-demo-form, .provider-request-form) .x-btn {
   min-height: 52px;
   font-size: 16px;
 }
-.pro-demo-form textarea.pro-field {
+:is(.pro-demo-form, .provider-request-form) textarea.pro-field {
   height: auto;
   min-height: 132px;
   padding-block: 14px;
@@ -3152,7 +3152,10 @@ blockquote {
   line-height: 1.5;
   resize: vertical;
 }
-.pro-demo-form .pro-field:focus-visible {
+.provider-request-form textarea.pro-field {
+  min-height: 112px;
+}
+:is(.pro-demo-form, .provider-request-form) .pro-field:focus-visible {
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
 }
 
