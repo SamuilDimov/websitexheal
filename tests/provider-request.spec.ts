@@ -9,6 +9,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("provider details send in place with consent and prevent duplicate submissions", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
   let requests = 0;
   let release: () => void = () => {};
   const pending = new Promise<void>(resolve => { release = resolve; });
@@ -38,6 +39,8 @@ test("provider details send in place with consent and prevent duplicate submissi
   await expect.poll(() => requests).toBe(1);
   release();
   await expect(page.getByRole("status")).toContainText("Your provider details were received.");
+  await expect(page.getByRole("status")).toBeInViewport({ ratio: 1 });
+  await expect(page.getByRole("status")).toBeFocused();
   await expect(page).toHaveURL("/clinics/submit");
   expect(await page.evaluate(() => (window as unknown as { marketingEvents: unknown[] }).marketingEvents)).toEqual([{ event: "lead_request_accepted", form_type: "clinic" }]);
 });

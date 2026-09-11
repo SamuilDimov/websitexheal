@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Link } from "@/i18n/navigation";
 import { leadEmail, leadTarget, submitLead, type LeadKind } from "@/lib/leads";
 import { marketingEvent } from "@/lib/marketing-events";
@@ -12,6 +12,7 @@ export default function LeadForm({ kind, listing, compact = false }: { kind: Lea
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "preview" | "draft" | "error">("idle");
   const [draft, setDraft] = useState("");
   const submitting = useRef(false);
+  const confirmation = useRef<HTMLDivElement>(null);
   const hydrated = useSyncExternalStore(subscribe, () => true, () => false);
   const configured = Boolean(leadTarget(kind));
   const isProfessional = kind === "professional";
@@ -19,6 +20,13 @@ export default function LeadForm({ kind, listing, compact = false }: { kind: Lea
   const id = `lead-${kind}`;
   const submitLabel = kind === "newsletter" ? "Subscribe" : kind === "professional" ? "Book a Demo" : "Send provider details";
   const emailLabel = kind === "newsletter" ? "Email subscription request" : submitLabel;
+
+  useEffect(() => {
+    if (status === "sent" && isClinic && confirmation.current) {
+      confirmation.current.scrollIntoView({ block: "center", behavior: "instant" });
+      confirmation.current.focus({ preventScroll: true });
+    }
+  }, [isClinic, status]);
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -56,7 +64,7 @@ export default function LeadForm({ kind, listing, compact = false }: { kind: Lea
     <p className="t-h4 text-xprimary">Your demo request was received.</p>
     <p className="t-body2 text-xsecondary">We&apos;ll contact you to arrange a time.</p>
   </div>;
-  if (status === "sent" && isClinic) return <div role="status" className="flex flex-col items-start gap-4">
+  if (status === "sent" && isClinic) return <div ref={confirmation} role="status" tabIndex={-1} className="flex scroll-mt-24 flex-col items-start gap-4 focus:outline-none">
     <p className="t-h4 text-xprimary">Your provider details were received.</p>
     <p className="t-body2 text-xsecondary">We&apos;ll review them and email you if we need anything else.</p>
     <Link href="/clinics" className="x-link">Back to providers →</Link>
