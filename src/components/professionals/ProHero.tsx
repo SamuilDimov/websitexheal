@@ -1,7 +1,38 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import DeviceCanvas from "@/components/ui/DeviceCanvas";
 import ComplianceStrip from "@/components/sections/ComplianceStrip";
+import ProHeroLaptop from "@/components/professionals/ProHeroLaptop";
+
+/** Where DeviceCanvas mounts the live model; the preloads use the same query. */
+const LIVE_MEDIA = "(min-width: 768px) and (prefers-reduced-motion: no-preference)";
+
+/**
+ * The four screens and where the pointer goes on them, as fractions of the
+ * screenshot (captured at 1440 x 931). `entry` is the sidebar item that opens
+ * the screen. In the walk, the client record is opened from the appointment's
+ * own View client link and the patient dashboard from the record's button,
+ * so `fromPrevious` clicks those instead of going back to the sidebar. `rest` is where the
+ * pointer settles to look at the screen. Recapturing the screens means
+ * re-measuring these.
+ */
+const SCREENS = [
+  { file: "analytics", key: "Analytics", entry: { x: 0.0344, y: 0.1676 }, rest: { x: 0.3083, y: 0.4556 } },
+  { file: "appointments", key: "Appointments", entry: { x: 0.0344, y: 0.2363 }, rest: { x: 0.72, y: 0.33 } },
+  {
+    file: "client-profile",
+    key: "ClientProfile",
+    entry: { x: 0.0344, y: 0.305 },
+    fromPrevious: { x: 0.7447, y: 0.1917 },
+    rest: { x: 0.5347, y: 0.4721 },
+  },
+  {
+    file: "patient-dashboard",
+    key: "PatientDashboard",
+    entry: { x: 0.0344, y: 0.305 },
+    fromPrevious: { x: 0.8569, y: 0.1378 },
+    rest: { x: 0.3069, y: 0.6678 },
+  },
+];
 
 /**
  * Professionals hero.
@@ -13,9 +44,10 @@ import ComplianceStrip from "@/components/sections/ComplianceStrip";
  *
  * The device is a laptop rather than a phone because the thing being sold is
  * a screen somebody sits in front of all day, and the screen on it is the
- * real Analytics view — everything the page claims below is visible in it. It
- * runs the same live 3D pipeline as the phone (`hero-laptop.blend.py` ->
- * `laptop.glb` -> `DeviceModel`) for one reason: a laptop's gesture is the
+ * real workspace — Analytics, Appointments, a client record and the patient
+ * dashboard take turns on it (see ProHeroLaptop). It runs the same live 3D
+ * pipeline as the phone (`laptop.glb` -> `DeviceModel`) for one reason: a
+ * laptop's gesture is the
  * lid, and a CSS bezel around a screenshot cannot open. The `open` entrance
  * brings it in nearly shut and swings the lid up as the hero settles.
  *
@@ -46,23 +78,22 @@ export default function ProHero() {
             <p className="t-lead text-xsecondary max-w-[46ch]">{t("heroLead")}</p>
           </div>
 
+          {/* The live laptop only runs where DeviceCanvas mounts it, so the
+              model and first screen are fetched early under the same query
+              and never on a phone. React hoists these into the head. */}
+          <link rel="preload" href="/models/laptop.glb" as="fetch" crossOrigin="anonymous" fetchPriority="high" media={LIVE_MEDIA} />
+          <link rel="preload" href={`/images/professionals/screen-${SCREENS[0].file}.webp`} as="image" crossOrigin="anonymous" media={LIVE_MEDIA} />
           <div className="relative flex items-center md:col-span-6 md:col-start-7 md:row-span-2 md:row-start-1">
-            <div className="pro-laptop">
-              <DeviceCanvas
-                device="laptop"
-                entrance="open"
-                screen="/images/provider-workspace.webp"
-                poster="/images/provider-workspace-laptop.webp"
-                alt={t("heroShotAlt")}
-                priority
-                aspect="1.3 / 1"
-                fill={0.79}
-                envIntensity={0.45}
-                parallax={0.03}
-                tilt={7}
-                className="w-full"
-              />
-            </div>
+            <ProHeroLaptop
+              poster="/images/professionals/laptop-poster.webp"
+              label={t("heroScreensLabel")}
+              screens={SCREENS.map(({ file, key, ...points }) => ({
+                ...points,
+                src: `/images/professionals/screen-${file}.webp`,
+                label: t(`heroScreen${key}Label`),
+                alt: t(`heroScreen${key}Alt`),
+              }))}
+            />
           </div>
 
           <div className="flex flex-col items-start gap-6 pb-2 md:col-span-6 md:col-start-1 md:row-start-2 md:self-start md:pb-16">

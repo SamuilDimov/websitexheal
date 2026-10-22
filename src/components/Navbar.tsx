@@ -4,9 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { APP_STORE_URL } from "@/lib/site";
+import { storeUrl, useAppPlatform } from "@/lib/app-platform";
 import Icon from "@/components/ui/Icon";
 import AppleLogo from "@/components/ui/AppleLogo";
+import GooglePlayLogo from "@/components/ui/GooglePlayLogo";
 import AudienceSwitch from "@/components/ui/AudienceSwitch";
 import { useAudience } from "@/components/AudienceProvider";
 import { PROFESSIONAL_PATH } from "@/lib/audience";
@@ -28,6 +29,7 @@ export default function Navbar() {
   const t = useTranslations("Navbar");
   const tPro = useTranslations("ProNavbar");
   const { pathname, hash, isPro, homeHref } = useAudience();
+  const platform = useAppPlatform();
   const surfaceKey = `${pathname}:${isPro}`;
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -171,12 +173,12 @@ export default function Navbar() {
                 </Link>
               ) : (
                 <a
-                  href={APP_STORE_URL}
+                  href={storeUrl(platform)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="nav-capsule__cta"
                 >
-                  <AppleLogo size={15} className="nav-capsule__cta-icon" />
+                  {platform === "android" ? <GooglePlayLogo size={14} className="nav-capsule__cta-icon" /> : <AppleLogo size={15} className="nav-capsule__cta-icon" />}
                   <span className="max-[359px]:sr-only">{t("getApp")}</span>
                 </a>
               )}
@@ -242,13 +244,13 @@ export default function Navbar() {
               </Link>
             ) : (
               <a
-                href={APP_STORE_URL}
+                href={storeUrl(platform)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="nav-sheet__cta"
                 tabIndex={isOpen ? 0 : -1}
               >
-                <AppleLogo size={18} />
+                {platform === "android" ? <GooglePlayLogo size={17} /> : <AppleLogo size={18} />}
                 <span>{t("getApp")}</span>
               </a>
             )}

@@ -5,9 +5,10 @@ import sharp from "sharp";
 // Static export has no image optimizer. Generate actual smaller files, not just sizes hints.
 const root = path.resolve("public");
 const portraits = ["trifon.png", "kalin.png", "kristiyan.png", "nikolay-k.png", "rayna.jpg", "nikolay-m.png"].map((file) => `images/${file}`);
+const workspace = (await readdir("public/images/professionals")).filter((file) => /\.(png|jpe?g|webp)$/.test(file)).map((file) => `images/professionals/${file}`);
 const sources = [
-  "images/closing-phone.webp", "images/provider-workspace-laptop.webp",
-  "images/screens-hero.webp", "images/provider-workspace.webp",
+  "images/closing-phone.webp", "images/screens-hero.webp",
+  ...workspace,
   ...portraits,
   ...(await readdir("public/images/blog")).filter((file) => /\.(png|jpe?g|webp)$/.test(file)).map((file) => `images/blog/${file}`),
   ...(await readdir("public/images/screenshots")).filter((file) => /\.(png|jpe?g|webp)$/.test(file)).map((file) => `images/screenshots/${file}`),
@@ -17,7 +18,15 @@ const manifest = {};
 for (const source of sources.sort()) {
   const image = sharp(path.join(root, source));
   const metadata = await image.metadata();
-  const sizes = portraits.includes(source) ? [72, 144, 384] : source === "images/closing-phone.webp" ? [256, 384, 512, 768, 1280] : [384, 768, 1280];
+  // Workspace screenshots are dense desktop UI shown wide; their text needs
+  // the larger widths on high-density screens.
+  const sizes = portraits.includes(source)
+    ? [72, 144, 384]
+    : source === "images/closing-phone.webp"
+      ? [256, 384, 512, 768, 1280]
+      : workspace.includes(source)
+        ? [640, 1280, 1920, 2560]
+        : [384, 768, 1280];
   const widths = [...new Set(sizes.map((width) => Math.min(width, metadata.width)))];
   const variants = [];
   for (const width of widths) {

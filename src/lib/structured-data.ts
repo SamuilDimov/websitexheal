@@ -1,4 +1,4 @@
-import { absoluteUrl, APP_STORE_URL } from "@/lib/site";
+import { absoluteUrl, APP_STORE_URL, PLAY_STORE_URL } from "@/lib/site";
 
 export const organizationId = absoluteUrl("/#organization");
 export const websiteId = absoluteUrl("/#website");
@@ -28,6 +28,6 @@ export function breadcrumbs(items: { name: string; path: string }[]) {
 }
 
 export const consumerAppIdentity = {
-  "@id": appId, url: absoluteUrl("/"), downloadUrl: APP_STORE_URL,
+  "@id": appId, url: absoluteUrl("/"), downloadUrl: [APP_STORE_URL, PLAY_STORE_URL],
   publisher: { "@id": organizationId }, image: absoluteUrl("/images/logo.svg"),
 };

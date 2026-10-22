@@ -5,6 +5,7 @@ export const SITE_URL = new URL("https://xheal.ai");
 export const SITE_ORIGIN = SITE_URL.origin;
 export const DEFAULT_SOCIAL_IMAGE = "/images/hero-health-data.jpg";
 export const APP_STORE_URL = "https://apps.apple.com/us/app/xheal/id6748074977";
+export const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=ai.xheal";
 
 export function absoluteUrl(path = "/") {
   return new URL(path, SITE_URL).toString();

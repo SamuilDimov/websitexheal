@@ -7,8 +7,20 @@ Imported the matched model, screen and transparent poster from
 
 - `public/models/laptop.glb`: 3,777,320 bytes, 39,510 triangles, 42 primitives,
   40 materials and 17 embedded images. No required glTF extensions.
-- `public/images/provider-workspace.webp`: 2560 × 1655, matching the panel ratio.
-- `public/images/provider-workspace-laptop.webp`: 1799 × 1384, transparent poster.
+- `public/images/professionals/screen-*.webp`: the four screens the hero cycles
+  through (Analytics, Appointments, Client record, Patient dashboard), each
+  2560 × 1655 to match the panel ratio (1.547). Capture them from Provider
+  Workspace at a 1728 × 1117 viewport with a device scale factor of 2, which is
+  the panel's native 3456 × 2234, then downscale.
+- `public/images/professionals/laptop-poster.webp`: 1608 × 1239, transparent
+  poster showing the Analytics screen. Blender and the source mesh were not
+  available for the October 2026 refresh, so it was captured from the live
+  canvas instead: the cycle paused on Analytics, every other element hidden and
+  the page background made transparent, at a device scale factor of 3. The
+  frame is the whole 1.3:1 canvas box, so it lines up with the model.
+- Responsive variants and `src/data/responsive-images.json` are regenerated with
+  `npm run images:generate`; everything in `public/images/professionals/` is
+  picked up automatically.
 - Responsive variants and `src/data/responsive-images.json` are regenerated with
   `npm run images:generate` whenever the source images change.
 

@@ -1,7 +1,6 @@
-import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { APP_STORE_URL } from "@/lib/site";
+import AppDownloadLinks from "@/components/ui/AppDownloadLinks";
 import Icon from "@/components/ui/Icon";
 import PhoneFrame from "@/components/ui/PhoneFrame";
 import ScrollReveal from "@/components/ui/ScrollReveal";
@@ -151,24 +150,16 @@ export default function FeatureBentoSection() {
 
           <li className="bento__item md:col-span-3">
             <ScrollReveal delay={8 * 60} className="h-full">
-              <a
-                href={APP_STORE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+              {/* Two stores, two links: the card is no longer one link itself. */}
+              <div
                 data-surface="dark"
                 className="bento__tile x-card flex h-full min-h-[180px] flex-col justify-between gap-6 bg-xbg p-5 text-xprimary md:p-6"
               >
                 <div className="flex flex-col gap-2">
                   <p className="t-h5 text-xprimary">{b("ctaTitle")}</p>
                 </div>
-                <Image
-                  src="/images/app-store-badge.svg"
-                  alt={t("downloadOnAppStore")}
-                  width={140}
-                  height={47}
-                  className="x-store-badge"
-                />
-              </a>
+                <AppDownloadLinks width={140} />
+              </div>
             </ScrollReveal>
           </li>
         </ul>

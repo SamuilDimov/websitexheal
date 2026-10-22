@@ -1,6 +1,5 @@
-import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { APP_STORE_URL } from "@/lib/site";
+import AppDownloadLinks from "@/components/ui/AppDownloadLinks";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import Icon from "@/components/ui/Icon";
 import PhoneFrame from "@/components/ui/PhoneFrame";
@@ -69,15 +68,7 @@ export default function AISection() {
 
         <ScrollReveal className="mt-16 flex flex-col items-start gap-4 border-t x-hairline pt-10 md:mt-20 md:flex-row md:items-center md:justify-between">
           <p className="t-body2 text-xtertiary max-w-[60ch]">{t("standards")}</p>
-          <a
-            href={APP_STORE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-magnetic
-            className="x-store-badge"
-          >
-            <Image src="/images/app-store-badge.svg" alt={t("downloadOnAppStore")} width={150} height={50} />
-          </a>
+          <AppDownloadLinks width={150} />
         </ScrollReveal>
       </div>
     </section>

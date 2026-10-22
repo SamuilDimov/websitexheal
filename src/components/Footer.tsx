@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import DeviceCanvas from "@/components/ui/DeviceCanvas";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -66,18 +65,11 @@ function ClosingSection({ isHome = false }: { isHome?: boolean }) {
               {t(isHome ? "homeHeading" : "heading")}
             </h2>
             <p className="t-lead text-xsecondary max-w-[44ch] text-balance">{t(isHome ? "homeBody" : "body")}</p>
-            <div className="mt-2 flex flex-wrap items-center gap-6">
-              <AppDownloadLinks />
-              <div className="hidden items-center gap-3 md:flex">
-                <Image
-                  src="/images/qr-code.avif"
-                  alt={t("qrAlt")}
-                  width={72}
-                  height={72}
-                  className="h-[72px] w-[72px] rounded-[12px] border x-hairline bg-white p-1.5"
-                />
-                <span className="t-data text-xtertiary max-w-[14ch]">{t("qrHint")}</span>
-              </div>
+            <div className="mt-2">
+              <AppDownloadLinks
+                width={156}
+                qr={{ appStore: t("qrAppStoreAlt"), googlePlay: t("qrGooglePlayAlt"), hint: t("qrHint") }}
+              />
             </div>
           </div>
 

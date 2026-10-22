@@ -403,39 +403,203 @@
       }
     ]
   },
-  "/images/provider-workspace-laptop.webp": {
-    "width": 1799,
-    "height": 1384,
+  "/images/professionals/book-service.webp": {
+    "width": 2560,
+    "height": 1600,
     "variants": [
       {
-        "src": "/images/optimized/provider-workspace-laptop-384.webp",
-        "width": 384
+        "src": "/images/optimized/professionals-book-service-640.webp",
+        "width": 640
       },
       {
-        "src": "/images/optimized/provider-workspace-laptop-768.webp",
-        "width": 768
-      },
-      {
-        "src": "/images/optimized/provider-workspace-laptop-1280.webp",
+        "src": "/images/optimized/professionals-book-service-1280.webp",
         "width": 1280
+      },
+      {
+        "src": "/images/optimized/professionals-book-service-1920.webp",
+        "width": 1920
+      },
+      {
+        "src": "/images/optimized/professionals-book-service-2560.webp",
+        "width": 2560
       }
     ]
   },
-  "/images/provider-workspace.webp": {
+  "/images/professionals/laptop-poster.webp": {
+    "width": 1660,
+    "height": 1280,
+    "variants": [
+      {
+        "src": "/images/optimized/professionals-laptop-poster-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/images/optimized/professionals-laptop-poster-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/images/optimized/professionals-laptop-poster-1660.webp",
+        "width": 1660
+      }
+    ]
+  },
+  "/images/professionals/screen-analytics.webp": {
     "width": 2560,
     "height": 1655,
     "variants": [
       {
-        "src": "/images/optimized/provider-workspace-384.webp",
-        "width": 384
+        "src": "/images/optimized/professionals-screen-analytics-640.webp",
+        "width": 640
       },
       {
-        "src": "/images/optimized/provider-workspace-768.webp",
-        "width": 768
-      },
-      {
-        "src": "/images/optimized/provider-workspace-1280.webp",
+        "src": "/images/optimized/professionals-screen-analytics-1280.webp",
         "width": 1280
+      },
+      {
+        "src": "/images/optimized/professionals-screen-analytics-1920.webp",
+        "width": 1920
+      },
+      {
+        "src": "/images/optimized/professionals-screen-analytics-2560.webp",
+        "width": 2560
+      }
+    ]
+  },
+  "/images/professionals/screen-appointments.webp": {
+    "width": 2560,
+    "height": 1655,
+    "variants": [
+      {
+        "src": "/images/optimized/professionals-screen-appointments-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/images/optimized/professionals-screen-appointments-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/images/optimized/professionals-screen-appointments-1920.webp",
+        "width": 1920
+      },
+      {
+        "src": "/images/optimized/professionals-screen-appointments-2560.webp",
+        "width": 2560
+      }
+    ]
+  },
+  "/images/professionals/screen-client-profile.webp": {
+    "width": 2560,
+    "height": 1655,
+    "variants": [
+      {
+        "src": "/images/optimized/professionals-screen-client-profile-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/images/optimized/professionals-screen-client-profile-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/images/optimized/professionals-screen-client-profile-1920.webp",
+        "width": 1920
+      },
+      {
+        "src": "/images/optimized/professionals-screen-client-profile-2560.webp",
+        "width": 2560
+      }
+    ]
+  },
+  "/images/professionals/screen-patient-dashboard.webp": {
+    "width": 2560,
+    "height": 1655,
+    "variants": [
+      {
+        "src": "/images/optimized/professionals-screen-patient-dashboard-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/images/optimized/professionals-screen-patient-dashboard-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/images/optimized/professionals-screen-patient-dashboard-1920.webp",
+        "width": 1920
+      },
+      {
+        "src": "/images/optimized/professionals-screen-patient-dashboard-2560.webp",
+        "width": 2560
+      }
+    ]
+  },
+  "/images/professionals/video-ai-chat.webp": {
+    "width": 1600,
+    "height": 1000,
+    "variants": [
+      {
+        "src": "/images/optimized/professionals-video-ai-chat-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/images/optimized/professionals-video-ai-chat-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/images/optimized/professionals-video-ai-chat-1600.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "/images/professionals/video-client-record.webp": {
+    "width": 1600,
+    "height": 1000,
+    "variants": [
+      {
+        "src": "/images/optimized/professionals-video-client-record-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/images/optimized/professionals-video-client-record-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/images/optimized/professionals-video-client-record-1600.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "/images/professionals/video-inbox.webp": {
+    "width": 1600,
+    "height": 1000,
+    "variants": [
+      {
+        "src": "/images/optimized/professionals-video-inbox-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/images/optimized/professionals-video-inbox-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/images/optimized/professionals-video-inbox-1600.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "/images/professionals/video-sharing.webp": {
+    "width": 1600,
+    "height": 1000,
+    "variants": [
+      {
+        "src": "/images/optimized/professionals-video-sharing-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/images/optimized/professionals-video-sharing-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/images/optimized/professionals-video-sharing-1600.webp",
+        "width": 1600
       }
     ]
   },

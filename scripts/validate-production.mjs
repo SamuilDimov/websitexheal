@@ -726,7 +726,7 @@ async function assertNoJsShowcase() {
 
   for (const [route, image] of [
     ["/", "/images/closing-phone.webp"],
-    ["/professionals", "/images/provider-workspace-laptop.webp"],
+    ["/professionals", "/images/professionals/laptop-poster.webp"],
   ]) {
     const page = await requestPublic(`${PUBLIC_ORIGIN}${route}`);
     const posters = tags(page.body, "img").filter(({ attributes: attrs }) =>

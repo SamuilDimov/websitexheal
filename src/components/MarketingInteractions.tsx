@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { APP_STORE_URL } from "@/lib/site";
+import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/site";
 import { marketingEvent, taskActions, type MarketingSurface } from "@/lib/marketing-events";
 
 /** Allowlisted local events only. No URLs, text, form values or network sink. */
@@ -13,6 +13,7 @@ export default function MarketingInteractions() {
       const value = link.closest("[data-marketing-surface]")?.getAttribute("data-marketing-surface");
       const surface: MarketingSurface = value === "hero" || value === "article" || value === "footer" || value === "feature" ? value : link.closest("header nav, #navbar") ? "navigation" : "other";
       if (link.href === APP_STORE_URL) marketingEvent({ event: "app_store_clicked", surface });
+      if (link.href === PLAY_STORE_URL) marketingEvent({ event: "play_store_clicked", surface });
       const action = taskActions.find((name) => name === link.dataset.marketingAction);
       if (action) marketingEvent({ event: "task_link_clicked", action, surface });
     };

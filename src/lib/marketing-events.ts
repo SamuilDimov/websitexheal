@@ -2,6 +2,7 @@ export type MarketingSurface = "navigation" | "hero" | "article" | "footer" | "f
 export const taskActions = ["how-it-works", "summary-example", "import-guide", "feature-guide", "article-next-step"] as const;
 export type MarketingEvent =
   | { event: "app_store_clicked"; surface: MarketingSurface }
+  | { event: "play_store_clicked"; surface: MarketingSurface }
   | { event: "task_link_clicked"; action: typeof taskActions[number]; surface: MarketingSurface }
   | { event: "summary_source_opened"; source: "record" | "sleep" | "note" }
   | { event: "clinic_search_completed"; result_count: number; connected_only: boolean }

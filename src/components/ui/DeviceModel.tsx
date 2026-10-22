@@ -193,6 +193,157 @@ function gradientEnvironment(renderer: THREE.WebGLRenderer) {
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
+/** Where a pointer sits on the display, as fractions of the screenshot. */
+export type ScreenPointer = { x: number; y: number; click?: number };
+
+/** A canvas-drawn texture, so the arrow and ring cost no network request. */
+function drawnTexture(width: number, height: number, draw: (context: CanvasRenderingContext2D) => void) {
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const context = canvas.getContext("2d");
+  if (context) draw(context);
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  return texture;
+}
+
+const ARROW = { width: 120, height: 170, tipX: 14, tipY: 10 };
+
+/**
+ * A pointer that lives on the display rather than over the canvas.
+ *
+ * The display carries a planar UV map with v = 0 at the top of the image, so
+ * three of its vertices are enough to turn a point on the screenshot into a
+ * point on the glass. The arrow and its click ring are small quads parented
+ * to the display mesh: they lean with the lid, turn with the device and sit in
+ * front of the screenshot without touching its texture.
+ */
+function buildPointer(display: THREE.Mesh) {
+  const position = display.geometry.getAttribute("position");
+  const uv = display.geometry.getAttribute("uv");
+  if (!position || !uv) return null;
+  let a = 0;
+  let b = 0;
+  let c = 0;
+  for (let index = 0; index < uv.count; index += 1) {
+    const u = uv.getX(index);
+    const v = uv.getY(index);
+    if (u + v < uv.getX(a) + uv.getY(a)) a = index;
+    if (u - v > uv.getX(b) - uv.getY(b)) b = index;
+    if (v - u > uv.getY(c) - uv.getX(c)) c = index;
+  }
+  const point = (index: number) => new THREE.Vector3().fromBufferAttribute(position, index);
+  const [pa, pb, pc] = [point(a), point(b), point(c)];
+  const du = [uv.getX(b) - uv.getX(a), uv.getX(c) - uv.getX(a)];
+  const dv = [uv.getY(b) - uv.getY(a), uv.getY(c) - uv.getY(a)];
+  const det = du[0] * dv[1] - dv[0] * du[1];
+  if (Math.abs(det) < 1e-9) return null;
+  const ab = pb.clone().sub(pa);
+  const ac = pc.clone().sub(pa);
+  // Gradients of position along u and v: the screen's own right and down.
+  const alongU = ab.clone().multiplyScalar(dv[1]).sub(ac.clone().multiplyScalar(dv[0])).divideScalar(det);
+  const alongV = ac.clone().multiplyScalar(du[0]).sub(ab.clone().multiplyScalar(du[1])).divideScalar(det);
+  const origin = pa.clone().sub(alongU.clone().multiplyScalar(uv.getX(a))).sub(alongV.clone().multiplyScalar(uv.getY(a)));
+  const right = alongU.clone().normalize();
+  const up = alongV.clone().normalize().negate();
+  const normal = new THREE.Vector3().crossVectors(right, up).normalize();
+  // Lift toward the glass's own front, whichever way the UVs happen to wind.
+  const faces = display.geometry.getAttribute("normal");
+  if (faces && new THREE.Vector3().fromBufferAttribute(faces, a).dot(normal) < 0) normal.negate();
+  const screenHeight = alongV.length();
+  const lift = normal.clone().multiplyScalar(screenHeight * 0.004);
+
+  const arrowTexture = drawnTexture(ARROW.width, ARROW.height, (context) => {
+    const s = 7.4;
+    context.translate(ARROW.tipX, ARROW.tipY);
+    context.beginPath();
+    context.moveTo(0, 0);
+    context.lineTo(0, 16 * s);
+    context.lineTo(4 * s, 12.4 * s);
+    context.lineTo(6.9 * s, 18.6 * s);
+    context.lineTo(9.4 * s, 17.5 * s);
+    context.lineTo(6.6 * s, 11.5 * s);
+    context.lineTo(11.6 * s, 11.5 * s);
+    context.closePath();
+    context.shadowColor = "rgba(0, 0, 0, 0.35)";
+    context.shadowBlur = 8;
+    context.shadowOffsetY = 3;
+    context.fillStyle = "#111318";
+    context.fill();
+    context.shadowColor = "transparent";
+    context.lineJoin = "round";
+    context.lineWidth = 7;
+    context.strokeStyle = "#ffffff";
+    context.stroke();
+    context.fill();
+  });
+  const ringTexture = drawnTexture(128, 128, (context) => {
+    context.beginPath();
+    context.arc(64, 64, 52, 0, Math.PI * 2);
+    context.fillStyle = "rgba(71, 100, 255, 0.18)";
+    context.fill();
+    context.lineWidth = 8;
+    context.strokeStyle = "rgba(71, 100, 255, 0.9)";
+    context.stroke();
+  });
+  const material = (map: THREE.Texture) => new THREE.MeshBasicMaterial({
+    map,
+    transparent: true,
+    depthWrite: false,
+    toneMapped: false,
+    fog: false,
+    opacity: 0,
+    // Always over the screenshot: the pointer is inside the display, so
+    // nothing of the body can be in front of it, and either face may be
+    // toward the camera depending on how the UVs wind.
+    depthTest: false,
+    side: THREE.DoubleSide,
+  });
+  const arrowGeometry = new THREE.PlaneGeometry(1, 1).translate(0.5 - ARROW.tipX / ARROW.width, -0.5 + ARROW.tipY / ARROW.height, 0);
+  const ringGeometry = new THREE.PlaneGeometry(1, 1);
+  const arrow = new THREE.Mesh(arrowGeometry, material(arrowTexture));
+  const ring = new THREE.Mesh(ringGeometry, material(ringTexture));
+  for (const mesh of [ring, arrow]) {
+    mesh.matrixAutoUpdate = false;
+    mesh.renderOrder = 10;
+    display.add(mesh);
+  }
+  arrow.renderOrder = 11;
+
+  /** x, y on the screenshot; press shrinks the arrow; ring grows from 0 to 1. */
+  const state = { x: 0.5, y: 0.5, press: 0, ring: 0, shown: 0 };
+  // Far larger than a real cursor on that screen: the laptop is drawn a few
+  // hundred pixels tall, and a true-to-scale arrow would be a speck.
+  const arrowHeight = screenHeight * 0.052;
+  const arrowWidth = arrowHeight * (ARROW.width / ARROW.height);
+  const ringSize = screenHeight * 0.087;
+  const apply = () => {
+    const tip = origin.clone()
+      .add(alongU.clone().multiplyScalar(state.x))
+      .add(alongV.clone().multiplyScalar(state.y))
+      .add(lift);
+    const scale = 1 - state.press * 0.14;
+    arrow.matrix.makeBasis(
+      right.clone().multiplyScalar(arrowWidth * scale),
+      up.clone().multiplyScalar(arrowHeight * scale),
+      normal,
+    ).setPosition(tip);
+    const grow = ringSize * (0.35 + state.ring * 0.65);
+    ring.matrix.makeBasis(right.clone().multiplyScalar(grow), up.clone().multiplyScalar(grow), normal).setPosition(tip);
+    (arrow.material as THREE.MeshBasicMaterial).opacity = state.shown;
+    (ring.material as THREE.MeshBasicMaterial).opacity = state.shown * (state.ring > 0 ? 1 - state.ring : 0);
+    arrow.matrixWorldNeedsUpdate = true;
+    ring.matrixWorldNeedsUpdate = true;
+  };
+  apply();
+  return {
+    state,
+    apply,
+    owned: [arrowTexture, ringTexture, arrowGeometry, ringGeometry, arrow.material as THREE.Material, ring.material as THREE.Material],
+  };
+}
+
 export default function DeviceModel({
   screen,
   device = "phone",
@@ -203,12 +354,19 @@ export default function DeviceModel({
   parallax = 0.06,
   tilt = 12,
   scrollScope,
+  pointer,
   onPrepared,
   onReady,
   className = "",
 }: {
   /** Screenshot to hang on the display. */
   screen: string;
+  /**
+   * A cursor drawn on the display. Moving it glides there; raising `click`
+   * presses once it arrives. It appears when the entrance settles and is
+   * absent when unset.
+   */
+  pointer?: ScreenPointer | null;
   /** Which geometry to load. `laptop` is the only one with a hinge. */
   device?: DeviceName;
   entrance?: EntranceName;
@@ -265,6 +423,10 @@ export default function DeviceModel({
   const swapRef = useRef<((src: string) => void) | null>(null);
   const screenRef = useRef(screen);
   screenRef.current = screen;
+  /** Same pattern as the swap: the scene publishes a mover, an effect calls it. */
+  const pointerMoveRef = useRef<((next: ScreenPointer | null) => void) | null>(null);
+  const pointerRef = useRef(pointer);
+  pointerRef.current = pointer;
 
   useEffect(() => {
     const host = hostRef.current;
@@ -486,6 +648,8 @@ export default function DeviceModel({
     let introTween: gsap.core.Tween | undefined;
     let trigger: ScrollTrigger | undefined;
     let startEntrance: (() => void) | undefined;
+    let showPointer = () => {};
+    let pointerState: object | null = null;
 
     const updateVisibility = () => {
       if (!visible || document.hidden) {
@@ -532,6 +696,7 @@ export default function DeviceModel({
         owned.push(texture);
 
         let display: THREE.MeshBasicMaterial | null = null;
+        let displayMesh: THREE.Mesh | null = null;
         const model = template.clone(true);
         model.traverse((node) => {
           if (!(node instanceof THREE.Mesh)) return;
@@ -559,6 +724,7 @@ export default function DeviceModel({
             };
             node.material = material;
             display = material;
+            displayMesh = node;
             owned.push(material);
             return;
           }
@@ -589,55 +755,68 @@ export default function DeviceModel({
         if (material) {
           let pending: THREE.Texture | null = null;
           let screenVersion = 0;
+          // A device that cycles screens (the professional hero) comes back to
+          // the same few images forever. Keep one texture per source so a
+          // cycle reuses GPU memory instead of uploading a new copy each turn.
+          const textures = new Map<string, THREE.Texture>([[initialScreen, texture]]);
+          const show = (next: THREE.Texture) => {
+            pending = next;
+            gsap.killTweensOf(material.color);
+            if (reduced) {
+              // No dip under reduced motion; every texture this instance
+              // loaded is in `owned` and disposed together at teardown.
+              material.map = pending;
+              material.color.setScalar(1);
+              material.needsUpdate = true;
+              pending = null;
+              needsRender = true;
+              return;
+            }
+            gsap.to(material.color, {
+              r: 0.06,
+              g: 0.06,
+              b: 0.06,
+              duration: 0.18,
+              ease: "power2.in",
+              onUpdate: () => {
+                needsRender = true;
+              },
+              onComplete: () => {
+                if (disposed || !pending) return;
+                material.map = pending;
+                material.needsUpdate = true;
+                pending = null;
+                gsap.to(material.color, {
+                  r: 1,
+                  g: 1,
+                  b: 1,
+                  duration: 0.28,
+                  ease: "power2.out",
+                  onUpdate: () => {
+                    needsRender = true;
+                  },
+                });
+              },
+            });
+          };
           swapRef.current = (src: string) => {
             const version = ++screenVersion;
+            const cached = textures.get(src);
+            if (cached) {
+              show(cached);
+              return;
+            }
             new THREE.TextureLoader().load(src, (next) => {
-              if (disposed || version !== screenVersion) {
+              if (disposed) {
                 next.dispose();
                 return;
               }
               next.flipY = false;
               next.colorSpace = THREE.SRGBColorSpace;
               next.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-              pending = next;
+              textures.set(src, next);
               owned.push(next);
-              gsap.killTweensOf(material.color);
-              if (reduced) {
-                // No dip under reduced motion; every texture this instance
-                // loaded is in `owned` and disposed together at teardown.
-                material.map = pending;
-                material.color.setScalar(1);
-                material.needsUpdate = true;
-                pending = null;
-                needsRender = true;
-                return;
-              }
-              gsap.to(material.color, {
-                r: 0.06,
-                g: 0.06,
-                b: 0.06,
-                duration: 0.18,
-                ease: "power2.in",
-                onUpdate: () => {
-                  needsRender = true;
-                },
-                onComplete: () => {
-                  if (disposed || !pending) return;
-                  material.map = pending;
-                  material.needsUpdate = true;
-                  pending = null;
-                  gsap.to(material.color, {
-                    r: 1,
-                    g: 1,
-                    b: 1,
-                    duration: 0.28,
-                    ease: "power2.out",
-                    onUpdate: () => {
-                      needsRender = true;
-                    },
-                  });
-                },
-              });
+              if (version === screenVersion) show(next);
             });
           };
         }
@@ -648,6 +827,52 @@ export default function DeviceModel({
         const box = new THREE.Box3().setFromObject(model);
         height = box.max.y - box.min.y;
         fitSpan = fitBy === "width" ? box.max.x - box.min.x : height;
+
+        // Built after measuring so the cursor never widens the framing box.
+        const pointerMesh = displayMesh as THREE.Mesh | null;
+        const cursor = pointerMesh ? buildPointer(pointerMesh) : null;
+        if (cursor) {
+          owned.push(...cursor.owned);
+          pointerState = cursor.state;
+          const redraw = () => {
+            cursor.apply();
+            needsRender = true;
+          };
+          let clicks = pointerRef.current?.click ?? 0;
+          let placed = false;
+          showPointer = () => {
+            if (!pointerRef.current) return;
+            gsap.to(cursor.state, { shown: 1, duration: 0.35, ease: "power1.out", onUpdate: redraw });
+          };
+          pointerMoveRef.current = (next) => {
+            gsap.killTweensOf(cursor.state, "x,y,press,ring");
+            if (!next) {
+              gsap.to(cursor.state, { shown: 0, duration: 0.25, onUpdate: redraw });
+              return;
+            }
+            const press = (next.click ?? 0) !== clicks;
+            clicks = next.click ?? 0;
+            if (!placed || reduced) {
+              placed = true;
+              cursor.state.x = next.x;
+              cursor.state.y = next.y;
+              redraw();
+              if (host.dataset.devicePhase === "settled") showPointer();
+              return;
+            }
+            if (cursor.state.shown === 0 && host.dataset.devicePhase === "settled") showPointer();
+            const timeline = gsap.timeline();
+            timeline.to(cursor.state, { x: next.x, y: next.y, duration: 0.65, ease: "power2.inOut", onUpdate: redraw });
+            if (press) {
+              timeline.to(cursor.state, { press: 1, duration: 0.09, ease: "power1.in", onUpdate: redraw });
+              timeline.set(cursor.state, { ring: 0.001 });
+              timeline.to(cursor.state, { press: 0, duration: 0.16, ease: "power1.out", onUpdate: redraw });
+              timeline.to(cursor.state, { ring: 1, duration: 0.45, ease: "power2.out", onUpdate: redraw }, "<-0.12");
+              timeline.set(cursor.state, { ring: 0 });
+            }
+          };
+          if (pointerRef.current) pointerMoveRef.current(pointerRef.current);
+        }
 
         resize();
         // Prepare shaders, geometry and textures while the poster still owns
@@ -669,6 +894,7 @@ export default function DeviceModel({
         if (reduced || entrance === "none") {
           host.dataset.devicePhase = "settled";
           onReady?.(true);
+          showPointer();
           return;
         }
 
@@ -697,6 +923,7 @@ export default function DeviceModel({
                 applyPose();
                 host.dataset.devicePhase = "settled";
                 reveal();
+                showPointer();
               },
             },
           );
@@ -724,6 +951,8 @@ export default function DeviceModel({
     return () => {
       disposed = true;
       swapRef.current = null;
+      pointerMoveRef.current = null;
+      if (pointerState) gsap.killTweensOf(pointerState);
       gsap.ticker.remove(tick);
       observer.disconnect();
       window.removeEventListener("resize", resize);
@@ -753,6 +982,10 @@ export default function DeviceModel({
   useEffect(() => {
     swapRef.current?.(screen);
   }, [screen]);
+
+  useEffect(() => {
+    pointerMoveRef.current?.(pointer ?? null);
+  }, [pointer]);
 
   return <div ref={hostRef} aria-hidden="true" className={className} />;
 }

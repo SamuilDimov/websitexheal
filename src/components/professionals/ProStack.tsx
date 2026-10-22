@@ -1,7 +1,7 @@
 import { useTranslations } from "next-intl";
 import Icon from "@/components/ui/Icon";
 import ScrollReveal from "@/components/ui/ScrollReveal";
-import Image from "next/image";
+import WorkspaceVideo from "@/components/professionals/WorkspaceVideo";
 
 /**
  * Six workspace modules, each with an icon and a short description.
@@ -36,22 +36,14 @@ export default function ProStack() {
 
         <ScrollReveal>
           <figure>
-            <a
-              href="/images/provider-workspace-current.webp"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={t("stackScreenshotOpen")}
-              className="block overflow-hidden rounded-2xl border border-xborder-subtle focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-xbrand"
-            >
-              <Image
-                src="/images/provider-workspace-current.webp"
-                alt={t("stackScreenshotAlt")}
-                width={1998}
-                height={1052}
-                sizes="(max-width: 1280px) 100vw, 1280px"
-                className="h-auto w-full"
-              />
-            </a>
+            <WorkspaceVideo
+              src="/videos/professionals/client-record.mp4"
+              poster="/images/professionals/video-client-record.webp"
+              label={t("stackScreenshotAlt")}
+              play={t("videoPlay")}
+              pause={t("videoPause")}
+              sizes="(max-width: 1280px) 100vw, 1280px"
+            />
             <figcaption className="mt-4 flex flex-col gap-1 t-caption text-xtertiary">
               <span>{t("stackScreenshotCaption")}</span>
               <span>{t("stackScreenshotNote")}</span>

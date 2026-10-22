@@ -6,6 +6,7 @@ import ClientMessagesProvider from "@/components/ClientMessagesProvider";
 import ProHero from "@/components/professionals/ProHero";
 import ProDataTypes from "@/components/professionals/ProDataTypes";
 import ProContextWalkthrough from "@/components/professionals/ProContextWalkthrough";
+import ProAssist from "@/components/professionals/ProAssist";
 import ProStack from "@/components/professionals/ProStack";
 import ProPricing from "@/components/professionals/ProPricing";
 import ProClosing from "@/components/professionals/ProClosing";
@@ -61,7 +62,7 @@ export default async function ProfessionalsPage({
     "@id": absoluteUrl("/professionals#workspace-app"),
     url: absoluteUrl("/professionals"),
     publisher: { "@id": organizationId },
-    image: absoluteUrl("/images/provider-workspace.webp"),
+    image: absoluteUrl("/images/professionals/screen-analytics.webp"),
   };
 
   return (
@@ -74,6 +75,7 @@ export default async function ProfessionalsPage({
         <div id="how-it-works" className="scroll-mt-[88px]">
           <ProContextWalkthrough />
         </div>
+        <ProAssist />
         <ProPricing />
         <ClientMessagesProvider locale={locale} namespaces={["Pro"]}>
           <ProClosing />

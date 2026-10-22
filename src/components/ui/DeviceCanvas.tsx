@@ -2,7 +2,7 @@
 
 import { Component, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import ResponsiveImage from "@/components/ui/ResponsiveImage";
-import type { DeviceName, EntranceName } from "@/components/ui/DeviceModel";
+import type { DeviceName, EntranceName, ScreenPointer } from "@/components/ui/DeviceModel";
 
 /**
  * Lazy boundary for every 3D device on the site.
@@ -56,6 +56,7 @@ export default function DeviceCanvas({
   parallax,
   tilt,
   scrollScope,
+  pointer,
   className = "",
   aspect = "1494 / 2364",
 }: {
@@ -75,6 +76,8 @@ export default function DeviceCanvas({
   parallax?: number;
   tilt?: number;
   scrollScope?: string;
+  /** A cursor on the live display; ignored by the poster. */
+  pointer?: ScreenPointer | null;
   className?: string;
   /** The canvas box. Wider than the device, which needs room to turn. */
   aspect?: string;
@@ -226,6 +229,7 @@ export default function DeviceCanvas({
           parallax={parallax}
           tilt={tilt}
           scrollScope={scrollScope}
+          pointer={pointer}
           onPrepared={handlePrepared}
           onReady={handleReady}
           className="h-full w-full"

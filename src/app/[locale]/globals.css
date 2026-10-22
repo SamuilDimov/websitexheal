@@ -2637,6 +2637,116 @@ blockquote {
     max-width: none;
   }
 }
+/* The screen is the product, and in half of a 1200px container it is too
+   small to read. From 1024px the laptop reaches past its column into the
+   page's right margin — as far as the margin allows, up to 200px — so wide
+   screens get a bigger machine without squeezing the copy beside it. */
+@media (min-width: 1024px) {
+  .pro-laptop {
+    --pro-laptop-bleed: clamp(0px, calc((100vw - 1104px) / 2 - 40px), 200px);
+    width: calc(100% + var(--pro-laptop-bleed));
+    margin-right: calc(-1 * var(--pro-laptop-bleed));
+  }
+}
+
+/* Flat workspace screenshots. The screens are light and the page is dark, so
+   the tile carries a hairline and a soft lift to keep its edge. */
+.pro-shot {
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid var(--border-default);
+  background-color: var(--surface-card);
+  box-shadow: 0 24px 60px -32px rgba(0, 0, 0, 0.6);
+}
+.pro-video {
+  position: relative;
+}
+.pro-video__clip {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pro-video__toggle {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background-color: rgba(12, 18, 34, 0.72);
+  color: #fff;
+  opacity: 0.85;
+  backdrop-filter: blur(6px);
+  transition: opacity 0.2s ease;
+}
+.pro-video__toggle svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+/* Playing, the control steps back until you reach for the clip. */
+.pro-video:has(.pro-video__clip[data-playing="true"]) .pro-video__toggle {
+  opacity: 0;
+}
+.pro-video:hover .pro-video__toggle,
+.pro-video__toggle:focus-visible {
+  opacity: 1;
+}
+.pro-video__toggle:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
+a.pro-shot:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 4px;
+}
+
+/* Names the screen on the laptop and lets you pick one. Quiet on purpose:
+   the machine is the subject, this is its caption. */
+.pro-screens {
+  display: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+/* Only the live model cycles, and it only runs from 768px with motion
+   allowed. The row keeps its space until then so nothing shifts when the
+   model arrives. */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .pro-screens {
+    display: flex;
+  }
+  .pro-screens[data-ready="false"] {
+    visibility: hidden;
+  }
+}
+.pro-screens__item {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 13px;
+  line-height: 1.2;
+  color: var(--text-tertiary);
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+.pro-screens__item:hover {
+  color: var(--text-secondary);
+}
+.pro-screens__item[aria-pressed="true"] {
+  border-color: var(--border-default);
+  background-color: var(--surface-card);
+  color: var(--text-primary);
+}
+.pro-screens__item:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
 
 .pro-chip {
   display: inline-flex;

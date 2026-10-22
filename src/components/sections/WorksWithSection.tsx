@@ -27,6 +27,9 @@ export default function WorksWithSection() {
         { icon: "suunto", label: "Suunto" },
         { icon: "strava", label: "Strava" },
         { icon: "whoop", label: "WHOOP" },
+        { icon: "oura", label: "Oura Ring" },
+        { icon: "withings", label: "Withings" },
+        { icon: "fitbit", label: "Fitbit" },
         { icon: "apple_watch", label: t("appleWatch") },
       ],
     },
@@ -35,6 +38,7 @@ export default function WorksWithSection() {
       label: t("recordsLogs"),
       sources: [
         { icon: "my_chart", label: t("myChart") },
+        { icon: "nhs", label: "NHS" },
         { icon: "lab_pdf", label: t("labPdfs") },
         { icon: "photos", label: t("photos") },
         { icon: "manual_logs", label: t("manualLogs") },
@@ -87,6 +91,10 @@ function SourceMark({
     | "strava"
     | "polar"
     | "suunto"
+    | "oura"
+    | "withings"
+    | "fitbit"
+    | "nhs"
     | "my_chart"
     | "lab_pdf"
     | "photos"
@@ -123,10 +131,18 @@ function SourceMark({
       return (
         <Image src="/images/integrations/mychart.png" alt="" width={26} height={26} className="object-contain" />
       );
+    // Oura and Withings have no compact mark, only wordmarks, so they use
+    // the app icons the companies publish, as Apple Health does.
+    case "oura":
+    case "withings":
+      return <Image src={`/images/integrations/${kind}.png`} alt="" width={34} height={34} />;
+    case "nhs":
+      return <Image src="/images/integrations/nhs.svg" alt="" width={28} height={11} className="object-contain" />;
     case "whoop":
     case "strava":
     case "polar":
     case "suunto":
+    case "fitbit":
       return <Image src={`/images/integrations/${kind}.svg`} alt="" width={26} height={26} className="object-contain" />;
     case "lab_pdf":
       return <FilePlus2 size={23} strokeWidth={1.75} className="text-xbrand" />;

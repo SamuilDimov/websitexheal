@@ -21,7 +21,7 @@ export default async function Home({
     "@type": "SoftwareApplication",
     name: "xHeal Digital Health Twin",
     applicationCategory: "HealthApplication",
-    operatingSystem: "iOS",
+    operatingSystem: "iOS, Android",
     description: metadata("home.description"),
     inLanguage: locale,
     offers: {

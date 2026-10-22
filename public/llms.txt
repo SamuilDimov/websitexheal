@@ -8,7 +8,7 @@ xHeal was co-founded by Trifon Getsov following his four-year search for answers
 
 ## Availability and sharing
 
-- The website links to the App Store and presents Google Play for Android as coming soon. Check the store listing for regional availability. Current in-app purchase screens determine feature access, usage allowances, trial eligibility and subscription terms.
+- The website links to the App Store for iPhone and Google Play for Android. Check the store listing for regional availability. Current in-app purchase screens determine feature access, usage allowances, trial eligibility and subscription terms.
 - Explore Provider Workspace by booking a demo. Members choose whether to share health context; public clinic discovery does not grant access. A demo request is followed by arranging a time.
 - The clinic map includes researched listings and separately identified connected providers. Coverage is incomplete and updated as records are researched. A listing or connection is not a clinical endorsement.
 - xHeal stores records and conversation history and uses service providers for processing. It is not an on-device-only store. Revoking live access cannot recall exported reports.
