@@ -11,6 +11,9 @@ for (const mobile of [false, true]) {
   const view = mobile ? "mobile" : "desktop";
 
   test(`selected section links scroll back to their target on ${view}`, async ({ page }) => {
+    // Eighteen real smooth-scroll interactions plus software canvas rendering
+    // exceed a minute on Linux CI. Keep the full mouse/keyboard/history journey.
+    if (!mobile) test.slow();
     await page.setViewportSize({ width: mobile ? 390 : 1440, height: 900 });
     await page.emulateMedia({ reducedMotion: mobile ? "reduce" : "no-preference" });
     const navigation = page.locator(mobile ? "#mobile-menu" : ".nav-capsule");
@@ -30,20 +33,39 @@ for (const mobile of [false, true]) {
         const link = navigation.locator(`a[href="${href}"]:not(.aud-switch__opt)`);
         const target = page.locator(`#${id}`);
         const targetTop = () => target.evaluate((element) => Math.round(element.getBoundingClientRect().top));
+        const expectAligned = async () => {
+          // Native smooth scrolling can round a fractional target by 1px.
+          await expect.poll(async () => Math.abs((await targetTop()) - 88), { timeout: 15_000 }).toBeLessThanOrEqual(1);
+          // Reaching the target's rounded pixel is not the end of the scroll:
+          // wait for a stable position before the next intentional displacement.
+          await page.evaluate(() => new Promise<void>((resolve) => {
+            let previous = scrollY;
+            let stable = 0;
+            const sample = () => {
+              stable = scrollY === previous ? stable + 1 : 0;
+              previous = scrollY;
+              if (stable >= 4) resolve();
+              else requestAnimationFrame(sample);
+            };
+            requestAnimationFrame(sample);
+          }));
+          expect(Math.abs((await targetTop()) - 88)).toBeLessThanOrEqual(1);
+        };
 
         await openMenu();
         await link.click();
         await expect(page).toHaveURL(href);
-        await expect.poll(targetTop).toBe(88);
+        await expectAligned();
         const historyLength = await page.evaluate(() => history.length);
 
         // Scrolling does not change the URL: both mouse and keyboard activation
         // must return to the anchor even when it is already the selected link.
         for (const offset of [650, -350]) {
-          await target.evaluate((element, distance) => {
-            window.scrollTo({ top: scrollY + element.getBoundingClientRect().top + distance, behavior: "instant" });
-          }, offset);
-          await expect.poll(targetTop).not.toBe(88);
+          // Real wheel input cancels the prior native smooth scroll. A scripted
+          // jump can be restored by the pinned walkthrough's scroll refresh.
+          await page.mouse.move(20, 450);
+          await page.mouse.wheel(0, offset);
+          await expect.poll(async () => Math.abs((await targetTop()) - 88), { timeout: 15_000 }).toBeGreaterThan(50);
           if (id !== "book-demo") await expect(link).toHaveAttribute("aria-current", "location");
 
           await openMenu();
@@ -55,7 +77,7 @@ for (const mobile of [false, true]) {
             await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
             await expect(page.locator("main")).not.toHaveAttribute("inert", "");
           }
-          await expect.poll(targetTop).toBe(88);
+          await expectAligned();
           await expect(page).toHaveURL(href);
           expect(await page.evaluate(() => history.length)).toBe(historyLength);
         }

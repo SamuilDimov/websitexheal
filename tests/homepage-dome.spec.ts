@@ -57,7 +57,12 @@ for (const { path, width } of views) {
           if (Math.max(...[0, 1, 2].map(channel => Math.abs(shown[i + channel] - hidden[i + channel]))) > 12) changed++;
         }
       }
-      expect(changed, `Visible particles ${label} the walkthrough/closing boundary`).toBeGreaterThan(300);
+      // Scale the signal to the sampled area: the 390px band is less than a
+      // third of the desktop area. Linux paints 297 distinct pixels in its
+      // quiet upper band, so a fixed 300-pixel cutoff rejected a visible dome.
+      // Require >0.2% of the band to visibly differ; an opaque covering still
+      // produces zero, while antialiasing differences have breathing room.
+      expect(changed / (info.width * (end - start)), `Visible particles ${label} the walkthrough/closing boundary`).toBeGreaterThan(0.002);
     }
 
     // Changing the system preference in place resumes the idle rotation.

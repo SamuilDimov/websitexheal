@@ -22,7 +22,10 @@ const fixture = "src/app/[locale]/validation-handoff";
 mkdirSync(fixture);
 try {
   copyFileSync("tests/fixtures/clinic-handoff-page.tsx", `${fixture}/page.tsx`);
-  for (const [command, args] of [["npm", ["run", "build"]], ["npx", ["playwright", "test", "--config=playwright.forms.config.ts", ...process.argv.slice(2)]]]) {
+  // Turbopack 16.1.6 misparses Google font asset URLs containing query strings
+  // in this second, isolated build ("queries have exactly one entry"). Use
+  // Next's supported webpack builder here; the production export stays intact.
+  for (const [command, args] of [["npm", ["run", "build", "--", "--webpack"]], ["npx", ["playwright", "test", "--config=playwright.forms.config.ts", ...process.argv.slice(2)]]]) {
     const result = spawnSync(command, args, { env, stdio: "inherit" });
     if (result.status !== 0) { process.exitCode = result.status ?? 1; break; }
   }

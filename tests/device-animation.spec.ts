@@ -230,6 +230,10 @@ test("a lost graphics context falls back and can initialize cleanly again", asyn
 });
 
 test("the practice hero hands off to the laptop without overlapping the still", async ({ page }) => {
+  // This deliberately samples 30 real rendered frames (not a mocked clock).
+  // Software GPU runners need more than the default minute for shader startup
+  // plus those frames; retain the complete overlap and final-state assertions.
+  test.slow();
   await page.goto("/professionals");
   const frames = await page.evaluate(() => new Promise<{ live: number; overlapping: number }>((resolve) => {
     let live = 0;
