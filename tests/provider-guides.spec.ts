@@ -17,7 +17,7 @@ test("unlisted provider articles export with noindex, correct canonicals and rea
       expect(html).toContain("Before you begin");
       expect(html).not.toContain("For xHeal on iOS.");
     }
-    for (const match of html.matchAll(/href="(\/professional\/guide[^"?#]*)/g)) expect(paths.has(match[1]), `${path} links to ${match[1]}`).toBe(true);
+    for (const match of html.matchAll(/href="(\/professionals\/guides[^"?#]*)/g)) expect(paths.has(match[1]), `${path} links to ${match[1]}`).toBe(true);
   }
   expect((await request.get(`${providerGuideRoot}/patients/nonexistent`)).status()).toBe(404);
 });
@@ -27,14 +27,14 @@ test("standalone starter journey links stay within the professional guides", asy
   await page.getByRole("link", { name: "I’m ready to see a patient", exact: false }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Create a patient without an xHeal account");
   await page.getByRole("link", { name: "Connect their health picture →", exact: true }).click();
-  await expect(page).toHaveURL(/\/professional\/guide\/patients\/connect-patient$/);
+  await expect(page).toHaveURL(/\/professionals\/guides\/patients\/connect-patient$/);
   await expect(page.getByRole("navigation", { name: "Guide audience" })).toHaveCount(0);
 });
 
 test("public pages do not link to professional guides or expose the guide switch", async ({ request }) => {
   for (const path of ["/", "/guides", "/guides/getting-started/welcome", "/professionals", "/about"]) {
     const html = await (await request.get(path)).text();
-    expect(html).not.toMatch(/href="\/(professional|providers)\/guide/);
+    expect(html).not.toMatch(/href="\/(professionals?|providers)\/guide/);
     expect(html).not.toContain('aria-label="Guide audience"');
   }
   expect((await request.get("/providers/guides")).status()).toBe(404);
@@ -45,7 +45,7 @@ test("guide URLs remove legacy audience parameters and keep unrelated query and 
   for (const path of ["/guides", providerGuideRoot]) {
     await page.goto(`${path}?audience=practices&source=app#content`);
     await expect(page).toHaveURL(`${path}?source=app#content`);
-    await expect(page.locator('a[href*="/guides?audience="], a[href*="/professional/guide?audience="]')).toHaveCount(0);
+    await expect(page.locator('a[href*="/guides?audience="], a[href*="/professionals/guides?audience="]')).toHaveCount(0);
   }
 });
 

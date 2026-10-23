@@ -31,7 +31,7 @@ function AudienceLocation({ onChange }: { onChange: (location: Location) => void
   const search = params.toString();
 
   useLayoutEffect(() => {
-    if ((pathname === "/guides" || pathname.startsWith("/guides/") || pathname === "/professional/guide" || pathname.startsWith("/professional/guide/")) && params.has("audience")) {
+    if ((pathname === "/guides" || pathname.startsWith("/guides/") || pathname === "/professionals/guides" || pathname.startsWith("/professionals/guides/")) && params.has("audience")) {
       const url = new URL(window.location.href);
       url.searchParams.delete("audience");
       window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`);

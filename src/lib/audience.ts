@@ -3,7 +3,7 @@ export type Audience = "you" | "practices";
 export const PROFESSIONAL_PATH = "/professionals";
 
 export function isProfessionalPath(pathname: string) {
-  return pathname === PROFESSIONAL_PATH || pathname.startsWith(`${PROFESSIONAL_PATH}/`) || pathname === "/professional/guide" || pathname.startsWith("/professional/guide/");
+  return pathname === PROFESSIONAL_PATH || pathname.startsWith(`${PROFESSIONAL_PATH}/`);
 }
 
 export function audienceForLocation(pathname: string, search: string): Audience {
@@ -16,7 +16,7 @@ export function audienceForLocation(pathname: string, search: string): Audience 
 export function audienceHref(href: string, audience: Audience) {
   if (!href.startsWith("/") || href.startsWith("//")) return href;
   const url = new URL(href, "https://xheal.ai");
-  if (url.pathname === "/guides" || url.pathname.startsWith("/guides/") || url.pathname === "/professional/guide" || url.pathname.startsWith("/professional/guide/")) {
+  if (url.pathname === "/guides" || url.pathname.startsWith("/guides/") || url.pathname === "/professionals/guides" || url.pathname.startsWith("/professionals/guides/")) {
     url.searchParams.delete("audience");
     return `${url.pathname}${url.search}${url.hash}`;
   }
@@ -28,7 +28,7 @@ export function audienceHref(href: string, audience: Audience) {
 
 /** Shared pages keep their topic. Switching landing pages starts at the top. */
 export function audienceSwitchHref(pathname: string, search: string, hash: string, audience: Audience) {
-  if (pathname === "/professional/guide" || pathname.startsWith("/professional/guide/")) {
+  if (pathname === "/professionals/guides" || pathname.startsWith("/professionals/guides/")) {
     return audience === "practices" ? pathname : "/";
   }
   if (pathname === "/" || pathname === PROFESSIONAL_PATH) {

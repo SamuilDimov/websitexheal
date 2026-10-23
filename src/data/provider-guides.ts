@@ -1,6 +1,6 @@
 import type { GuideNavigationCategory } from "../types/content";
 
-export const providerGuideRoot = "/professional/guide";
+export const providerGuideRoot = "/professionals/guides";
 export const providerGuidesUpdated = "2026-10-23";
 
 export const providerCategories = [

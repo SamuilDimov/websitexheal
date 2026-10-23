@@ -18,11 +18,11 @@ test("the provider journey has unique routes and resolvable, acyclic prerequisit
 });
 
 test("dedicated provider routes keep practice context without audience query parameters", () => {
-  const path = "/professional/guide/patients/clinic-managed-patient";
+  const path = "/professionals/guides/patients/clinic-managed-patient";
   assert.equal(audienceForLocation(path, ""), "practices");
-  assert.equal(audienceForLocation("/professional/guide", "audience=you"), "practices");
+  assert.equal(audienceForLocation("/professionals/guides", "audience=you"), "practices");
   assert.equal(audienceHref(path, "practices"), path);
-  assert.equal(audienceForLocation("/professional/guide-other", ""), "you");
+  assert.equal(audienceForLocation("/professionals-other/guides", ""), "you");
   assert.equal(audienceHref("/guides?audience=practices", "practices"), "/guides");
   assert.equal(audienceHref("/guides/getting-started/welcome", "practices"), "/guides/getting-started/welcome");
   assert.equal(audienceForLocation("/guides", "?audience=practices"), "you");
@@ -30,7 +30,7 @@ test("dedicated provider routes keep practice context without audience query par
 });
 
 test("public audience switching does not expose the unlisted guide collection", () => {
-  assert.equal(audienceSwitchHref("/professional/guide/patients/connect-patient", "", "", "you"), "/");
+  assert.equal(audienceSwitchHref("/professionals/guides/patients/connect-patient", "", "", "you"), "/");
   assert.equal(audienceSwitchHref("/guides/getting-started/welcome", "", "", "practices"), "/guides/getting-started/welcome");
   assert.equal(audienceSwitchHref("/blog", "tag=health", "#latest", "practices"), "/blog?tag=health&audience=practices#latest");
 });

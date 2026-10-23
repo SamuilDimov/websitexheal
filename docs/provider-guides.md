@@ -2,6 +2,8 @@
 
 ## Final route and review
 
+Latest route correction: the canonical provider collection is now `/professionals/guides`, matching the existing `/professionals` route and public `/guides` naming. Earlier singular-route notes below are historical. The collection remains unlisted and noindex, with no audience query parameter.
+
 The final requested provider route is `/professional/guide` (singular). Public consumer guides stay at `/guides`. Guide URLs strip the legacy `audience` query parameter while retaining other parameters and anchors. The provider collection remains unlinked from the website, excluded from the sitemap and marked noindex. The user authorised committing and pushing this revision for PR review; earlier local-only notes below are historical.
 
 ## Current scope correction
