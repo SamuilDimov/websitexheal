@@ -59,6 +59,7 @@ interface GuideListCardProps {
   description: string;
   readingTime: number;
   minReadLabel: string;
+  basePath?: string;
 }
 
 export function GuideListCard({
@@ -68,10 +69,11 @@ export function GuideListCard({
   description,
   readingTime,
   minReadLabel,
+  basePath = "/guides",
 }: GuideListCardProps) {
   return (
     <Link
-      href={`/guides/${category}/${slug}`}
+      href={`${basePath}/${category}/${slug}`}
       className="group flex flex-col gap-3 p-5 rounded-xl bg-xcard border border-xborder hover:border-xbrand/50 transition-all duration-200"
     >
       <h3 className="t-h6 text-xprimary group-hover:text-xbrand transition-colors">

@@ -133,8 +133,10 @@ test("shared topics keep the practice view through navigation, reload and a new 
   await expect(page.locator(".page-wrapper")).toHaveAttribute("data-audience", "practices");
   await expect(page.getByRole("link", { name: "Explore Provider Workspace" })).toHaveAttribute("href", "/professionals#how-it-works");
   await page.locator("footer").getByRole("link", { name: "Guides", exact: true }).click();
-  await expect(page).toHaveURL("/guides?audience=practices");
-  await expect(page.locator("main a[href^='/guides/']").first()).toHaveAttribute("href", /audience=practices/);
+  await expect(page).toHaveURL("/guides");
+  await expect(page.locator(".page-wrapper")).toHaveAttribute("data-audience", "you");
+  await expect(page.locator("main a[href^='/guides/']").first()).not.toHaveAttribute("href", /audience=practices/);
+  await page.goto("/professionals");
   await page.locator("footer").getByRole("link", { name: "Pricing", exact: true }).click();
   await expect(page).toHaveURL("/professionals#pricing");
   await expect(page.locator("#pro-pricing-heading")).toBeInViewport();

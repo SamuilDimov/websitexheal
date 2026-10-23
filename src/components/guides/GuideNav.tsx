@@ -1,18 +1,19 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import type { Guide } from "@/data/guides";
 
 import Icon from "@/components/ui/Icon";
 interface GuideNavProps {
-  previousGuide?: Guide;
-  nextGuide?: Guide;
+  previousGuide?: { category: string; slug: string; title: string };
+  nextGuide?: { category: string; slug: string; title: string };
   locale?: string;
+  basePath?: string;
 }
 
 export default async function GuideNav({
   previousGuide,
   nextGuide,
   locale = "en",
+  basePath = "/guides",
 }: GuideNavProps) {
   if (!previousGuide && !nextGuide) return null;
 
@@ -23,7 +24,7 @@ export default async function GuideNav({
       {/* Previous */}
       {previousGuide ? (
         <Link
-          href={`/guides/${previousGuide.category}/${previousGuide.slug}`}
+          href={`${basePath}/${previousGuide.category}/${previousGuide.slug}`}
           className="group flex-1 flex flex-col gap-1 p-4 rounded-xl border border-xborder hover:border-xbrand/50 hover:bg-xcard/50 transition-all"
         >
           <div className="flex items-center gap-1.5 text-xtertiary">
@@ -41,7 +42,7 @@ export default async function GuideNav({
       {/* Next */}
       {nextGuide ? (
         <Link
-          href={`/guides/${nextGuide.category}/${nextGuide.slug}`}
+          href={`${basePath}/${nextGuide.category}/${nextGuide.slug}`}
           className="group flex-1 flex flex-col gap-1 p-4 rounded-xl border border-xborder hover:border-xbrand/50 hover:bg-xcard/50 transition-all text-right"
         >
           <div className="flex items-center justify-end gap-1.5 text-xtertiary">
