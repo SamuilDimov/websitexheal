@@ -82,8 +82,9 @@ export default function AudienceSwitch({
   }, [measure]);
 
   const options = [
-    { href: audienceSwitchHref(pathname, search, hash, "you"), label: t("consumer"), hint: t("consumerHint"), active: !isPro },
+    { audience: "you", href: audienceSwitchHref(pathname, search, hash, "you"), label: t("consumer"), hint: t("consumerHint"), active: !isPro },
     {
+      audience: "practices",
       href: audienceSwitchHref(pathname, search, hash, "practices"),
       label: t("professional"),
       hint: t("professionalHint"),
@@ -111,7 +112,8 @@ export default function AudienceSwitch({
       />
       {options.map((option, index) => (
         <Link
-          key={option.href}
+          // Destinations can coincide or change; audience identity stays stable.
+          key={option.audience}
           href={option.href}
           preserveAudience={false}
           scroll={pathname === "/" || pathname === "/professionals"}
