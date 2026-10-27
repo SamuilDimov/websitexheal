@@ -9,6 +9,7 @@ import {
 } from "@/data/blog-posts";
 import ArticleCTA from "@/components/blog/ArticleCTA";
 import ChatScreenshotSlider from "@/components/blog/ChatScreenshotSlider";
+import ArticleMedia from "@/components/blog/ArticleMedia";
 import RelatedPosts from "@/components/blog/RelatedPosts";
 import MedicalDisclaimer from "@/components/blog/MedicalDisclaimer";
 import { absoluteUrl, buildMetadata } from "@/lib/site";
@@ -72,8 +73,17 @@ export default async function BlogPostPage({
     notFound();
   }
 
+  const headings: Array<{ id: string; text: string }> = [];
+  const content = post.content.replace(/<h2>([\s\S]*?)<\/h2>/g, (_, inner: string) => {
+    const text = inner.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&#39;|&rsquo;/g, "'").trim();
+    const base = text.toLowerCase().normalize("NFKD").replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "") || "section";
+    const id = headings.some((heading) => heading.id === base) ? `${base}-${headings.length + 1}` : base;
+    headings.push({ id, text });
+    return `<h2 id="${id}">${inner}</h2>`;
+  });
+
   const sliderContent = post.imageSlider
-    ? post.content.split(BLOG_IMAGE_SLIDER_MARKER)
+    ? content.split(BLOG_IMAGE_SLIDER_MARKER)
     : null;
 
   if (sliderContent && sliderContent.length !== 2) {
@@ -81,6 +91,10 @@ export default async function BlogPostPage({
       `Blog post ${post.slug} must contain exactly one image slider marker`,
     );
   }
+
+  const mediaContent = post.media
+    ? content.split(/<!--blog-media:([a-z0-9-]+)-->/g)
+    : null;
 
   return (
     <>
@@ -103,19 +117,23 @@ export default async function BlogPostPage({
       {/* Content */}
       <section className="bg-xbg">
         <div className="x-container pb-20 pt-2">
-          <div className="w-full max-w-[760px] flex flex-col gap-6">
-            {/* Cover image */}
+          {/* Cover spans the same container edge as cards and closing sections. */}
+          <div className="overflow-hidden rounded-[20px] bg-xbg-2 ring-1 ring-xborder">
             <ResponsiveImage
               src={post.image}
-              alt={post.title}
-              sizes="(max-width: 807px) calc(100vw - 48px), 760px"
+              alt={post.imageAlt || post.title}
+              sizes="(max-width: 639px) calc(100vw - 48px), (max-width: 1199px) calc(100vw - 80px), 1104px"
               loading="eager"
               fetchPriority="high"
-              className="w-full object-cover rounded-[16px] max-h-[28rem] ring-1 ring-xborder"
+              className={`aspect-[16/10] w-full md:aspect-[21/9] ${post.imageFit === "contain" ? "object-contain" : "object-cover"}`}
+              style={{ objectPosition: post.imagePosition }}
             />
+          </div>
 
-            {/* Meta row */}
-            <div className="flex items-center gap-4 flex-wrap pb-3 border-b border-xborder">
+          <div className="mt-8 grid grid-cols-1 gap-12 md:mt-12 lg:grid-cols-12">
+          <div className="flex min-w-0 flex-col gap-6 lg:col-span-8">
+            {/* Meta row; the sidebar carries these details on large screens. */}
+            <div className="flex items-center gap-4 flex-wrap pb-3 border-b border-xborder lg:hidden">
               {/* Author */}
               <div className="flex items-center gap-2">
                 <ResponsiveImage
@@ -171,7 +189,16 @@ export default async function BlogPostPage({
             </div>
 
             {/* Article content */}
-            {post.imageSlider && sliderContent ? (
+            {mediaContent ? (
+              <div className="rich-text">
+                {mediaContent.map((part, index) => {
+                  if (index % 2 === 0) return <div key={index} dangerouslySetInnerHTML={{ __html: part }} />;
+                  const media = post.media?.find(({ id }) => id === part);
+                  if (!media) throw new Error(`Blog post ${post.slug} has unknown media ${part}`);
+                  return <ArticleMedia key={part} media={media} />;
+                })}
+              </div>
+            ) : post.imageSlider && sliderContent ? (
               <div className="rich-text">
                 <div
                   dangerouslySetInnerHTML={{ __html: sliderContent[0] }}
@@ -197,7 +224,7 @@ export default async function BlogPostPage({
             ) : (
               <div
                 className="rich-text"
-                dangerouslySetInnerHTML={{ __html: post.content }}
+                dangerouslySetInnerHTML={{ __html: content }}
               />
             )}
 
@@ -247,10 +274,66 @@ export default async function BlogPostPage({
 
             {/* CTA */}
             <ArticleCTA category={post.category} />
-
-            {/* Related posts */}
-            <RelatedPosts currentSlug={slug} />
           </div>
+
+          <aside aria-label={t("inThisArticle")} className="hidden lg:col-span-4 lg:block">
+            <div className="sticky top-28 flex flex-col gap-8">
+              <div className="flex flex-col gap-3">
+                <p className="t-data text-xtertiary">{t("writtenBy")}</p>
+                <div className="flex items-center gap-3">
+                  <ResponsiveImage
+                    src={post.author.image}
+                    alt=""
+                    width={44}
+                    height={44}
+                    sizes="44px"
+                    className="rounded-full object-cover ring-1 ring-xborder"
+                    style={{ width: 44, height: 44 }}
+                  />
+                  <div>
+                    <p className="t-body2 font-semibold text-xprimary">{post.author.name}</p>
+                    {post.author.role && <p className="t-body3 text-xtertiary">{post.author.role}</p>}
+                  </div>
+                </div>
+              </div>
+
+              <dl className="grid grid-cols-2 gap-4 border-y border-xborder py-5">
+                <div className="flex flex-col gap-1">
+                  <dt className="t-data text-xtertiary">{t("published")}</dt>
+                  <dd className="t-body3 text-xprimary">{post.date}</dd>
+                </div>
+                <div className="flex flex-col gap-1">
+                  <dt className="t-data text-xtertiary">{t("minRead")}</dt>
+                  <dd className="t-body3 text-xprimary">{post.readingTime}</dd>
+                </div>
+                {post.lastUpdated && (
+                  <div className="col-span-2 flex flex-col gap-1">
+                    <dt className="t-data text-xtertiary">{t("updated")}</dt>
+                    <dd className="t-body3 text-xprimary">{post.lastUpdated}</dd>
+                  </div>
+                )}
+              </dl>
+
+              {headings.length > 1 && (
+                <nav aria-label={t("inThisArticle")} className="flex flex-col gap-3">
+                  <p className="t-data text-xtertiary">{t("inThisArticle")}</p>
+                  <ol className="flex flex-col gap-2.5">
+                    {headings.map((heading) => (
+                      <li key={heading.id}>
+                        <a href={`#${heading.id}`} className="t-body3 text-xsecondary transition-colors hover:text-xprimary">
+                          {heading.text}
+                        </a>
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+              )}
+            </div>
+          </aside>
+          </div>
+
+          {/* Related posts use the full container so cards align with the sections below. */}
+          <RelatedPosts currentSlug={slug} />
         </div>
       </section>
     </>

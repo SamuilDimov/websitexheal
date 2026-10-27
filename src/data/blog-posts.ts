@@ -82,6 +82,21 @@ export interface BlogImageSlider {
   slides: BlogImageSlide[];
 }
 
+export type BlogMediaItem = {
+  src: string;
+  alt: string;
+  caption?: string;
+} & (
+  | { type: "image" }
+  | { type: "video"; poster: string; webm?: string }
+);
+
+export interface BlogMedia {
+  id: string;
+  label: string;
+  items: BlogMediaItem[];
+}
+
 export const blogAuthors: Record<string, BlogAuthor> = {
   trifon: {
     name: "Trifon Getsov",
@@ -128,6 +143,10 @@ export interface BlogPost {
   excerpt: string;
   metaDescription?: string;
   image: string;
+  previewVideo?: string;
+  imageAlt?: string;
+  imageFit?: "cover" | "contain";
+  imagePosition?: string;
   category: BlogCategory;
   author: BlogAuthor;
   reviewedBy?: string;
@@ -138,6 +157,8 @@ export interface BlogPost {
   featured?: boolean;
   content: string; // HTML content
   imageSlider?: BlogImageSlider;
+  /** Inline galleries and videos, placed with <!--blog-media:ID--> markers. */
+  media?: BlogMedia[];
   relatedSlugs?: string[];
 }
 
@@ -163,12 +184,16 @@ export function getBlogPosts(locale: string = "en"): BlogPost[] {
 
 export function getBlogSummaries(locale: string = "en"): BlogSummary[] {
   return getBlogPosts(locale).map(
-    ({ slug, title, date, excerpt, image, category, author, readingTime, featured }) => ({
+    ({ slug, title, date, excerpt, image, previewVideo, imageAlt, imageFit, imagePosition, category, author, readingTime, featured }) => ({
       slug,
       title,
       date,
       excerpt,
       image,
+      previewVideo,
+      imageAlt,
+      imageFit,
+      imagePosition,
       category,
       author: { name: author.name, image: author.image },
       readingTime,
@@ -208,6 +233,228 @@ export function getRelatedPosts(currentSlug: string, limit = 3, locale: string =
 // ============================================================
 
 const blogPostsEn: BlogPost[] = [
+  {
+    slug: "xheal-now-on-google-play",
+    title: "xHeal Is Now Live on Google Play",
+    seoTitle: "xHeal Is Now Available on Google Play",
+    date: "Oct 16, 2026",
+    publishAt: "2026-10-16T09:00:00+03:00",
+    excerpt: "xHeal is now available for Android. Download it from Google Play and start bringing your health records, daily notes, and wellness routines into one place.",
+    metaDescription: "xHeal is now live on Google Play. Download the Android app to organise health records, track daily habits, and ask questions about your wellness information.",
+    image: "/images/blog/xheal-google-play.webp",
+    imageAlt: "xHeal is now on Android: the health timeline alongside the official Google Play badge",
+    imageFit: "contain",
+    category: "product-updates",
+    author: blogAuthors.team,
+    readingTime: 3,
+    relatedSlugs: ["xheal-at-sacred-vitality", "xheal-provider-workspace", "xheal-v2-launches-ios-eu-us"],
+    content: `<p>xHeal is now live on <a href="https://play.google.com/store/apps/details?id=ai.xheal">Google Play</a>. If you use an Android phone, you can download the app and start building your health history in one place.</p>
+<p>Following our iOS release, this brings xHeal to more of the people who want a clearer way to organise their health information. It is another step towards making that everyday experience available on the phone you already use.</p>
+<h2>Your information, together</h2>
+<p>Health information often arrives in pieces: a lab report in your downloads, symptoms in a note, and a routine you are trying to remember. xHeal gives that information a shared home.</p>
+<p>You can organise records and lab results, keep a dated timeline, and record the changes you want to discuss at your next appointment. Instead of starting from memory each time, you have a history to return to.</p>
+<h2>More than a place to store files</h2>
+<p>The app brings daily wellness activities alongside that history. Track meals and hydration, log workouts, and make room for mindfulness and check-ins. Keeping those activities together makes it easier to review what you have recorded over time.</p>
+<p>You can also ask the AI companion questions about the information you choose to add, or prepare an organised report to review or share with a healthcare professional. AI explanations can help you prepare questions; they are not a diagnosis or a replacement for professional care.</p>
+<h2>From live demos to your own phone</h2>
+<p>At <a href="/blog/xheal-at-sacred-vitality">Sacred Vitality in London</a>, we spent the day showing people the mobile app alongside Provider Workspace. Those conversations were a reminder that people need to try the experience for themselves, with their own questions and routines in mind.</p>
+<p>Now Android users can do that too. And for practices exploring the other side of the product, <a href="/blog/xheal-provider-workspace">Provider Workspace</a> connects the consultation with the health context a client chooses to share.</p>
+<h2>Get started on Android</h2>
+<ol>
+<li><a href="https://play.google.com/store/apps/details?id=ai.xheal">Open the official xHeal listing on Google Play</a> and check compatibility with your device.</li>
+<li>Install xHeal and follow the setup steps in the app.</li>
+<li>Start with the information or daily habit that matters most to you. You do not need to add everything at once.</li>
+</ol>
+<p>xHeal is free to download, with optional in-app purchases. The store listing provides current availability and device requirements. Data connections and permissions depend on your platform; Apple Health is an iOS integration, not an Android requirement.</p>
+<p><a href="https://play.google.com/store/apps/details?id=ai.xheal">Download xHeal on Google Play</a>. Already using an iPhone? xHeal remains available on the <a href="https://apps.apple.com/us/app/xheal/id6748074977">App Store</a>.</p>`,
+  },
+  {
+    slug: "xheal-at-sacred-vitality",
+    title: "Around 80 Demos in One Day: xHeal at Sacred Vitality",
+    seoTitle: "xHeal at Sacred Vitality in London",
+    date: "Oct 7, 2026",
+    publishAt: "2026-10-07T09:00:00+01:00",
+    excerpt: "A day at the Royal Society of Medicine, around 80 demos, and conversations about how the xHeal app and Provider Workspace fit into everyday care.",
+    metaDescription: "See xHeal at Sacred Vitality in London: around 80 demos of the mobile app and Provider Workspace, event photos, videos, and conversations from the day.",
+    image: "/images/blog/sacred-vitality/xheal-overview-poster.jpg",
+    imageAlt: "The xHeal product walkthrough showing Provider Workspace and client sharing",
+    imageFit: "contain",
+    previewVideo: "/images/blog/sacred-vitality/xheal-cover.mp4",
+    category: "product-stories",
+    author: blogAuthors.kalin,
+    readingTime: 4,
+    featured: true,
+    relatedSlugs: ["xheal-provider-workspace", "xheal-at-health-optimisation-summit", "xheal-v2-launches-ios-eu-us"],
+    media: [
+      {
+        id: "walkthrough",
+        label: "xHeal app and Provider Workspace walkthrough",
+        items: [{ type: "video", src: "/images/blog/sacred-vitality/xheal-overview.mp4", poster: "/images/blog/sacred-vitality/xheal-overview-poster.jpg", alt: "xHeal mobile app and Provider Workspace walkthrough", caption: "Watch the product walkthrough: the xHeal app, Provider Workspace, and the context a client chooses to share." }],
+      },
+      {
+        id: "event",
+        label: "Photos and videos from Sacred Vitality",
+        items: [
+          { type: "image", src: "/images/blog/sacred-vitality/meeting-at-hinnao.jpg", alt: "Two attendees smiling together beside the HINNAO display at the Royal Society of Medicine" },
+          { type: "image", src: "/images/blog/sacred-vitality/meeting-at-the-event.jpg", alt: "Two attendees taking a selfie at Sacred Vitality inside the Royal Society of Medicine" },
+          { type: "video", src: "/images/blog/sacred-vitality/xheal-stand.mp4", poster: "/images/blog/sacred-vitality/xheal-stand-poster.jpg", alt: "The xHeal display at Sacred Vitality", caption: "A look at the xHeal stand at the Royal Society of Medicine." },
+          { type: "video", src: "/images/blog/sacred-vitality/event-conversations.mp4", poster: "/images/blog/sacred-vitality/event-conversations-poster.jpg", alt: "Conversations on the exhibitor floor at Sacred Vitality", caption: "Conversations on the exhibitor floor during Sacred Vitality." },
+        ],
+      },
+    ],
+    content: `<p>I came away from Sacred Vitality genuinely impressed. On 3 October, we took xHeal to the Royal Society of Medicine in London for <a href="https://sacredvitality.levitasgroup.com/">Sacred Vitality</a>, the longevity conference organised by Levitas Group. The setting was special. The people made the day.</p>
+<p>We gave around 80 demos, showing both the xHeal mobile app and Provider Workspace. What stayed with me was not just the number. It was the chance to put the product in front of people working in health every day, watch what caught their attention, and hear their questions directly.</p>
+<!--blog-media:walkthrough-->
+<h2>The people made the event</h2>
+<p>It was a pleasure to meet the whole Levitas Clinic team and spend time with people from <a href="https://biogena.com/en">BIOGENA</a>, <a href="https://youthandearth.com/">Youth &amp; Earth</a>, <a href="https://www.londonnootropics.com/">London Nootropics</a>, and more. I also met <a href="https://www.instagram.com/brent.bruning/">Brent Bruning</a>, founder of The Power in Your Hands and one of the event's speakers.</p>
+<p>These were different brands and teams, brought together by an interest in health, wellbeing, and longevity. We were not spending the day only with other software founders. We were talking with the people building products, running practices, and working with clients.</p>
+<p>Thank you to everyone who stopped, tried xHeal, and shared their feedback. Those exchanges were the best part of the day.</p>
+<!--blog-media:event-->
+<h2>Around 80 demos, across both sides of xHeal</h2>
+<p>Throughout the day, we moved between the <a href="/">mobile app</a> and <a href="/professionals">Provider Workspace</a>. Showing them together made the relationship easier to explain.</p>
+<p>The app brings a person's health records, wearable data, and daily notes into one place. They can look back through their history, ask questions about the information they have, and prepare for an appointment without relying only on memory.</p>
+<p>Provider Workspace brings the practice into that picture. Practitioners can review the reports, wearable trends, and symptom notes a client chooses to share, alongside bookings and documents. The client keeps control of what crosses into the appointment.</p>
+<p>We covered that workflow in more detail in <a href="/blog/xheal-provider-workspace">our introduction to Provider Workspace</a>. At Sacred Vitality, we could demonstrate it alongside the app and hear people's reactions in the room.</p>
+<h2>Another London event, another chance to listen</h2>
+<p>A few weeks earlier, we had shown xHeal at the <a href="/blog/xheal-at-health-optimisation-summit">Health Optimisation Summit</a>. Sacred Vitality gave us another opportunity to step outside our own working environment and meet people with different experiences of health and care.</p>
+<p>Explaining a feature on a website is one thing. Showing it to someone, seeing where they pause, and hearing what they ask next is different. Those conversations help us understand how the product fits into a person's day or a practice's existing work.</p>
+<p>The feedback on both the app and the workspace was excellent. I left encouraged by the response and grateful that so many people gave us their time during a packed event.</p>
+<h2>Thank you, Sacred Vitality</h2>
+<p>Thank you to Levitas Group and the whole Levitas Clinic team for bringing everyone together at the Royal Society of Medicine. And thank you to the people and brands we met. I left London energised by the conversations and excited to keep building xHeal.</p>
+<p>If you would like to see the practice side for yourself, <a href="/professionals#book-demo">book a Provider Workspace demo</a>. To explore the personal side, <a href="https://apps.apple.com/us/app/xheal/id6748074977">download xHeal for iOS</a>.</p>`,
+  },
+  {
+    slug: "xheal-at-health-optimisation-summit",
+    title: "They Wanted Their Own Version: xHeal at the Health Optimisation Summit",
+    seoTitle: "xHeal at the Health Optimisation Summit",
+    date: "Sep 26, 2026",
+    publishAt: "2026-09-26T09:00:00+01:00",
+    excerpt: "More than 230 demos at booth B57 in London, and a question from practitioners: could their clinic use xHeal under its own brand?",
+    metaDescription: "More than 230 xHeal demos in London revealed what practices wanted to know about Provider Workspace, client consent, and working under their own brand.",
+    image: "/images/blog/health-optimisation-summit-camera-vitals.jpg",
+    imageAlt: "An attendee trying the live camera-based vitals demonstration at the xHeal booth",
+    imagePosition: "50% 72%",
+    category: "product-stories",
+    author: blogAuthors.team,
+    readingTime: 6,
+    relatedSlugs: ["xheal-provider-workspace", "xheal-at-sacred-vitality", "xheal-v2-launches-ios-eu-us"],
+    media: [
+      {
+        id: "booth",
+        label: "The xHeal team at booth B57 in London",
+        items: [
+          { type: "image", src: "/images/blog/health-optimisation-summit-camera-vitals.jpg", alt: "An attendee trying the live Camera Vitals demo on a laptop at the xHeal booth", caption: "A live camera-based vitals demonstration on the stand, separate from the mobile app walkthrough." },
+          { type: "image", src: "/images/blog/health-optimisation-summit-booth.jpg", alt: "Two xHeal team members talking with an attendee beside a screen reading Make every visit build on the last" },
+          { type: "image", src: "/images/blog/health-optimisation-summit-demo.jpg", alt: "An xHeal team member demonstrating Provider Workspace to two attendees" },
+          { type: "image", src: "/images/blog/health-optimisation-summit-connection.jpg", alt: "An xHeal team member with an attendee in front of the 1n exhibitor booth" },
+        ],
+      },
+      {
+        id: "floor",
+        label: "Teams we met on the exhibitor floor",
+        items: [
+          { type: "image", src: "/images/blog/health-optimisation-summit-altheome.jpg", alt: "Two xHeal team members at the Altheome stand" },
+          { type: "image", src: "/images/blog/health-optimisation-summit-omnibiotic.jpg", alt: "An xHeal team member with a visitor at the OMNI Biotic stand" },
+          { type: "image", src: "/images/blog/health-optimisation-summit-better-guts.jpg", alt: "An xHeal team member and a visitor in front of the Better Guts stand" },
+          { type: "image", src: "/images/blog/health-optimisation-summit-one-device.jpg", alt: "An xHeal team member with two visitors and three OneDevice staff" },
+          { type: "image", src: "/images/blog/health-optimisation-summit-nutrizen.jpg", alt: "An xHeal team member with two visitors at the NutriZen Wellness Centre stand" },
+        ],
+      },
+    ],
+    content: `<p>Three days. More than 230 demos. One question that came back again and again.</p>
+<p>In September, the whole xHeal team ran booth B57 at the <a href="https://uk.healthoptimisation.com/">Health Optimisation Summit</a> in London, at the Business Design Centre in Islington. Around 4,250 people came through the event, alongside 141 brands and more than 60 speakers.</p>
+<p>On the stand, we had the client app, Provider Workspace, and a live camera-based vitals demonstration. Visitors could sit down and try a demonstration of heart rate, breathing rate, and HRV measurement from a laptop camera. It was a conversation starter on the stand, not a claim that the mobile app provides a diagnostic measurement.</p>
+<p>We wanted to understand whether a clinic would put xHeal in front of its own clients. The conversations quickly moved beyond trying an app.</p>
+<!--blog-media:booth-->
+<h2>The booth was the right room</h2>
+<p>The event ran across three days. Friday 11 September was the first Business of Health Day, a smaller gathering capped at 150 tickets for founders, investors, and operators. The main Summit followed on Saturday and Sunday.</p>
+<p>We spent our time on the exhibitor floor. That turned out to be the right place to learn. Practitioners stopped at the stand with a practical question: would this make their work better?</p>
+<p>A live demo lets someone test that question against the way their practice already works. They can ask where a lab report goes, what the client shares, and what happens after the consultation.</p>
+<h2>The rest of the floor</h2>
+<p>We met teams working across diagnostics, nutrition, hardware, and clinical services. Among those we photographed were Altheome, OMNI-BiOTiC, Better Guts, OneDevice, and NutriZen Wellness Centre.</p>
+<p>They were approaching health from different directions. Talking with them helped us see where a shared health history could fit alongside the products and services people already use. Meeting a team at the event does not imply a partnership or an endorsement of its products.</p>
+<!--blog-media:floor-->
+<h2>The question was not about the app</h2>
+<p>The recurring question was not how many biomarkers xHeal tracks. It was closer to: could our clinic use this infrastructure under our own brand, with the clients we already have?</p>
+<p>That is why xHeal has two connected experiences. A person uses the app to bring records, wearable data, symptom notes, and everyday context into a dated history. A practice uses <a href="/professionals">Provider Workspace</a> to work with the context the client has agreed to share.</p>
+<p>We had introduced the workspace a few weeks before the Summit, so we could show the workflow rather than describe a future feature. The important part was the loop: a client records information, shares selected context for an appointment, and receives documents and results back from the practice.</p>
+<h2>Why choosing what to share mattered</h2>
+<p>Practitioners recognised the consent boundary immediately. A client may not want to share everything. A practice needs to know which records and notes it can actually review.</p>
+<p>With xHeal, the client makes that choice per appointment. The practice works with the agreed context rather than assuming blanket access. That makes the boundary something a practitioner can explain to the person in front of them.</p>
+<p>We explain the process in <a href="/blog/xheal-provider-workspace">our Provider Workspace introduction</a>. What London added was direct feedback: practitioners reached for this part of the demo without needing a long explanation.</p>
+<h2>What the follow-up requests told us</h2>
+<p>Several serious conversations ended with requests for our master service agreement and NDA template. Those requests were not signed partnerships, and we are not presenting them as such. They showed that organisations were evaluating how they might work with the product commercially.</p>
+<p>Other questions exposed work we still needed to clarify. How would xHeal fit beside software a practice already runs? What would white-label setup involve? Who would handle onboarding and support?</p>
+<p>We did not have every answer on the stand. Those are questions for detailed follow-up, not promises to improvise during a trade show.</p>
+<h2>What comes after London</h2>
+<p>The consistent request was for a health picture that a client can keep and a practice can contribute to, without losing the client's control over their information. The Summit helped us understand how practitioners describe that need in their own words.</p>
+<p>Thank you to Tim Gray and everyone at Health Optimisation, and to our team for three days of demos. If your practice wants to explore the workflow, <a href="/professionals#book-demo">book a Provider Workspace demo</a> and we will walk through it against the way you work.</p>`,
+  },
+  {
+    slug: "xheal-provider-workspace",
+    title: "xHeal Now Has a Provider Side: Introducing Provider Workspace",
+    seoTitle: "Introducing xHeal Provider Workspace",
+    date: "Aug 28, 2026",
+    publishAt: "2026-08-28T09:00:00+03:00",
+    excerpt: "Review the health context a client chooses to share, send documents back, and manage services and bookings in the practice-facing side of xHeal.",
+    metaDescription: "Meet xHeal Provider Workspace: services, bookings, shared client health context, documents, and analytics, connected to the app your clients use.",
+    image: "/images/products/xheal-provider-workspace-demo-poster.jpg",
+    imageAlt: "A demonstration of the xHeal app and Provider Workspace sharing client health context",
+    imageFit: "contain",
+    previewVideo: "/images/products/xheal-provider-workspace-demo.mp4",
+    category: "product-updates",
+    author: blogAuthors.team,
+    readingTime: 4,
+    relatedSlugs: ["xheal-at-health-optimisation-summit", "xheal-at-sacred-vitality", "xheal-v2-launches-ios-eu-us"],
+    media: [
+      {
+        id: "workspace",
+        label: "The client app and Provider Workspace",
+        items: [
+          { type: "image", src: "/images/blog/xheal-provider-workspace-client-logs.jpg", alt: "The iPhone Log New Flare-Up form where a client records symptoms and chooses what to share" },
+          { type: "image", src: "/images/blog/xheal-provider-workspace-practice-review.jpg", alt: "Provider Workspace on a laptop showing a client's shared records, documents, and reported flare-ups" },
+          { type: "image", src: "/images/blog/xheal-provider-workspace.jpg", alt: "The clinic analytics view with revenue, appointments, utilisation, and shared health context" },
+          { type: "image", src: "/images/blog/xheal-provider-workspace-both-sides.jpg", alt: "The client app and Provider Workspace side by side, logged by the client and seen by the provider" },
+        ],
+      },
+      {
+        id: "demo",
+        label: "A client logs a flare-up and the practice sees it",
+        items: [{ type: "video", src: "/images/products/xheal-provider-workspace-demo.mp4", webm: "/images/products/xheal-provider-workspace-demo.webm", poster: "/images/products/xheal-provider-workspace-demo-poster.jpg", alt: "Demonstration of a client logging a flare-up, sharing context, and receiving a report from the practice", caption: "A client logs a flare-up and chooses what to share. The practice reviews it and sends a report back. Demonstration data." }],
+      },
+    ],
+    content: `<p>Your health history should not stop at the appointment door. You can gather records, connect Apple Health, and log what changes between visits, but that work is less useful if your practitioner has to start from memory again.</p>
+<p><a href="/professionals">Provider Workspace</a> connects the practice to the health context you choose to share. It is the practice-facing side of xHeal, bringing bookings, client information, and documents into the same workflow.</p>
+<!--blog-media:workspace-->
+<h2>One product, two doors</h2>
+<p>For individuals, xHeal is the app where records, wearable trends, daily notes, and questions come together. For practices, Provider Workspace is where the information a client agrees to share becomes available for the consultation.</p>
+<p>The workspace brings together six areas:</p>
+<ul>
+<li><strong>Analytics:</strong> Review revenue, demand, capacity, utilisation, and no-shows.</li>
+<li><strong>Services:</strong> Publish what the practice offers and make it available for booking.</li>
+<li><strong>Appointments:</strong> Follow a booking from confirmation through completion.</li>
+<li><strong>Clients:</strong> Review the records, trends, and notes each person has chosen to share.</li>
+<li><strong>Documents:</strong> Keep reports and files against the client profile.</li>
+<li><strong>Intent:</strong> Keep the client's goals and priorities in view before the consultation.</li>
+</ul>
+<p>That last area matters. A useful consultation starts with what the person wants to discuss, not just the measurements available on a screen.</p>
+<h2>The loop, in three steps</h2>
+<ol>
+<li><strong>The practice publishes its services.</strong> A client can then book an appointment inside xHeal.</li>
+<li><strong>The client chooses what to share.</strong> The choice happens per appointment, rather than granting blanket access to everything in the app.</li>
+<li><strong>The practice reviews the shared history and writes back.</strong> Relevant documents and updates can return to the client's record after the visit.</li>
+</ol>
+<p>That return path is important. Reading a history is only half the exchange. Reports, consultation summaries, care plans, and other documents need a place in the person's continuing timeline.</p>
+<!--blog-media:demo-->
+<h2>Why the client decides</h2>
+<p>Health context is personal. Someone may want to share a lab report and recent symptom notes for one appointment without opening their entire history.</p>
+<p>Provider Workspace is built around that boundary. The client chooses the context for the booking, and the practice works with what has been shared. The analytics view also shows how many upcoming visits have shared health context, making the distinction visible rather than leaving it buried in a policy.</p>
+<p>For practitioners, that makes it easier to explain the workflow. For clients, it keeps the decision about sharing attached to a specific appointment.</p>
+<h2>For practices</h2>
+<p>If you run a longevity, functional-health, or preventive practice, Provider Workspace gives you a way to review the information clients collect between visits and contribute to the same record afterwards.</p>
+<p>Our <a href="/professionals#pricing">professional plans</a> describe the current Partner and Enterprise options. Use that page for current pricing and terms, rather than relying on the details of a launch announcement.</p>
+<p><a href="/professionals#book-demo">Book a demo</a> and we will walk through the workspace against the way your practice works. If you prefer to email first, contact <a href="mailto:support@xheal.ai">support@xheal.ai</a>.</p>`,
+  },
   // ─── PRODUCT UPDATES ────────────────────────────────────
   {
     slug: "xheal-v2-launches-ios-eu-us",
@@ -219,7 +466,9 @@ const blogPostsEn: BlogPost[] = [
       "The new xHeal experience brings your daily Snapshot, routines, Timeline, chat, reports, nutrition, workouts, and mindfulness into one iOS app.",
     metaDescription:
       "xHeal v2 launches July 20, 2026 on iOS in the European Union and United States, bringing its core daily wellness journeys into one app.",
-    image: "/images/blog-default-cover.avif",
+    image: "/images/blog/xheal-v2-release-phone.webp",
+    imageAlt: "xHeal V2 running inside an iPhone frame, showing Health Status and Today's Snapshot",
+    imageFit: "contain",
     category: "product-updates",
     author: blogAuthors.team,
     readingTime: 4,
@@ -228,9 +477,22 @@ const blogPostsEn: BlogPost[] = [
       "four-everyday-journeys-xheal-v2",
       "six-months-building-xheal-v2",
     ],
+    media: [{
+      id: "product-walkthrough",
+      label: "Explore the xHeal app",
+      items: [{
+        type: "video",
+        src: "/images/blog/sacred-vitality/xheal-overview.mp4",
+        poster: "/images/blog/sacred-vitality/xheal-overview-poster.jpg",
+        alt: "A walkthrough of the xHeal app and its connected health experience",
+        caption: "Explore the connected xHeal experience in this product walkthrough.",
+      }],
+    }],
     content: `<p>Today, xHeal v2 begins its launch on iOS in the European Union and the United States. This release is the result of six months spent rebuilding the everyday experience around a straightforward question: how can health information become easier to understand and use?</p>
 
 <p>The answer is not one score or one AI response. It is a connected set of daily journeys that helps you see your current context, follow a routine, keep a useful history, and prepare better questions.</p>
+
+<!--blog-media:product-walkthrough-->
 
 <h2>What is included in xHeal v2</h2>
 <ul>

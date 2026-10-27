@@ -10,7 +10,8 @@ const sources = [
   "images/closing-phone.webp", "images/screens-hero.webp",
   ...workspace,
   ...portraits,
-  ...(await readdir("public/images/blog")).filter((file) => /\.(png|jpe?g|webp)$/.test(file)).map((file) => `images/blog/${file}`),
+  ...(await readdir("public/images/blog", { recursive: true })).filter((file) => /\.(png|jpe?g|webp)$/.test(file)).map((file) => `images/blog/${file}`),
+  "images/products/xheal-provider-workspace-demo-poster.jpg",
   ...(await readdir("public/images/screenshots")).filter((file) => /\.(png|jpe?g|webp)$/.test(file)).map((file) => `images/screenshots/${file}`),
 ];
 await mkdir("public/images/optimized", { recursive: true });

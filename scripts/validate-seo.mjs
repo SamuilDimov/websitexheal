@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import ts from "typescript";
 
@@ -59,6 +59,23 @@ for (const locale of routing.locales) {
   const renderedTitles = new Map();
 
   for (const post of getBlogPosts(locale)) {
+    const mediaIds = [...post.content.matchAll(/<!--blog-media:([a-z0-9-]+)-->/g)].map((match) => match[1]);
+    const media = post.media ?? [];
+    if (media.length && post.imageSlider) errors.push(`${locale}/${post.slug} mixes article media with the legacy slider`);
+    if (new Set(mediaIds).size !== mediaIds.length || new Set(media.map(({ id }) => id)).size !== media.length) {
+      errors.push(`${locale}/${post.slug} has duplicate media IDs`);
+    }
+    if (mediaIds.length !== media.length || media.some(({ id, items }) => !mediaIds.includes(id) || items.length === 0)) {
+      errors.push(`${locale}/${post.slug} has mismatched media markers or empty media`);
+    }
+    const assets = [post.image, post.previewVideo, ...media.flatMap(({ items }) => items.flatMap((item) =>
+      item.type === "video" ? [item.src, item.poster, item.webm] : [item.src]
+    ))].filter(Boolean);
+    for (const asset of assets) {
+      if (!asset.startsWith("/") || !existsSync(new URL(`../public${asset}`, import.meta.url))) {
+        errors.push(`${locale}/${post.slug} is missing local media: ${asset}`);
+      }
+    }
     const sliderMarkerCount = post.content.split(
       BLOG_IMAGE_SLIDER_MARKER,
     ).length - 1;

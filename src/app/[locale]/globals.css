@@ -615,6 +615,7 @@ blockquote {
 }
 
 .rich-text h2 {
+  scroll-margin-top: 112px;
   margin-top: 48px;
   margin-bottom: 20px;
   font-size: 32px;

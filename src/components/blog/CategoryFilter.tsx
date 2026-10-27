@@ -16,12 +16,13 @@ export default function CategoryFilter({
   allLabel,
 }: CategoryFilterProps) {
   return (
-    <div className="flex flex-wrap gap-2 justify-center">
+    <div className="-mx-6 flex gap-2 overflow-x-auto px-6 pb-1 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
       <button
         type="button"
         onClick={() => onCategoryChange("all")}
-        className="chip"
+        className="chip shrink-0"
         data-active={activeCategory === "all"}
+        aria-pressed={activeCategory === "all"}
       >
         {allLabel}
       </button>
@@ -30,8 +31,9 @@ export default function CategoryFilter({
           key={category.slug}
           type="button"
           onClick={() => onCategoryChange(category.slug)}
-          className="chip"
+          className="chip shrink-0"
           data-active={activeCategory === category.slug}
+          aria-pressed={activeCategory === category.slug}
         >
           {category.label}
         </button>

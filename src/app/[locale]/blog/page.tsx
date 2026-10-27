@@ -22,11 +22,11 @@ export default async function BlogPage({
 
   return (
     <>
-      <PageHeader title={t("heroTitle")} lead={t("heroSubtitle")} />
+      <PageHeader title={t("heroTitle")} lead={t("heroSubtitle")} size="display2" />
 
       {/* Category filter + Posts */}
       <section className="bg-xbg">
-        <div className="x-container flex flex-col gap-10 pb-20 pt-4">
+        <div className="x-container flex flex-col gap-8 pb-20 pt-2 md:gap-10 md:pb-28">
           <BlogGrid
             posts={posts}
             categories={categories}

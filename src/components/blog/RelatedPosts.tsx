@@ -13,12 +13,16 @@ export default async function RelatedPosts({ currentSlug }: RelatedPostsProps) {
     getLocale(),
   ]);
   const related: BlogSummary[] = getRelatedPosts(currentSlug, 3, locale).map(
-    ({ slug, title, date, excerpt, image, category, author, readingTime, featured }) => ({
+    ({ slug, title, date, excerpt, image, previewVideo, imageAlt, imageFit, imagePosition, category, author, readingTime, featured }) => ({
       slug,
       title,
       date,
       excerpt,
       image,
+      previewVideo,
+      imageAlt,
+      imageFit,
+      imagePosition,
       category,
       author: { name: author.name, image: author.image },
       readingTime,
@@ -37,7 +41,7 @@ export default async function RelatedPosts({ currentSlug }: RelatedPostsProps) {
   return (
     <div className="mt-16 pt-10 border-t border-xborder">
       <h2 className="t-h2 text-xprimary mb-6">{t("keepReading")}</h2>
-      <div className="grid grid-cols-3 gap-5 max-[991px]:grid-cols-2 max-[767px]:grid-cols-1">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
         {related.map((post) => (
           <BlogCard
             key={post.slug}

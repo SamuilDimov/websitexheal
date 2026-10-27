@@ -143,6 +143,168 @@
       }
     ]
   },
+  "/images/blog/health-optimisation-summit-altheome.jpg": {
+    "width": 2048,
+    "height": 1536,
+    "variants": [
+      {
+        "src": "/images/optimized/blog-health-optimisation-summit-altheome-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/blog-health-optimisation-summit-altheome-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/blog-health-optimisation-summit-altheome-1280.webp",
+        "width": 1280
+      }
+    ]
+  },
+  "/images/blog/health-optimisation-summit-better-guts.jpg": {
+    "width": 2048,
+    "height": 1536,
+    "variants": [
+      {
+        "src": "/images/optimized/blog-health-optimisation-summit-better-guts-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/blog-health-optimisation-summit-better-guts-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/blog-health-optimisation-summit-better-guts-1280.webp",
+        "width": 1280
+      }
+    ]
+  },
+  "/images/blog/health-optimisation-summit-booth.jpg": {
+    "width": 5712,
+    "height": 4284,
+    "variants": [
+      {
+        "src": "/images/optimized/blog-health-optimisation-summit-booth-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/blog-health-optimisation-summit-booth-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/blog-health-optimisation-summit-booth-1280.webp",
+        "width": 1280
+      }
+    ]
+  },
+  "/images/blog/health-optimisation-summit-camera-vitals.jpg": {
+    "width": 5712,
+    "height": 4284,
+    "variants": [
+      {
+        "src": "/images/optimized/blog-health-optimisation-summit-camera-vitals-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/blog-health-optimisation-summit-camera-vitals-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/blog-health-optimisation-summit-camera-vitals-1280.webp",
+        "width": 1280
+      }
+    ]
+  },
+  "/images/blog/health-optimisation-summit-connection.jpg": {
+    "width": 2316,
+    "height": 3088,
+    "variants": [
+      {
+        "src": "/images/optimized/blog-health-optimisation-summit-connection-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/blog-health-optimisation-summit-connection-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/blog-health-optimisation-summit-connection-1280.webp",
+        "width": 1280
+      }
+    ]
+  },
+  "/images/blog/health-optimisation-summit-demo.jpg": {
+    "width": 4284,
+    "height": 5712,
+    "variants": [
+      {
+        "src": "/images/optimized/blog-health-optimisation-summit-demo-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/blog-health-optimisation-summit-demo-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/blog-health-optimisation-summit-demo-1280.webp",
+        "width": 1280
+      }
+    ]
+  },
+  "/images/blog/health-optimisation-summit-nutrizen.jpg": {
+    "width": 2048,
+    "height": 1536,
+    "variants": [
+      {
+        "src": "/images/optimized/blog-health-optimisation-summit-nutrizen-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/blog-health-optimisation-summit-nutrizen-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/blog-health-optimisation-summit-nutrizen-1280.webp",
+        "width": 1280
+      }
+    ]
+  },
+  "/images/blog/health-optimisation-summit-omnibiotic.jpg": {
+    "width": 2048,
+    "height": 1536,
+    "variants": [
+      {
+        "src": "/images/optimized/blog-health-optimisation-summit-omnibiotic-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/blog-health-optimisation-summit-omnibiotic-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/blog-health-optimisation-summit-omnibiotic-1280.webp",
+        "width": 1280
+      }
+    ]
+  },
+  "/images/blog/health-optimisation-summit-one-device.jpg": {
+    "width": 2048,
+    "height": 1536,
+    "variants": [
+      {
+        "src": "/images/optimized/blog-health-optimisation-summit-one-device-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/blog-health-optimisation-summit-one-device-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/blog-health-optimisation-summit-one-device-1280.webp",
+        "width": 1280
+      }
+    ]
+  },
   "/images/blog/hidden-triggers.jpg": {
     "width": 1024,
     "height": 1024,
@@ -269,6 +431,88 @@
       }
     ]
   },
+  "/images/blog/sacred-vitality/event-conversations-poster.jpg": {
+    "width": 480,
+    "height": 854,
+    "variants": [
+      {
+        "src": "/images/optimized/blog-sacred-vitality-event-conversations-poster-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/blog-sacred-vitality-event-conversations-poster-480.webp",
+        "width": 480
+      }
+    ]
+  },
+  "/images/blog/sacred-vitality/meeting-at-hinnao.jpg": {
+    "width": 1200,
+    "height": 1600,
+    "variants": [
+      {
+        "src": "/images/optimized/blog-sacred-vitality-meeting-at-hinnao-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/blog-sacred-vitality-meeting-at-hinnao-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/blog-sacred-vitality-meeting-at-hinnao-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "/images/blog/sacred-vitality/meeting-at-the-event.jpg": {
+    "width": 900,
+    "height": 1600,
+    "variants": [
+      {
+        "src": "/images/optimized/blog-sacred-vitality-meeting-at-the-event-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/blog-sacred-vitality-meeting-at-the-event-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/blog-sacred-vitality-meeting-at-the-event-900.webp",
+        "width": 900
+      }
+    ]
+  },
+  "/images/blog/sacred-vitality/xheal-overview-poster.jpg": {
+    "width": 1280,
+    "height": 720,
+    "variants": [
+      {
+        "src": "/images/optimized/blog-sacred-vitality-xheal-overview-poster-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/blog-sacred-vitality-xheal-overview-poster-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/blog-sacred-vitality-xheal-overview-poster-1280.webp",
+        "width": 1280
+      }
+    ]
+  },
+  "/images/blog/sacred-vitality/xheal-stand-poster.jpg": {
+    "width": 480,
+    "height": 854,
+    "variants": [
+      {
+        "src": "/images/optimized/blog-sacred-vitality-xheal-stand-poster-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/blog-sacred-vitality-xheal-stand-poster-480.webp",
+        "width": 480
+      }
+    ]
+  },
   "/images/blog/sleep-stress-nutrition.jpg": {
     "width": 1024,
     "height": 1024,
@@ -302,6 +546,114 @@
       {
         "src": "/images/optimized/blog-specialist-report-1024.webp",
         "width": 1024
+      }
+    ]
+  },
+  "/images/blog/xheal-google-play.webp": {
+    "width": 1200,
+    "height": 800,
+    "variants": [
+      {
+        "src": "/images/optimized/blog-xheal-google-play-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/blog-xheal-google-play-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/blog-xheal-google-play-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "/images/blog/xheal-provider-workspace-both-sides.jpg": {
+    "width": 1920,
+    "height": 1080,
+    "variants": [
+      {
+        "src": "/images/optimized/blog-xheal-provider-workspace-both-sides-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/blog-xheal-provider-workspace-both-sides-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/blog-xheal-provider-workspace-both-sides-1280.webp",
+        "width": 1280
+      }
+    ]
+  },
+  "/images/blog/xheal-provider-workspace-client-logs.jpg": {
+    "width": 1920,
+    "height": 1080,
+    "variants": [
+      {
+        "src": "/images/optimized/blog-xheal-provider-workspace-client-logs-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/blog-xheal-provider-workspace-client-logs-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/blog-xheal-provider-workspace-client-logs-1280.webp",
+        "width": 1280
+      }
+    ]
+  },
+  "/images/blog/xheal-provider-workspace-practice-review.jpg": {
+    "width": 1920,
+    "height": 1080,
+    "variants": [
+      {
+        "src": "/images/optimized/blog-xheal-provider-workspace-practice-review-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/blog-xheal-provider-workspace-practice-review-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/blog-xheal-provider-workspace-practice-review-1280.webp",
+        "width": 1280
+      }
+    ]
+  },
+  "/images/blog/xheal-provider-workspace.jpg": {
+    "width": 2936,
+    "height": 1658,
+    "variants": [
+      {
+        "src": "/images/optimized/blog-xheal-provider-workspace-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/blog-xheal-provider-workspace-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/blog-xheal-provider-workspace-1280.webp",
+        "width": 1280
+      }
+    ]
+  },
+  "/images/blog/xheal-v2-release-phone.webp": {
+    "width": 807,
+    "height": 1400,
+    "variants": [
+      {
+        "src": "/images/optimized/blog-xheal-v2-release-phone-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/blog-xheal-v2-release-phone-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/blog-xheal-v2-release-phone-807.webp",
+        "width": 807
       }
     ]
   },
@@ -400,6 +752,24 @@
       {
         "src": "/images/optimized/nikolay-m-384.webp",
         "width": 384
+      }
+    ]
+  },
+  "/images/products/xheal-provider-workspace-demo-poster.jpg": {
+    "width": 1920,
+    "height": 1080,
+    "variants": [
+      {
+        "src": "/images/optimized/products-xheal-provider-workspace-demo-poster-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/products-xheal-provider-workspace-demo-poster-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/products-xheal-provider-workspace-demo-poster-1280.webp",
+        "width": 1280
       }
     ]
   },

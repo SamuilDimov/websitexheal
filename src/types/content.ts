@@ -14,6 +14,10 @@ export interface BlogSummary {
   date: string;
   excerpt: string;
   image: string;
+  previewVideo?: string;
+  imageAlt?: string;
+  imageFit?: "cover" | "contain";
+  imagePosition?: string;
   category: BlogCategory;
   author: {
     name: string;
