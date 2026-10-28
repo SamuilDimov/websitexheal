@@ -7,10 +7,10 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
-      // `/llms.txt` is published content and has to outrank the wildcard below.
-      // Google resolves conflicts by the longest matching path, and "/llms.txt"
-      // is longer than "/*.txt$", so the allow wins.
-      allow: ["/", "/llms.txt"],
+      // `/llms.txt` and `/llms-full.txt` are published content and have to
+      // outrank the wildcard below. Google resolves conflicts by the longest
+      // matching path, and both are longer than "/*.txt$", so the allow wins.
+      allow: ["/", "/llms.txt", "/llms-full.txt"],
       // The static export writes a React Server Component payload beside every
       // route (`/about.txt`, `/en/about/__next._tree.txt`). CloudFront serves
       // them as text/plain with no canonical tag and no noindex, which makes

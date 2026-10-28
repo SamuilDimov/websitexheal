@@ -40,6 +40,7 @@ test("leaves public files and Next assets unchanged", () => {
   for (const uri of [
     "/robots.txt",
     "/llms.txt",
+    "/llms-full.txt",
     "/sitemap.xml",
     "/google9d80d9bffb68e2b1.html",
     "/images/logo.svg",

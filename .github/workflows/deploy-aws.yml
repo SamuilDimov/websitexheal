@@ -147,6 +147,16 @@ jobs:
             --include "*.xml" \
             --cache-control "public,max-age=0,must-revalidate" \
             --only-show-errors
+          # S3 guesses `text/plain` without a charset, which garbles non-ASCII
+          # article text in browsers and some crawlers.
+          aws s3 cp out/ "s3://$S3_BUCKET/" \
+            --recursive \
+            --exclude "*" \
+            --include "llms.txt" \
+            --include "llms-full.txt" \
+            --content-type "text/plain; charset=utf-8" \
+            --cache-control "public,max-age=0,must-revalidate" \
+            --only-show-errors
           aws s3 cp out/vendor/maplibre/ "s3://$S3_BUCKET/vendor/maplibre/" \
             --recursive \
             --exclude "*" \

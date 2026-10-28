@@ -515,7 +515,11 @@ async function assertRobotsRules() {
     return;
   }
 
-  for (const directive of ["Disallow: /*.txt$", "Allow: /llms.txt"]) {
+  for (const directive of [
+    "Disallow: /*.txt$",
+    "Allow: /llms.txt",
+    "Allow: /llms-full.txt",
+  ]) {
     if (!robots.body.includes(directive)) {
       fail(`/robots.txt: missing "${directive}"`);
     }
@@ -531,6 +535,7 @@ async function assertRobotsRules() {
     ["/blog", true],
     ["/sitemap.xml", true],
     ["/llms.txt", true],
+    ["/llms-full.txt", true],
     ["/en.txt", false],
     ["/bg.txt", false],
     ["/about.txt", false],
@@ -655,6 +660,25 @@ async function assertSpecialRoutes() {
       if (/^\/(en|bg)(?:\/|$)/.test(url.pathname)) {
         fail(`${route}: public URL contains a locale prefix`);
       }
+    }
+  }
+
+  // Articles cite external sources, so only the canonical document URLs are
+  // held to the public origin here.
+  const full = await requestPublic(`${PUBLIC_ORIGIN}/llms-full.txt`);
+  if (full.status !== 200) {
+    fail(`/llms-full.txt: expected 200, received ${full.status}`);
+  } else {
+    const canonicals = [...full.body.matchAll(/^- URL: (\S+)$/gm)].map((m) => m[1]);
+    if (canonicals.length === 0) fail("/llms-full.txt: expected article URLs");
+    for (const value of canonicals) {
+      const url = new URL(value);
+      if (url.origin !== PUBLIC_ORIGIN || /^\/(en|bg)(?:\/|$)/.test(url.pathname)) {
+        fail(`/llms-full.txt: ${value} is not a public canonical URL`);
+      }
+    }
+    if (/<[a-z][a-z0-9]*\b[^>]*>/i.test(full.body)) {
+      fail("/llms-full.txt: contains unconverted HTML");
     }
   }
 }

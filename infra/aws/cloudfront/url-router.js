@@ -131,7 +131,12 @@ function handler(event) {
   }
 
   if (uri.endsWith(".txt")) {
-    if (uri === "/robots.txt" || uri === "/llms.txt" || uri === "/404.txt") {
+    if (
+      uri === "/robots.txt" ||
+      uri === "/llms.txt" ||
+      uri === "/llms-full.txt" ||
+      uri === "/404.txt"
+    ) {
       return request;
     }
 

@@ -40,6 +40,8 @@ for (const requiredFile of [
   "en.html",
   "en.txt",
   "google9d80d9bffb68e2b1.html",
+  "llms-full.txt",
+  "llms.txt",
   "robots.txt",
   "sitemap.xml",
 ]) {
