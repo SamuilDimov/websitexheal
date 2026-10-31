@@ -14,6 +14,7 @@ import JsonLd from "@/components/JsonLd";
 import { siteIdentity } from "@/lib/structured-data";
 import MarketingInteractions from "@/components/MarketingInteractions";
 import AudienceProvider from "@/components/AudienceProvider";
+import { themeScript } from "@/lib/theme-script";
 
 // One typeface and three weights throughout the English-only site.
 const manrope = Manrope({
@@ -71,8 +72,11 @@ export default async function LocaleLayout({ children, params }: Props) {
       className={manrope.variable}
       data-surface="light"
       data-scroll-behavior="smooth"
+      // The theme script may switch data-surface before hydration.
+      suppressHydrationWarning
     >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         {/*
           One-time cleanup of legacy cookie-consent storage from the old
           deploy. The site is now cookieless and no longer reads or writes

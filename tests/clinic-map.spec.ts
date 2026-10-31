@@ -47,17 +47,15 @@ test("unconnected profile has sourced contact details and preserves correction i
   await expect(page.getByLabel("Official website", { exact: true })).toHaveValue("https://holosophy.co.uk/");
 });
 
-test("switching audiences retains clinic filters and the selected provider", async ({ page }) => {
+test("history after an audience switch restores clinic filters and the selected provider", async ({ page }) => {
   await page.route("https://tiles.openfreemap.org/**", (route) => route.abort());
   await page.goto("/clinics?audience=practices&country=united-kingdom&selected=holosophy-london");
   await expect(page.locator(".clinic-preview")).toContainText("Holosophy");
   await expect(page.locator(".clinic-result")).toHaveCount(4);
   await page.locator(".nav-capsule").getByRole("link", { name: "For you", exact: true }).click();
-  await expect(page).toHaveURL("/clinics?country=united-kingdom&selected=holosophy-london");
-  await expect(page.getByLabel("Country", { exact: true })).toHaveValue("united-kingdom");
-  await expect(page.locator(".clinic-preview")).toContainText("Holosophy");
-  await expect(page.locator(".clinic-result")).toHaveCount(4);
+  await expect(page).toHaveURL("/");
   await page.goBack();
+  await expect(page).toHaveURL("/clinics?audience=practices&country=united-kingdom&selected=holosophy-london");
   await expect(page.locator(".page-wrapper")).toHaveAttribute("data-audience", "practices");
   await expect(page.locator(".clinic-preview")).toContainText("Holosophy");
   await page.getByLabel("Country", { exact: true }).selectOption("germany");

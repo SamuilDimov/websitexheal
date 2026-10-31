@@ -4,6 +4,7 @@ import { getAllGuides } from "@/data/guides";
 import { routing } from "@/i18n/routing";
 import { absoluteUrl, localizedPath } from "@/lib/site";
 import { getCities, getClinics, getCountries } from "@/data/clinic-catalog";
+import { proFeatureHref, proFeatures } from "@/data/pro-features/registry";
 
 const LOCALES = routing.locales;
 const ENGLISH_LOCALE = routing.defaultLocale;
@@ -11,10 +12,13 @@ const LAST_MODIFIED = new Date("2026-09-09");
 
 export const dynamic = "force-static";
 
+const PRO_FEATURES_UPDATED = new Date("2026-11-01");
+
 type StaticPage = {
   path: string;
   changeFrequency: "weekly" | "monthly" | "yearly";
   priority: number;
+  lastModified?: Date;
 };
 
 const STATIC_PAGES: StaticPage[] = [
@@ -40,6 +44,7 @@ const STATIC_PAGES: StaticPage[] = [
   { path: "/specialist-ready-reports", changeFrequency: "monthly", priority: 0.8 },
   { path: "/guides", changeFrequency: "weekly", priority: 0.9 },
   { path: "/team/trifon-getsov", changeFrequency: "monthly", priority: 0.7 },
+  ...proFeatures.map(({ slug }) => ({ path: proFeatureHref(slug), changeFrequency: "monthly" as const, priority: 0.8, lastModified: PRO_FEATURES_UPDATED })),
 ];
 
 function staticEntry(
@@ -48,7 +53,7 @@ function staticEntry(
 ): MetadataRoute.Sitemap[number] {
   return {
     url: absoluteUrl(localizedPath(locale, page.path)),
-    lastModified: LAST_MODIFIED,
+    lastModified: page.lastModified ?? LAST_MODIFIED,
     changeFrequency: page.changeFrequency,
     priority: page.priority,
   };

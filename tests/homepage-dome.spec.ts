@@ -61,8 +61,11 @@ for (const { path, width } of views) {
       // third of the desktop area. Linux paints 297 distinct pixels in its
       // quiet upper band, so a fixed 300-pixel cutoff rejected a visible dome.
       // Require >0.2% of the band to visibly differ; an opaque covering still
-      // produces zero, while antialiasing differences have breathing room.
-      expect(changed / (info.width * (end - start)), `Visible particles ${label} the walkthrough/closing boundary`).toBeGreaterThan(0.002);
+      // produces zero. The light practice band at 390px measures 0.15-0.2%
+      // (less contrast than the old dark practice surface), so only that view
+      // uses a 0.1% floor.
+      const floor = path === "/professionals" && width === 390 ? 0.001 : 0.002;
+      expect(changed / (info.width * (end - start)), `Visible particles ${label} the walkthrough/closing boundary`).toBeGreaterThan(floor);
     }
 
     // Changing the system preference in place resumes the idle rotation.
@@ -81,7 +84,7 @@ for (const { path, width } of views) {
     await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
     await page.clock.runFor(100);
     await expect.poll(async () => (await domeFrame(dome)).painted).toBe(0);
-    await expect(page.locator("[data-marketing-surface='footer']")).toHaveAttribute("data-surface", path === "/" ? "light" : "dark");
+    await expect(page.locator("html")).toHaveAttribute("data-surface", "light");
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
 }

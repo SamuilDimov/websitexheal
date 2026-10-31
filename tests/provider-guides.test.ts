@@ -29,8 +29,7 @@ test("dedicated provider routes keep practice context without audience query par
   assert.equal(audienceHref("/support", "practices"), "/support?audience=practices");
 });
 
-test("public audience switching does not expose the unlisted guide collection", () => {
-  assert.equal(audienceSwitchHref("/professionals/guides/patients/connect-patient", "", "", "you"), "/");
-  assert.equal(audienceSwitchHref("/guides/getting-started/welcome", "", "", "practices"), "/guides/getting-started/welcome");
-  assert.equal(audienceSwitchHref("/blog", "tag=health", "#latest", "practices"), "/blog?tag=health&audience=practices#latest");
+test("audience switching opens a landing page and does not expose the unlisted guide collection", () => {
+  assert.equal(audienceSwitchHref("you"), "/");
+  assert.equal(audienceSwitchHref("practices"), "/professionals");
 });

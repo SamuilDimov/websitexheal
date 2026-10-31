@@ -30,12 +30,8 @@
     }
   },
   "Navbar": {
-    "about": "About",
     "whatYouGet": "What you get",
-    "howItWorks": "How it works",
-    "guides": "Guides",
     "blog": "Blog",
-    "support": "Support",
     "downloadApp": "Download App",
     "home": "Home",
     "toggleMenu": "Toggle menu",
@@ -44,7 +40,9 @@
     "findProviders": "Find providers",
     "getApp": "Get the app",
     "primaryNavigation": "Primary",
-    "switchLocale": "Switch to {locale}"
+    "switchLocale": "Switch to {locale}",
+    "themeToDark": "Switch to dark theme",
+    "themeToLight": "Switch to light theme"
   },
   "Footer": {
     "copyright": "© {year} xHeal Corp. All rights reserved.",
@@ -54,6 +52,7 @@
     "privacyPolicy": "Privacy Policy",
     "cookiePolicy": "Cookie Policy",
     "colResources": "Resources",
+    "overview": "Overview",
     "colCompany": "Company",
     "colLegal": "Legal",
     "linkData": "Data & sharing",
@@ -1735,9 +1734,7 @@
     "professionalHint": "Provider Workspace, for practices"
   },
   "ProNavbar": {
-    "workspace": "Workspace",
     "consent": "Data sharing",
-    "howItWorks": "How it works",
     "pricing": "Pricing",
     "faq": "FAQ",
     "cta": "Book a Demo"

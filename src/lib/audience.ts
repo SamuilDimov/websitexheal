@@ -26,17 +26,11 @@ export function audienceHref(href: string, audience: Audience) {
   return `${url.pathname}${url.search}${url.hash}`;
 }
 
-/** Shared pages keep their topic. Switching landing pages starts at the top. */
-export function audienceSwitchHref(pathname: string, search: string, hash: string, audience: Audience) {
-  if (pathname === "/professionals/guides" || pathname.startsWith("/professionals/guides/")) {
-    return audience === "practices" ? pathname : "/";
-  }
-  if (pathname === "/" || pathname === PROFESSIONAL_PATH) {
-    return audience === "practices" ? PROFESSIONAL_PATH : "/";
-  }
-  const params = new URLSearchParams(search);
-  params.delete("audience");
-  if (audience === "practices" && pathname !== "/guides" && !pathname.startsWith("/guides/")) params.set("audience", audience);
-  const query = params.toString();
-  return `${pathname}${query ? `?${query}` : ""}${hash}`;
+/**
+ * The switch changes product, not theme: each side always opens its own
+ * landing page. Re-theming the current page left consumer content on a
+ * practice surface.
+ */
+export function audienceSwitchHref(audience: Audience) {
+  return audience === "practices" ? PROFESSIONAL_PATH : "/";
 }

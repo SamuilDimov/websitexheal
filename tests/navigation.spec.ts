@@ -6,25 +6,25 @@ test.beforeEach(async ({ page }) => {
   await page.route("**/models/*.glb", route => route.abort());
 });
 
-test("switches audiences and restores the correct header and closing", async ({ page }) => {
+test("both audiences are light by default and switch with the correct header and closing", async ({ page }) => {
   await page.goto("/");
+  const html = page.locator("html");
   const capsule = page.locator(".nav-capsule");
-  await expect(capsule).toHaveAttribute("data-surface", "light");
+  const footer = page.locator("[data-marketing-surface='footer']");
+  await expect(html).toHaveAttribute("data-surface", "light");
   await expect(capsule.locator(".nav-logo")).not.toHaveCSS("filter", "none");
   await expect(capsule.getByRole("link", { name: /^(EN|BG)$/ })).toHaveCount(0);
 
-  await page.locator("main + [data-nav-surface]").evaluate((element) => {
+  await footer.evaluate((element) => {
     window.scrollTo({ top: scrollY + element.getBoundingClientRect().top, behavior: "instant" });
   });
-  await expect(capsule).toHaveAttribute("data-surface", "light");
-  await expect(page.locator("[data-marketing-surface='footer']")).toHaveAttribute("data-surface", "light");
-  await expect(page.locator(".page-wrapper")).toHaveCSS("background-color", "rgb(247, 248, 252)");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(247, 248, 252)");
 
   await capsule.getByRole("link", { name: "For practices", exact: true }).click();
   await expect(page).toHaveURL(/\/professionals$/);
-  await expect(capsule).toHaveAttribute("data-surface", "dark");
-  await expect(page.locator("[data-marketing-surface='footer']")).toHaveAttribute("data-surface", "dark");
-  await expect(page.locator(".page-wrapper")).toHaveCSS("background-color", "rgb(0, 14, 27)");
+  await expect(html).toHaveAttribute("data-surface", "light");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(247, 248, 252)");
+  await expect(capsule.locator(".nav-logo")).not.toHaveCSS("filter", "none");
   await expect(capsule.getByRole("link", { name: "Book a Demo", exact: true })).toBeVisible();
   await expect(page.locator("#closing-heading")).toHaveCount(0);
   await capsule.getByRole("link", { name: "Book a Demo", exact: true }).click();
@@ -32,8 +32,39 @@ test("switches audiences and restores the correct header and closing", async ({ 
 
   await capsule.getByRole("link", { name: "For you", exact: true }).click();
   await expect(page.locator("h1")).toHaveText("Stop guessing. Start knowing.");
-  await expect(capsule).toHaveAttribute("data-surface", "light");
+  await expect(html).toHaveAttribute("data-surface", "light");
   await expect(page.locator("#closing-heading")).toHaveCount(1);
+});
+
+test("the theme switch applies to every page, persists across reloads and loads without a light flash", async ({ page }) => {
+  await page.goto("/professionals");
+  const html = page.locator("html");
+  const toggle = page.locator(".nav-capsule").getByRole("button", { name: "Switch to dark theme" });
+  await toggle.click();
+  await expect(html).toHaveAttribute("data-surface", "dark");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(0, 14, 27)");
+  await expect(page.locator(".nav-capsule .nav-logo")).toHaveCSS("filter", "none");
+  await expect(page.locator(".nav-capsule").getByRole("button", { name: "Switch to light theme" })).toBeVisible();
+
+  // The saved choice is applied by the head script, before hydration.
+  await page.route("**/_next/static/chunks/**/*.js", route => route.abort());
+  await page.goto("/about");
+  await expect(html).toHaveAttribute("data-surface", "dark");
+  await page.unroute("**/_next/static/chunks/**/*.js");
+
+  await page.goto("/");
+  await expect(html).toHaveAttribute("data-surface", "dark");
+  await expect(page.locator(".hero-panel h1")).not.toHaveCSS("color", "rgb(20, 25, 51)");
+  await page.locator(".nav-capsule").getByRole("button", { name: "Switch to light theme" }).click();
+  await expect(html).toHaveAttribute("data-surface", "light");
+  await page.reload();
+  await expect(html).toHaveAttribute("data-surface", "light");
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByRole("button", { name: "Toggle menu" }).click();
+  await page.locator("#mobile-menu").getByRole("button", { name: "Switch to dark theme" }).click();
+  await expect(html).toHaveAttribute("data-surface", "dark");
+  await expect(page.locator("#mobile-menu")).toBeVisible();
 });
 
 test("mobile navigation switches audiences, closes with Escape, and unlocks on resize", async ({ page }) => {
@@ -48,7 +79,7 @@ test("mobile navigation switches audiences, closes with Escape, and unlocks on r
   await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
 
   await page.getByRole("button", { name: "Toggle menu" }).click();
-  await expect(menu).toHaveAttribute("data-surface", "dark");
+  await expect(menu).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(menu).toBeHidden();
   await expect(page.getByRole("button", { name: "Toggle menu" })).toBeFocused();
@@ -59,11 +90,10 @@ test("mobile navigation switches audiences, closes with Escape, and unlocks on r
   await expect(page.locator("main")).not.toHaveAttribute("inert", "");
 });
 
-test("mobile menu autofocus preserves a section link already chosen by the keyboard", async ({ page }) => {
+test("mobile menu autofocus preserves a topic link already chosen by the keyboard", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 900 });
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/#how-it-works");
-  await expect(page.locator("#mobile-menu a[href='/#how-it-works']")).toHaveAttribute("aria-current", "location");
+  await page.goto("/");
 
   // Choose a link as soon as the menu opens, before its deferred autofocus.
   // Waiting for that frame makes the former focus-stealing race deterministic.
@@ -72,19 +102,19 @@ test("mobile menu autofocus preserves a section link already chosen by the keybo
     const observer = new MutationObserver(() => {
       if (menu.inert || !menu.classList.contains("is-open")) return;
       observer.disconnect();
-      menu.querySelector<HTMLElement>("a[href='/#how-it-works']")!.focus({ preventScroll: true });
+      menu.querySelector<HTMLElement>(".nav-sheet__links a[href='/blog']")!.focus({ preventScroll: true });
       requestAnimationFrame(() => requestAnimationFrame(() => resolve()));
     });
     observer.observe(menu, { attributes: true, attributeFilter: ["class", "inert"] });
     document.querySelector<HTMLButtonElement>("button[aria-controls='mobile-menu']")!.click();
   }));
 
-  const link = page.locator("#mobile-menu a[href='/#how-it-works']");
+  const link = page.locator("#mobile-menu .nav-sheet__links a[href='/blog']");
   await expect(link).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("#mobile-menu")).toBeHidden();
-  await expect(page).toHaveURL("/#how-it-works");
-  await expect.poll(() => page.locator("#how-it-works").evaluate(element => Math.round(element.getBoundingClientRect().top))).toBe(88);
+  await expect(page).toHaveURL("/blog");
+  await expect(link).toHaveAttribute("aria-current", "page");
 });
 
 test("key templates fit narrow and tablet viewports", async ({ page }) => {
@@ -105,7 +135,7 @@ test("key templates fit narrow and tablet viewports", async ({ page }) => {
 test("shared topics keep the practice view through navigation, reload and a new tab", async ({ page, context }) => {
   await page.goto("/professionals");
   const capsule = page.locator(".nav-capsule");
-  await expect(capsule.locator(".nav-capsule__links a")).toHaveText(["Workspace", "How it works", "Pricing"]);
+  await expect(capsule.locator(".nav-capsule__links > li > :is(a, button)")).toHaveText(["Features", "Blog"]);
   await page.locator("footer").getByRole("link", { name: "About", exact: true }).click();
   await expect(page).toHaveURL("/about?audience=practices");
   await expect(capsule.getByRole("link", { name: "For practices", exact: true })).toHaveAttribute("aria-current", "page");
@@ -116,7 +146,7 @@ test("shared topics keep the practice view through navigation, reload and a new 
   await expect(page.locator("link[rel='canonical']")).toHaveAttribute("href", "https://xheal.ai/about");
   await page.reload();
   await expect(page.locator(".page-wrapper")).toHaveAttribute("data-audience", "practices");
-  await expect(capsule).toHaveAttribute("data-surface", "dark");
+  await expect(capsule.getByRole("link", { name: "Book a Demo", exact: true })).toBeVisible();
 
   await page.locator("footer").getByRole("link", { name: "Blog", exact: true }).click();
   await expect(page).toHaveURL("/blog?audience=practices");
@@ -131,56 +161,45 @@ test("shared topics keep the practice view through navigation, reload and a new 
 
   await article.click();
   await expect(page.locator(".page-wrapper")).toHaveAttribute("data-audience", "practices");
-  await expect(page.getByRole("link", { name: "Explore Provider Workspace" })).toHaveAttribute("href", "/professionals#how-it-works");
+  await expect(page.locator("main").getByRole("link", { name: "Explore Provider Workspace" })).toHaveAttribute("href", "/professionals#how-it-works");
   await page.locator("footer").getByRole("link", { name: "Guides", exact: true }).click();
   await expect(page).toHaveURL("/guides");
   await expect(page.locator(".page-wrapper")).toHaveAttribute("data-audience", "you");
   await expect(page.locator("main a[href^='/guides/']").first()).not.toHaveAttribute("href", /audience=practices/);
   await page.goto("/professionals");
-  await page.locator("footer").getByRole("link", { name: "Pricing", exact: true }).click();
-  await expect(page).toHaveURL("/professionals#pricing");
-  await expect(page.locator("#pro-pricing-heading")).toBeInViewport();
+  await page.locator("footer").getByRole("link", { name: "xHeal AI", exact: true }).click();
+  await expect(page).toHaveURL("/professionals/xheal-ai");
   await capsule.getByRole("link", { name: "xHeal", exact: true }).click();
   await expect(page).toHaveURL("/professionals");
 });
 
-test("switching a shared page preserves topic, query and anchor across history", async ({ page }) => {
+test("switching from a shared page opens the other landing page and restores it from history", async ({ page }) => {
   await page.goto("/about?ref=team&audience=practices#team");
   const capsule = page.locator(".nav-capsule");
   await expect(page.locator(".page-wrapper")).toHaveAttribute("data-audience", "practices");
   await capsule.getByRole("link", { name: "For you", exact: true }).click();
-  await expect(page).toHaveURL("/about?ref=team#team");
-  await expect(page.locator("#team-heading")).toBeInViewport();
+  await expect(page).toHaveURL("/");
+  await expect(page.locator("h1")).toHaveText("Stop guessing. Start knowing.");
   await expect(capsule.getByRole("link", { name: "For you", exact: true })).toHaveAttribute("aria-current", "page");
-  await expect(page.locator("#closing-heading")).toHaveCount(1);
-  await expect(page.locator("#practice-next-heading")).toHaveCount(0);
-  await expect(capsule.locator(".nav-capsule__links a")).toHaveText(["Features", "How it works", "Find providers"]);
+  await expect(capsule.locator(".nav-capsule__links > li > :is(a, button)")).toHaveText(["Features", "Blog"]);
   await page.goBack();
   await expect(page).toHaveURL("/about?ref=team&audience=practices#team");
   await expect(page.locator(".page-wrapper")).toHaveAttribute("data-audience", "practices");
   await page.goForward();
+  await expect(page).toHaveURL("/");
   await expect(page.locator(".page-wrapper")).toHaveAttribute("data-audience", "you");
   await page.goto("/about?audience=unrecognized");
   await expect(capsule.getByRole("link", { name: "For you", exact: true })).toHaveAttribute("aria-current", "page");
 });
 
-test("How it works links and the legacy practice anchor remain accessible", async ({ page }) => {
+test("How it works sections and the legacy practice anchors remain addressable", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto("/");
-  const capsule = page.locator(".nav-capsule");
-  await capsule.getByRole("link", { name: "How it works", exact: true }).click();
+  await page.goto("/#how-it-works");
   await expect(page.locator("#how-heading")).toBeInViewport();
   await expect(page.locator(".how-step h3")).toHaveCount(3);
-  await expect(capsule.getByRole("link", { name: "For practices", exact: true })).toHaveAttribute("href", "/professionals");
-  await capsule.getByRole("link", { name: "For practices", exact: true }).click();
-  await expect(page).toHaveURL("/professionals");
-  await expect(page.locator("h1")).toBeInViewport();
-  await capsule.getByRole("link", { name: "How it works", exact: true }).click();
+  await page.goto("/professionals#how-it-works");
   await expect(page.locator("#shared-context-heading")).toBeInViewport();
   await expect(page.locator("#how-it-works h3")).toHaveCount(3);
-  await capsule.getByRole("link", { name: "For you", exact: true }).click();
-  await expect(page).toHaveURL("/");
-  await expect(page.locator("h1")).toBeInViewport();
   await page.goto("/professionals#shared-context");
   await expect(page.locator("#shared-context-heading")).toBeInViewport();
   await page.goto("/professionals#early-access");
@@ -188,49 +207,50 @@ test("How it works links and the legacy practice anchor remain accessible", asyn
   await expect(page.locator("#pro-closing-heading")).toBeInViewport();
 });
 
-test("compact navigation exposes the same topics and switches About in place", async ({ page }) => {
+test("compact navigation exposes the same topics and switches to the consumer landing page", async ({ page }) => {
   for (const width of [390, 1024]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/professionals");
     const menu = page.locator("#mobile-menu");
     await page.getByRole("button", { name: "Toggle menu" }).click();
-    await expect(menu.locator(".nav-sheet__links a")).toHaveText(["Workspace", "How it works", "Pricing"]);
+    await expect(menu.locator(".nav-sheet__links > li > :is(a, button)")).toHaveText(["Features", "Blog"]);
     await page.keyboard.press("Escape");
     await page.locator("footer").getByRole("link", { name: "About", exact: true }).click();
     await expect(page).toHaveURL("/about?audience=practices");
     await expect(menu).toBeHidden();
     await page.getByRole("button", { name: "Toggle menu" }).click();
     await menu.getByRole("link", { name: "For you", exact: true }).click();
-    await expect(page).toHaveURL("/about");
+    await expect(page).toHaveURL("/");
     await expect(menu).toBeHidden();
     await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
     await expect(page.locator("main")).not.toHaveAttribute("inert", "");
   }
 });
 
-test("consumer menus lead to providers and practice menus lead to pricing", async ({ page }) => {
+test("Blog keeps each audience's view and Find providers lives in the consumer footer", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
     const menu = page.locator(width < 1200 ? "#mobile-menu" : ".nav-capsule");
     for (const path of ["/", "/professionals"]) {
       await page.goto(path);
-      if (width < 1200) await page.getByRole("button", { name: "Toggle menu" }).click();
       const isPro = path === "/professionals";
-      const link = menu.getByRole("link", { name: isPro ? "Pricing" : "Find providers", exact: true, includeHidden: true });
-      const destination = isPro ? "/professionals#pricing" : "/clinics";
-      await expect(menu.getByRole("link", { name: isPro ? "Find providers" : "Pricing", exact: true, includeHidden: true })).toHaveCount(0);
+      await expect(page.locator("header, #mobile-menu").getByRole("link", { name: "Find providers", exact: true, includeHidden: true })).toHaveCount(0);
+      const providers = page.locator("footer").getByRole("link", { name: "Find providers", exact: true });
+      if (isPro) {
+        await expect(page.locator("footer a[href^='/clinics']:not([href^='/clinics/submit'])")).toHaveCount(0);
+      } else {
+        await expect(providers).toHaveAttribute("href", "/clinics");
+      }
+
+      if (width < 1200) await page.getByRole("button", { name: "Toggle menu" }).click();
+      const link = menu.getByRole("link", { name: "Blog", exact: true, includeHidden: true });
+      const destination = isPro ? "/blog?audience=practices" : "/blog";
       await expect(link).toHaveAttribute("href", destination);
       await link.click();
       await expect(page).toHaveURL(destination);
       await expect(page.locator(".page-wrapper")).toHaveAttribute("data-audience", isPro ? "practices" : "you");
-      await expect(link).toHaveAttribute("aria-current", isPro ? "location" : "page");
-      if (isPro) {
-        await expect(page.locator("#pro-pricing-heading")).toBeInViewport();
-        await expect(page.locator("footer a[href^='/clinics']:not([href^='/clinics/submit'])")).toHaveCount(0);
-      } else {
-        await expect(page.locator(".dot-dome")).toHaveCount(0);
-      }
+      await expect(link).toHaveAttribute("aria-current", "page");
       if (width < 1200) {
         await expect(menu).toBeHidden();
         await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");

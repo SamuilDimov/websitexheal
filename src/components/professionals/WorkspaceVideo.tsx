@@ -20,6 +20,7 @@ export default function WorkspaceVideo({
   pause,
   sizes,
   className = "",
+  eager = false,
 }: {
   src: string;
   poster: string;
@@ -29,6 +30,8 @@ export default function WorkspaceVideo({
   pause: string;
   sizes: string;
   className?: string;
+  /** Load the still at high priority when it is the page's hero. */
+  eager?: boolean;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
@@ -84,7 +87,7 @@ export default function WorkspaceVideo({
   return (
     <div ref={box} className={`pro-shot pro-video ${className}`} data-autoplay={shouldAuto}>
       {/* The still carries the description; the clip on top is the same view in motion. */}
-      <ResponsiveImage src={poster} alt={label} sizes={sizes} className="h-auto w-full" />
+      <ResponsiveImage src={poster} alt={label} sizes={sizes} className="h-auto w-full" loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : undefined} />
       {near && (
         <video
           ref={video}

@@ -17,10 +17,9 @@ test("audience options retain their identity across repeated Guides round trips"
   for (let trip = 0; trip < 4; trip++) {
     await page.locator("footer").getByRole("link", { name: "Guides", exact: true }).click();
     await expect(page).toHaveURL("/guides");
-    // Guides is consumer-only: both options share a destination. Their React
-    // keys must remain distinct even when their hrefs are identical.
-    for (const link of await switches.locator("a").all()) {
-      await expect(link).toHaveAttribute("href", "/guides");
+    // Each option always opens its own landing page, whatever the topic.
+    for (const control of await switches.all()) {
+      expect(await control.locator("a").evaluateAll(links => links.map(link => link.getAttribute("href")))).toEqual(["/", "/professionals"]);
     }
     for (const option of originalOptions) {
       expect(await option.evaluate(node => node.isConnected), "Audience links should survive route changes").toBe(true);

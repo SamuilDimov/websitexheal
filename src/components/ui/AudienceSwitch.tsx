@@ -41,7 +41,7 @@ export default function AudienceSwitch({
   className = "",
 }: Props) {
   const t = useTranslations("AudienceSwitch");
-  const { pathname, search, hash, isPro } = useAudience();
+  const { isPro } = useAudience();
 
   const trackRef = useRef<HTMLDivElement>(null);
   const optionRefs = useRef<Array<HTMLAnchorElement | null>>([]);
@@ -82,10 +82,10 @@ export default function AudienceSwitch({
   }, [measure]);
 
   const options = [
-    { audience: "you", href: audienceSwitchHref(pathname, search, hash, "you"), label: t("consumer"), hint: t("consumerHint"), active: !isPro },
+    { audience: "you", href: audienceSwitchHref("you"), label: t("consumer"), hint: t("consumerHint"), active: !isPro },
     {
       audience: "practices",
-      href: audienceSwitchHref(pathname, search, hash, "practices"),
+      href: audienceSwitchHref("practices"),
       label: t("professional"),
       hint: t("professionalHint"),
       active: isPro,
@@ -116,7 +116,6 @@ export default function AudienceSwitch({
           key={option.audience}
           href={option.href}
           preserveAudience={false}
-          scroll={pathname === "/" || pathname === "/professionals"}
           prefetch={false}
           ref={(node) => {
             optionRefs.current[index] = node;

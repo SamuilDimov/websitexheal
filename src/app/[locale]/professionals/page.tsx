@@ -18,8 +18,8 @@ import ProClosing from "@/components/professionals/ProClosing";
  * person keeps, this page sells the workspace a practice works in. It is one
  * page, not a section, and the switch in the nav is the seam between the two.
  *
- * AudienceProvider supplies the dark surface and the shared scroll-driven
- * dome. Both landing pages follow hero, product, walkthrough and closing.
+ * AudienceProvider supplies the shared scroll-driven dome; colours follow
+ * the visitor's theme. Both landing pages follow hero, product, walkthrough and closing.
  */
 export async function generateMetadata({
   params,
@@ -68,7 +68,7 @@ export default async function ProfessionalsPage({
   return (
     <>
       <JsonLd data={jsonLd} />
-      <div data-nav-surface="dark" className="pro-view relative">
+      <div className="pro-view relative">
         <ProHero />
         <ProDataTypes />
         <ProStack />

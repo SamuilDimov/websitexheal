@@ -30,12 +30,8 @@
     }
   },
   "Navbar": {
-    "about": "За нас",
     "whatYouGet": "Какво получавате",
-    "howItWorks": "Как работи",
-    "guides": "Ръководства",
     "blog": "Блог",
-    "support": "Поддръжка",
     "downloadApp": "Изтеглете приложението",
     "home": "Начало",
     "toggleMenu": "Отваряне на менюто",
@@ -43,7 +39,9 @@
     "features": "Функции",
     "getApp": "Вземете приложението",
     "primaryNavigation": "Основна навигация",
-    "switchLocale": "Превключи на {locale}"
+    "switchLocale": "Превключи на {locale}",
+    "themeToDark": "Превключи към тъмна тема",
+    "themeToLight": "Превключи към светла тема"
   },
   "Footer": {
     "copyright": "© {year} xHeal Corp. Всички права запазени.",
@@ -70,7 +68,8 @@
     "linkBlog": "Блог",
     "linkSupport": "Поддръжка",
     "disclaimer": "xHeal е здравен помощник и инструмент за информираност. Подпомага решенията за грижа и сътрудничеството с лекуващия екип. Не поставя диагнози, не лекува, не предписва и не замества медицинските специалисти.",
-    "compliance": "Съответствие с HIPAA и GDPR. Съобразено с насоките на WHO, ADA и EASD."
+    "compliance": "Съответствие с HIPAA и GDPR. Съобразено с насоките на WHO, ADA и EASD.",
+    "overview": "Обзор"
   },
   "Newsletter": {
     "heading": "Разбирайте здравето си по-добре.",
@@ -1719,9 +1718,7 @@
     "professionalHint": "Provider Workspace, за практики"
   },
   "ProNavbar": {
-    "workspace": "Работно пространство",
     "consent": "Съгласие",
-    "howItWorks": "Как работи",
     "faq": "Въпроси",
     "cta": "Ранен достъп"
   },

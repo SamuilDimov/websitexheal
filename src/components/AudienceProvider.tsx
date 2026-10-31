@@ -5,14 +5,14 @@ import { useSearchParams } from "next/navigation";
 import { usePathname } from "@/i18n/base-navigation";
 import { audienceForLocation, PROFESSIONAL_PATH, type Audience } from "@/lib/audience";
 import DotDome from "@/components/ui/DotDome";
+import { useTheme } from "@/lib/theme";
 
-type Location = { pathname: string; search: string; hash: string };
+type Location = { pathname: string; search: string };
 const AudienceContext = createContext({
   audience: "you" as Audience,
   isPro: false,
   pathname: "/",
   search: "",
-  hash: "",
   homeHref: "/",
 });
 
@@ -37,14 +37,10 @@ function AudienceLocation({ onChange }: { onChange: (location: Location) => void
       window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`);
       return;
     }
-    const sync = () => onChange({ pathname, search, hash: window.location.hash });
+    const sync = () => onChange({ pathname, search });
     sync();
-    window.addEventListener("hashchange", sync);
     window.addEventListener("popstate", sync);
-    return () => {
-      window.removeEventListener("hashchange", sync);
-      window.removeEventListener("popstate", sync);
-    };
+    return () => window.removeEventListener("popstate", sync);
   }, [pathname, params, search, onChange]);
   return null;
 }
@@ -53,17 +49,17 @@ export default function AudienceProvider({ children }: { children: ReactNode }) 
   const pathname = usePathname();
   const [location, setLocation] = useState<Location | null>(null);
   const search = location?.pathname === pathname ? location.search : "";
-  const hash = location?.pathname === pathname ? location.hash : "";
   const audience = audienceForLocation(pathname, search);
   const isPro = audience === "practices";
   const isLanding = pathname === "/" || pathname === PROFESSIONAL_PATH;
+  const { theme } = useTheme();
 
   return (
-    <AudienceContext.Provider value={{ audience, isPro, pathname, search, hash, homeHref: isPro ? PROFESSIONAL_PATH : "/" }}>
+    <AudienceContext.Provider value={{ audience, isPro, pathname, search, homeHref: isPro ? PROFESSIONAL_PATH : "/" }}>
       <Suspense fallback={null}><AudienceLocation onChange={setLocation} /></Suspense>
-      {isPro && <style>{`html[data-surface="light"]{background-color:#000e1b;}`}</style>}
-      <div data-audience={audience} data-surface={isPro ? "dark" : "light"} className={`page-wrapper w-full relative overflow-x-clip${isLanding ? " landing-dome isolate" : ""}`}>
-        {isLanding && <DotDome key={pathname} surface={isPro ? "dark" : "light"} className="fixed inset-0 -z-10 h-full w-full" />}
+      {/* Colour follows the visitor's theme on <html>, not the audience. */}
+      <div data-audience={audience} className={`page-wrapper w-full relative overflow-x-clip${isLanding ? " landing-dome isolate" : ""}`}>
+        {isLanding && <DotDome key={pathname} surface={theme} className="fixed inset-0 -z-10 h-full w-full" />}
         {children}
       </div>
     </AudienceContext.Provider>

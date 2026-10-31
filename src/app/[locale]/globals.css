@@ -113,8 +113,8 @@
 
 
 /* ===== LIGHT SURFACE TOKENS =====
-   The consumer view uses data-surface="light" throughout. The practice view
-   and individual accent cards opt into data-surface="dark". */
+   <html data-surface> carries the visitor's theme (light by default) for
+   both audiences. Individual accent cards opt into data-surface="dark". */
 :root {
   --ground: #f7f8fc;
   --ground-2: #eef0f7;
@@ -169,7 +169,8 @@
   --text-tertiary: #878ca8;
   --text-disabled: #505573;
   --text-inverse: #ffffff;
-  --text-link: #4764ff;
+  /* #4764ff is ~4.2:1 on the dark ground; the brand tint clears WCAG AA. */
+  --text-link: var(--brand-500);
   --border-default: #141d2e;
   --border-subtle: #0f1725;
   --border-medium: #1e2740;
@@ -657,7 +658,7 @@ blockquote {
 .rich-text a {
   color: var(--text-link);
   text-decoration: underline;
-  text-decoration-color: rgba(71, 100, 255, 0.4);
+  text-decoration-color: color-mix(in srgb, var(--text-link) 40%, transparent);
   transition: text-decoration-color 0.15s ease;
 }
 
@@ -1661,12 +1662,38 @@ blockquote {
   margin-right: 8px;
   color: var(--text-primary);
 }
-/* The logo SVG is a fixed light fill; on the light surface it is inverted to ink. */
-.nav-capsule[data-surface="light"] .nav-logo {
+/* The logo SVG is a fixed light fill; on the light theme it is inverted to ink. */
+.nav-logo {
   filter: invert(1) brightness(0.16) sepia(0.4) hue-rotate(200deg) saturate(1.6);
 }
-.nav-capsule[data-surface="dark"] .nav-logo {
+[data-surface="dark"] .nav-logo {
   filter: none;
+}
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+.theme-toggle:hover {
+  color: var(--text-primary);
+}
+.theme-toggle--capsule {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+}
+.theme-toggle--capsule:hover {
+  background-color: color-mix(in srgb, var(--text-primary) 6%, transparent);
+}
+.theme-toggle--sheet {
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  font-size: 17px;
+  font-weight: 500;
 }
 .nav-capsule__links {
   align-items: center;
@@ -1691,6 +1718,93 @@ blockquote {
   color: var(--text-primary);
   background-color: color-mix(in srgb, var(--text-primary) 6%, transparent);
   text-decoration: none;
+}
+/* Features disclosure */
+.nav-features {
+  position: relative;
+}
+.nav-features__trigger {
+  gap: 4px;
+  padding-right: 10px;
+  cursor: pointer;
+}
+/* Text-only trigger: state shows in the colour and chevron, never a pill or ring. */
+.nav-features__trigger,
+.nav-features__trigger:hover,
+.nav-features__trigger:focus,
+.nav-features__trigger:focus-visible {
+  background-color: transparent;
+  outline: none;
+}
+.nav-features__trigger:hover,
+.nav-features__trigger[aria-expanded="true"],
+.nav-features__trigger[data-current] {
+  color: var(--text-primary);
+}
+.nav-features__trigger:focus-visible {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.nav-features__chevron {
+  transition: transform 0.2s ease;
+}
+[aria-expanded="true"] > .nav-features__chevron {
+  transform: rotate(180deg);
+}
+.nav-features__panel {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 50%;
+  z-index: 1;
+  width: min(540px, calc(100vw - 32px));
+  padding: 8px;
+  border: 1px solid var(--border-default);
+  border-radius: 20px;
+  background-color: var(--surface-card);
+  box-shadow: 0 18px 48px rgb(4 10 24 / 0.16);
+  transform: translateX(-50%);
+}
+.nav-features__panel[hidden] {
+  display: none;
+}
+.nav-features__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.nav-features__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.3;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+.nav-features__item:hover,
+.nav-features__item:focus-visible,
+.nav-features__item[aria-current] {
+  color: var(--text-primary);
+  background-color: color-mix(in srgb, var(--text-primary) 6%, transparent);
+  text-decoration: none;
+}
+.nav-features__icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background-color: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
 }
 .nav-capsule__cta {
   display: inline-flex;
@@ -1770,7 +1884,38 @@ blockquote {
   border-bottom: 1px solid var(--border-default);
   color: var(--text-primary);
 }
-.nav-sheet__link[aria-current] {
+.nav-sheet__link[aria-current],
+.nav-sheet__toggle[data-current] {
+  color: var(--text-link);
+}
+.nav-sheet__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+.nav-sheet__sublist {
+  display: grid;
+  margin: 0;
+  padding: 6px 0 12px;
+  border-bottom: 1px solid var(--border-default);
+  list-style: none;
+}
+.nav-sheet__sublist[hidden] {
+  display: none;
+}
+.nav-sheet__sublink {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  color: var(--text-secondary);
+  font-size: 17px;
+  font-weight: 500;
+}
+.nav-sheet__sublink[aria-current] {
   color: var(--text-link);
 }
 .nav-sheet__footer {
@@ -1962,7 +2107,7 @@ blockquote {
 /* Full-bleed hero: the wash runs edge to edge; the copy and phone align to
    the container inside it. The earlier version boxed the wash in an x-panel. */
 .hero-panel {
-  background: var(--hero-wash);
+  background: var(--gradient-hero);
 }
 
 /* Both landing pages share one background plane through the walkthrough and
@@ -2586,9 +2731,9 @@ blockquote {
 }
 
 /* ===== PROFESSIONAL VIEW =====
-   `/professionals` runs on the v2 dark token set (the page wrapper carries
-   data-surface="dark"), so everything below is written against semantic
-   tokens and inherits the right values without a second palette. */
+   `/professionals` follows the visitor's theme like every other page, so
+   everything below is written against semantic tokens and inherits the
+   right values without a second palette. */
 
 .pro-hero {
   background-color: var(--bg-primary);
@@ -2826,6 +2971,17 @@ a.pro-shot:focus-visible {
 .pro-stack > li:hover .pro-stack__icon {
   color: var(--text-primary);
   transform: translateX(2px);
+}
+.pro-feature-card {
+  border: 1px solid var(--border-default);
+  border-radius: 20px;
+  background-color: var(--surface-card);
+  transition: border-color 0.2s ease;
+}
+.pro-feature-card:hover,
+.pro-feature-card:focus-visible {
+  border-color: var(--border-medium);
+  text-decoration: none;
 }
 .pro-stack__title {
   font-size: 18px;

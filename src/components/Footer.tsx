@@ -7,6 +7,7 @@ import { isProfessionalPath, PROFESSIONAL_PATH } from "@/lib/audience";
 import { useAudience } from "@/components/AudienceProvider";
 import AppDownloadLinks from "@/components/ui/AppDownloadLinks";
 import { featureMeta } from "@/data/cross-links";
+import { proFeatureHref, proFeatureTitle } from "@/data/pro-features/registry";
 
 /**
  * Closing chapter and footer (redesign phase 2).
@@ -18,15 +19,14 @@ import { featureMeta } from "@/data/cross-links";
  *
  * The professional homepage has its own demo form. Shared pages in
  * that view end with a link back to it and retain the practice sitemap.
- * The entire ending follows the audience's light or dark surface.
+ * The entire ending follows the visitor's light or dark theme.
  */
 export default function Footer() {
   const { pathname, isPro } = useAudience();
   const hasFeatureClosing = Object.hasOwn(featureMeta, pathname.replace(/^\//, "").replace(/\/$/, ""));
-  const surface = isPro ? "dark" : "light";
 
   return (
-    <div data-surface={surface} data-nav-surface={surface} data-marketing-surface="footer" className="relative z-[1] bg-xbg text-xprimary">
+    <div data-marketing-surface="footer" className="relative z-[1] bg-xbg text-xprimary">
       {isPro
         ? !isProfessionalPath(pathname) && pathname !== "/clinics/submit" && <PracticeClosing />
         : !pathname.startsWith("/clinics") && !hasFeatureClosing && <ClosingSection isHome={pathname === "/"} />}
@@ -46,7 +46,7 @@ function PracticeClosing() {
         </div>
         <div className="flex flex-col items-start gap-5 md:pb-1">
           <Link href={`${PROFESSIONAL_PATH}#book-demo`} className="x-btn x-btn--primary">Book a Demo →</Link>
-          <Link href={`${PROFESSIONAL_PATH}#how-it-works`} className="x-link">See how it works →</Link>
+          <Link href={PROFESSIONAL_PATH} className="x-link">Explore Provider Workspace →</Link>
         </div>
       </div>
     </section>
@@ -90,20 +90,20 @@ function ClosingSection({ isHome = false }: { isHome?: boolean }) {
 function SiteFooter() {
   const t = useTranslations("Footer");
   const tNav = useTranslations("Navbar");
-  const tPro = useTranslations("ProNavbar");
   const tAudience = useTranslations("AudienceSwitch");
-  const { isPro, homeHref } = useAudience();
+  const { isPro } = useAudience();
 
   const columns = [
     {
       heading: tAudience(isPro ? "professional" : "consumer"),
+      // Pages only: section anchors scrolled through the landing pages.
       links: isPro ? [
-        { href: `${PROFESSIONAL_PATH}#workspace`, label: tPro("workspace") },
-        { href: `${PROFESSIONAL_PATH}#how-it-works`, label: tPro("howItWorks") },
-        { href: `${PROFESSIONAL_PATH}#pricing`, label: tPro("pricing") },
+        { href: PROFESSIONAL_PATH, label: t("overview") },
+        { href: proFeatureHref("client-records"), label: proFeatureTitle("client-records") },
+        { href: proFeatureHref("xheal-ai"), label: proFeatureTitle("xheal-ai") },
       ] : [
-        { href: `${homeHref}#features`, label: tNav("features") },
-        { href: `${homeHref}#how-it-works`, label: tNav("howItWorks") },
+        { href: "/", label: t("overview") },
+        { href: "/chat-with-your-health", label: featureMeta["chat-with-your-health"].title },
         { href: "/clinics", label: tNav("findProviders") },
       ],
     },
