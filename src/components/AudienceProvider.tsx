@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, Suspense, useContext, useLayoutEffect, useState, type ReactNode } from "react";
+import { createContext, Fragment, Suspense, useContext, useLayoutEffect, useState, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import { usePathname } from "@/i18n/base-navigation";
 import { audienceForLocation, PROFESSIONAL_PATH, type Audience } from "@/lib/audience";
@@ -60,7 +60,10 @@ export default function AudienceProvider({ children }: { children: ReactNode }) 
       {/* Colour follows the visitor's theme on <html>, not the audience. */}
       <div data-audience={audience} className={`page-wrapper w-full relative overflow-x-clip${isLanding ? " landing-dome isolate" : ""}`}>
         {isLanding && <DotDome key={pathname} surface={theme} className="fixed inset-0 -z-10 h-full w-full" />}
-        {children}
+        {/* Same guard as around the page in the layout: the header and footer
+            arrive as lazy client references, so a keyed Fragment, not this div,
+            is what React replays if one resolves mid-hydration. */}
+        <Fragment key="layout">{children}</Fragment>
       </div>
     </AudienceContext.Provider>
   );

@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import { hasLocale } from "next-intl";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -113,7 +114,17 @@ export default async function LocaleLayout({ children, params }: Props) {
         >
           <AudienceProvider>
             <Navbar />
-            <main className="main-wrapper">{children}</main>
+            <main className="main-wrapper">
+              {/* The page arrives as a lazy RSC reference. If it resolves
+                  mid-hydration, React 19 replays the fiber that suspended; for
+                  a host element like <main> that re-claims an already-claimed
+                  DOM node and throws #418, re-rendering the whole document
+                  (hero animations restart, a saved dark theme reverts). A keyed
+                  Fragment takes the suspension instead: replaying it claims no
+                  DOM node, and it renders no markup. A Suspense boundary would
+                  also work but defers the page in the static HTML. */}
+              <Fragment key="page">{children}</Fragment>
+            </main>
             <Footer />
           </AudienceProvider>
         </ClientMessagesProvider>
