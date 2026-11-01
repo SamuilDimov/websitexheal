@@ -79,15 +79,7 @@ export default async function ProFeaturePage({ feature, locale }: { feature: Pro
       {/* Hero: the claim, the ask, then the real screen at a readable width. */}
       <section aria-labelledby="pro-feature-heading" className="pro-hero relative overflow-hidden pt-[72px]">
         <div className="x-container relative pt-12 pb-16 md:pt-20 md:pb-24">
-          <nav aria-label="Breadcrumb" className="mb-8">
-            <ol role="list" className="flex flex-wrap items-center gap-2 t-caption text-xtertiary">
-              <li><Link href={PROFESSIONAL_PATH} className="hover:text-xprimary">Provider Workspace</Link></li>
-              <li aria-hidden="true"><Icon name="chevron_right" size={14} /></li>
-              <li aria-current="page" className="text-xsecondary">{self.title}</li>
-            </ol>
-          </nav>
           <div className="flex flex-col items-start gap-5">
-            <p className="t-eyebrow text-xtertiary">{feature.eyebrow}</p>
             <h1 id="pro-feature-heading" className="t-display1 text-xprimary max-w-[18ch]">{feature.heading}</h1>
             <p className="t-lead text-xsecondary max-w-[58ch]">{feature.lead}</p>
             <div className="mt-2 flex flex-wrap items-center gap-x-6 gap-y-4">

@@ -5,7 +5,6 @@ const messages: ProFeatureContent = {
   metaTitle: "Client messages in Provider Workspace | xHeal",
   metaDescription:
     "Reply to clients in Provider Workspace with the conversation history in view, check the recipient before you send, and keep conversations next to their records.",
-  eyebrow: "Provider Workspace · Messages",
   heading: "Reply to clients in the same place.",
   lead:
     "Reply to clients from the workspace, with the conversation history in view. Messages keep your conversations with clients next to their records.",

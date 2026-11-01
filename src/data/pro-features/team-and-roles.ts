@@ -5,7 +5,6 @@ const teamAndRoles: ProFeatureContent = {
   metaTitle: "Team members and roles for practices | xHeal",
   metaDescription:
     "Create a practice workspace, invite colleagues with the role they need, review pending invitations and access, and switch between practices in xHeal.",
-  eyebrow: "Provider Workspace · Team & roles",
   heading: "Run your workspace as a team.",
   lead: "Create one workspace for your practice, invite colleagues with the role they need and keep the roster current. Each member works in the practice they were invited to, with their assigned access.",
   hero: {

@@ -5,7 +5,6 @@ const sessionNotes: ProFeatureContent = {
   metaTitle: "Session notes and client files | xHeal",
   metaDescription:
     "Document each consultation in a session linked to the right client, use reusable note templates and keep PDFs and session documents with the client's record.",
-  eyebrow: "Provider Workspace · Sessions & notes",
   heading: "Keep each consultation with the right client.",
   lead:
     "Start a session from the client's record, structure your note with a template your practice reuses, and keep the reports and files that belong to the visit with their profile.",

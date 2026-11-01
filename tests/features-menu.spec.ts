@@ -98,7 +98,9 @@ test("practice feature pages keep the practice view and lead to a demo", async (
   await expect(page.locator("h1")).toBeInViewport();
   await expect(trigger).toHaveAttribute("data-current", "true");
   await expect(page.locator("link[rel='canonical']")).toHaveAttribute("href", "https://xheal.ai/professionals/xheal-ai");
-  await expect(page.getByRole("navigation", { name: "Breadcrumb" }).getByRole("link", { name: "Provider Workspace" })).toHaveAttribute("href", "/professionals");
+  // No visible breadcrumb or eyebrow; the trail stays in structured data.
+  await expect(page.getByRole("navigation", { name: "Breadcrumb" })).toHaveCount(0);
+  expect((await page.locator("script[type='application/ld+json']").allTextContents()).join("")).toContain("\"BreadcrumbList\"");
 
   // Related features move between pages without leaving the practice view.
   await page.getByRole("region", { name: "More of Provider Workspace" }).getByRole("link").first().click();

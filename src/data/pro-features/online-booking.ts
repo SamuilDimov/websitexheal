@@ -5,7 +5,6 @@ const onlineBooking: ProFeatureContent = {
   metaTitle: "Services and online booking for practices | xHeal",
   metaDescription:
     "Publish your practice's services with duration, price and location so clients can choose and book their next appointment in xHeal, then share your link.",
-  eyebrow: "Provider Workspace · Services & online booking",
   heading: "Give clients a way to book.",
   lead: "Publish your services so clients can choose their next appointment in xHeal. Each service describes the visit: how long it takes, what it costs and where it happens.",
   hero: {

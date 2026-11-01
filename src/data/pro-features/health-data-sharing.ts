@@ -5,7 +5,6 @@ const healthDataSharing: ProFeatureContent = {
   metaTitle: "Client-controlled health sharing | xHeal",
   metaDescription:
     "In xHeal, clients choose which health categories to share with your practice and from which date. Account linking and health sharing stay separate.",
-  eyebrow: "Provider Workspace · Client-controlled sharing",
   heading: "Health information arrives by the client's choice.",
   lead: "Clients build their health picture in the xHeal app and choose what to share with your practice, and from which date. Your team sees only what they made available.",
   hero: {

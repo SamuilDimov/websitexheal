@@ -5,7 +5,6 @@ const practiceAnalytics: ProFeatureContent = {
   metaTitle: "Practice analytics for bookings and capacity | xHeal",
   metaDescription:
     "Review your practice's bookings, appointment value, utilisation, returning clients and no-shows in Provider Workspace, then check the visits behind each figure.",
-  eyebrow: "Provider Workspace · Practice analytics",
   heading: "Review bookings, revenue and capacity.",
   lead: "See operational trends derived from your bookings and appointment statuses. These figures describe practice activity, not clinical outcomes.",
   hero: {

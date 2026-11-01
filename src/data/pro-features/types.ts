@@ -44,8 +44,6 @@ export interface ProFeatureContent {
   metaTitle: string;
   /** Meta description, 120–160 characters. */
   metaDescription: string;
-  /** Short label above the heading, e.g. "Provider Workspace · Client records". */
-  eyebrow: string;
   /** The page's single h1. Sentence case, ending with a full stop. */
   heading: string;
   /** One or two sentences under the h1. */

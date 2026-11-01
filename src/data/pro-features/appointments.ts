@@ -5,7 +5,6 @@ const appointments: ProFeatureContent = {
   metaTitle: "Appointments in Provider Workspace | xHeal",
   metaDescription:
     "Follow bookings from confirmation through completion. See each visit's time, practitioner, price and status, and any health context the client chose to share.",
-  eyebrow: "Provider Workspace · Appointments",
   heading: "Follow every booking through to the visit.",
   lead:
     "Appointments shows your practice's visits week by week. Open one to see when and with whom it is booked, its price and status, and whether the client has shared health context for it.",

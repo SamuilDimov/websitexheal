@@ -5,7 +5,6 @@ const xhealAi: ProFeatureContent = {
   metaTitle: "xHeal AI for practitioners | xHeal",
   metaDescription:
     "Ask xHeal AI about one client's shared health context or your whole panel. Answers show the sources they cite, so you can check them before you act.",
-  eyebrow: "Provider Workspace · xHeal AI",
   heading: "Ask about a client, then check the sources.",
   lead:
     "xHeal AI answers questions from the health context a client has shared and shows its sources. Use it to prepare, then return to the records it cites.",

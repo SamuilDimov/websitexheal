@@ -5,7 +5,6 @@ const clientRecords: ProFeatureContent = {
   metaTitle: "Client records in Provider Workspace | xHeal",
   metaDescription:
     "Keep a clinic record for every client, with or without an xHeal account, and see what has changed since the last visit in the history they choose to share.",
-  eyebrow: "Provider Workspace · Client records",
   heading: "See what happened since the last visit.",
   lead:
     "Each client's record brings your practice's own details, visits and files together with the history the client chooses to share, so you start each visit knowing where things stand.",

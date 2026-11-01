@@ -5,7 +5,6 @@ const careProgrammes: ProFeatureContent = {
   metaTitle: "Care programmes and follow-up | xHeal",
   metaDescription:
     "Plan dated care programmes for connected clients, send forms and messages, and review completed, skipped and pending tasks at their next visit.",
-  eyebrow: "Provider Workspace · Care programmes & follow-up",
   heading: "Keep care going between visits.",
   lead:
     "Plan dated programmes for clients connected to xHeal, collect structured answers with forms, and review what was completed before you meet again.",
