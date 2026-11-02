@@ -1,4 +1,8 @@
 import { expect, test } from "@playwright/test";
+import { providerShowcase } from "./fixtures/provider-site";
+
+// The minimal provider site has no practice Features menu.
+const practiceTopics = providerShowcase ? ["Features", "Blog"] : ["Blog"];
 
 test.beforeEach(async ({ page }) => {
   // Navigation also has to work with the static-device fallback. Live WebGL
@@ -135,7 +139,7 @@ test("key templates fit narrow and tablet viewports", async ({ page }) => {
 test("shared topics keep the practice view through navigation, reload and a new tab", async ({ page, context }) => {
   await page.goto("/professionals");
   const capsule = page.locator(".nav-capsule");
-  await expect(capsule.locator(".nav-capsule__links > li > :is(a, button)")).toHaveText(["Features", "Blog"]);
+  await expect(capsule.locator(".nav-capsule__links > li > :is(a, button)")).toHaveText(practiceTopics);
   await page.locator("footer").getByRole("link", { name: "About", exact: true }).click();
   await expect(page).toHaveURL("/about?audience=practices");
   await expect(capsule.getByRole("link", { name: "For practices", exact: true })).toHaveAttribute("aria-current", "page");
@@ -167,8 +171,12 @@ test("shared topics keep the practice view through navigation, reload and a new 
   await expect(page.locator(".page-wrapper")).toHaveAttribute("data-audience", "you");
   await expect(page.locator("main a[href^='/guides/']").first()).not.toHaveAttribute("href", /audience=practices/);
   await page.goto("/professionals");
-  await page.locator("footer").getByRole("link", { name: "xHeal AI", exact: true }).click();
-  await expect(page).toHaveURL("/professionals/xheal-ai");
+  if (providerShowcase) {
+    await page.locator("footer").getByRole("link", { name: "xHeal AI", exact: true }).click();
+    await expect(page).toHaveURL("/professionals/xheal-ai");
+  } else {
+    await page.goto("/about?audience=practices");
+  }
   await capsule.getByRole("link", { name: "xHeal", exact: true }).click();
   await expect(page).toHaveURL("/professionals");
 });
@@ -198,10 +206,12 @@ test("How it works sections and the legacy practice anchors remain addressable",
   await expect(page.locator("#how-heading")).toBeInViewport();
   await expect(page.locator(".how-step h3")).toHaveCount(3);
   await page.goto("/professionals#how-it-works");
-  await expect(page.locator("#shared-context-heading")).toBeInViewport();
+  await expect(page.locator(providerShowcase ? "#shared-context-heading" : "#pro-benefits-heading")).toBeInViewport();
   await expect(page.locator("#how-it-works h3")).toHaveCount(3);
-  await page.goto("/professionals#shared-context");
-  await expect(page.locator("#shared-context-heading")).toBeInViewport();
+  if (providerShowcase) {
+    await page.goto("/professionals#shared-context");
+    await expect(page.locator("#shared-context-heading")).toBeInViewport();
+  }
   await page.goto("/professionals#early-access");
   await expect(page.locator("#pro-closing-heading")).toHaveText("Book a Demo");
   await expect(page.locator("#pro-closing-heading")).toBeInViewport();
@@ -213,7 +223,7 @@ test("compact navigation exposes the same topics and switches to the consumer la
     await page.goto("/professionals");
     const menu = page.locator("#mobile-menu");
     await page.getByRole("button", { name: "Toggle menu" }).click();
-    await expect(menu.locator(".nav-sheet__links > li > :is(a, button)")).toHaveText(["Features", "Blog"]);
+    await expect(menu.locator(".nav-sheet__links > li > :is(a, button)")).toHaveText(practiceTopics);
     await page.keyboard.press("Escape");
     await page.locator("footer").getByRole("link", { name: "About", exact: true }).click();
     await expect(page).toHaveURL("/about?audience=practices");

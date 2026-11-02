@@ -29,6 +29,14 @@ jobs:
       - run: npx playwright test --project=chromium
       - name: Check configured forms and sharing handoffs with fake destinations
         run: npm run test:forms -- --project=chromium
+      - name: Check the full provider site still builds and works
+        env:
+          PROVIDER_SITE_MODE: full
+        run: |
+          npm run build
+          npm run validate:export
+          npm run validate:production
+          npx playwright test --project=chromium tests/provider-site.spec.ts tests/features-menu.spec.ts tests/navigation.spec.ts tests/blog-product-stories.spec.ts
       - uses: actions/upload-artifact@v4
         if: failure()
         with:

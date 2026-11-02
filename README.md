@@ -4,6 +4,12 @@ Next.js static website with a light consumer experience at `/` and a dark
 Provider Workspace experience at `/professionals`, plus a sourced clinic and
 biohacking map at `/clinics`.
 
+The practice side is built in one of two modes. `PROVIDER_SITE_MODE=minimal`
+(default) publishes a short `/professionals` page with the hero laptop on the
+Analytics screen and a demo request.
+`PROVIDER_SITE_MODE=full` restores the feature pages, workspace media and
+launch article. See [Provider site mode](docs/provider-site-mode.md).
+
 ## V3 design
 
 The visual baseline is `SamuilDimov/websitexheal` at commit `7e9f7a2`

@@ -83,7 +83,7 @@ for (const mobile of [false, true]) {
       await expect(page.locator("h1")).toBeInViewport();
     }
 
-    for (const start of ["/professionals#pricing", "/about?audience=practices", "/professionals/guides"]) {
+    for (const start of ["/professionals#pricing", "/about?audience=practices", "/blog?audience=practices"]) {
       await page.goto(start);
       await expect(page.locator(".page-wrapper")).toHaveAttribute("data-audience", "practices");
       await openMenu();
@@ -99,7 +99,7 @@ for (const mobile of [false, true]) {
     }
 
     await page.goBack();
-    await expect(page).toHaveURL("/professionals/guides");
+    await expect(page).toHaveURL("/blog?audience=practices");
     await expect(page.locator(".page-wrapper")).toHaveAttribute("data-audience", "practices");
   });
 }

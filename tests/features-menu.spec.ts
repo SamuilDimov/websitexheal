@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { providerShowcase } from "./fixtures/provider-site";
 
 const FEATURES = [
   "Chat with Your Health",
@@ -77,15 +78,22 @@ test("desktop Features menu opens, closes and leads to feature pages", async ({ 
   await expect(panel.getByRole("link", { name: "Nutrition", exact: true, includeHidden: true })).toHaveAttribute("aria-current", "page");
   await expect(page.locator(".page-wrapper")).toHaveAttribute("data-audience", "you");
 
-  // The practice view lists Provider Workspace features instead.
+  // The practice view lists Provider Workspace features instead; the minimal
+  // provider site has none to list.
   await capsule.getByRole("link", { name: "For practices", exact: true }).click();
   await expect(page).toHaveURL("/professionals");
+  if (!providerShowcase) {
+    await expect(trigger).toHaveCount(0);
+    await expect(capsule.locator(".nav-features__panel")).toHaveCount(0);
+    return;
+  }
   await trigger.click();
   await expect(panel.getByRole("link")).toHaveText(PRACTICE_FEATURES);
   await expect(panel.getByRole("link", { name: "Nutrition", exact: true })).toHaveCount(0);
 });
 
 test("practice feature pages keep the practice view and lead to a demo", async ({ page }) => {
+  test.skip(!providerShowcase, "Feature pages are part of the full provider site.");
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/professionals");
   const capsule = page.locator(".nav-capsule");
@@ -114,6 +122,7 @@ test("practice feature pages keep the practice view and lead to a demo", async (
 
 for (const theme of ["light", "dark"] as const) {
   test(`every practice feature page renders without errors or overflow on a phone in the ${theme} theme`, async ({ page }) => {
+    test.skip(!providerShowcase, "Feature pages are part of the full provider site.");
     await page.setViewportSize({ width: 390, height: 844 });
     if (theme === "dark") await page.addInitScript(() => localStorage.setItem("xheal-theme", "dark"));
     // React reports hydration mismatches through console.error, not pageerror.
@@ -167,4 +176,12 @@ test("mobile Features group expands inside the menu and closes it on navigation"
   await expect(menu).toBeHidden();
   await expect(page.locator("body")).not.toHaveCSS("overflow", "hidden");
   await expect(page.locator(".page-wrapper")).toHaveAttribute("data-audience", "you");
+});
+
+test("the minimal provider site sends practice feature URLs to the practice page", async ({ page }) => {
+  test.skip(providerShowcase, "The full provider site publishes feature pages.");
+  for (const slug of PRACTICE_SLUGS) {
+    await page.goto(`/professionals/${slug}`);
+    await expect(page).toHaveURL("/professionals");
+  }
 });

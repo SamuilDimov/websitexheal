@@ -6,6 +6,8 @@
 // any hand-written summary that should replace a post excerpt or guide
 // description in the index.
 
+import { providerShowcase } from "../lib/provider-site.ts";
+
 export type LlmsLink = {
   title: string;
   path: string;
@@ -33,10 +35,8 @@ export const llmsAvailabilityLinks: LlmsLink[] = [
   { title: "Listing methodology", path: "/clinics/methodology" },
 ];
 
-export const llmsProductPages: LlmsLink[] = [
-  { title: "Home", path: "/", summary: "Bring health information together, understand what changed and prepare for an appointment" },
-  { title: "About", path: "/about", summary: "Founding story, team, and medical advisors" },
-  { title: "For Professionals", path: "/professionals", summary: "Review client-shared records, wearable trends and symptom notes before appointments. Book a demo of Provider Workspace and discuss setup and commercial terms for your practice; it is not a clinical system of record." },
+// Listed only when the full provider site publishes these pages.
+const providerFeaturePages: LlmsLink[] = [
   { title: "Provider Workspace: Client records", path: "/professionals/client-records", summary: "A clinic-managed record of details, visits and files, alongside the history a client chooses to share" },
   { title: "Provider Workspace: Client-controlled sharing", path: "/professionals/health-data-sharing", summary: "Clients choose which health categories to share and from which date; account linking alone does not grant access" },
   { title: "Provider Workspace: Services & online booking", path: "/professionals/online-booking", summary: "Publish services with duration, price and location so clients can book in xHeal" },
@@ -47,6 +47,13 @@ export const llmsProductPages: LlmsLink[] = [
   { title: "Provider Workspace: Messages", path: "/professionals/messages", summary: "Reply to connected clients from the workspace with the conversation history in view" },
   { title: "Provider Workspace: Practice analytics", path: "/professionals/practice-analytics", summary: "Operational trends from bookings and appointment statuses; describes practice activity, not clinical outcomes" },
   { title: "Provider Workspace: Team & roles", path: "/professionals/team-and-roles", summary: "Create a practice workspace, invite colleagues with a role and manage access; client sharing choices still apply" },
+];
+
+export const llmsProductPages: LlmsLink[] = [
+  { title: "Home", path: "/", summary: "Bring health information together, understand what changed and prepare for an appointment" },
+  { title: "About", path: "/about", summary: "Founding story, team, and medical advisors" },
+  { title: "For Professionals", path: "/professionals", summary: "Review client-shared records, wearable trends and symptom notes before appointments. Book a demo of Provider Workspace and discuss setup and commercial terms for your practice; it is not a clinical system of record." },
+  ...(providerShowcase ? providerFeaturePages : []),
   { title: "Workouts & Recovery", path: "/workouts", summary: "Readiness-based workout guidance, session logging, and progress tracking" },
   { title: "Nutrition", path: "/nutrition", summary: "Seven-day meal planning based on targets, restrictions, allergies, and preferences" },
   { title: "Mindfulness & Wellbeing", path: "/mindfulness", summary: "Contextual breathing practices, mood check-ins, and mindful activity" },

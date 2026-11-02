@@ -3,15 +3,14 @@ import { createServer } from "node:http";
 import path from "node:path";
 import process from "node:process";
 import vm from "node:vm";
+import { renderUrlRouter } from "./url-router.mjs";
 
 const host = process.env.HOST ?? "localhost";
 const port = Number(process.env.PORT ?? 4173);
 const exportRoot = path.resolve(process.env.EXPORT_DIR ?? "out");
 const publicHost = process.env.PUBLIC_HOST ?? "xheal.ai";
-const routerSource = await readFile(
-  new URL("../infra/aws/cloudfront/url-router.js", import.meta.url),
-  "utf8",
-);
+// Serve with the same PROVIDER_SITE_MODE the export was built with.
+const routerSource = await renderUrlRouter();
 const router = vm.runInNewContext(`${routerSource}\nhandler;`);
 
 const contentTypes = new Map([

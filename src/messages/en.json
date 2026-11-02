@@ -1968,5 +1968,27 @@
     "formConsent": "By requesting a demo you agree to the <terms>Terms & Conditions</terms> and <privacy>Privacy Policy</privacy>.",
     "closingEmailHint": "Prefer email?",
     "closingEmail": "support@xheal.ai"
+  },
+  "ProMinimal": {
+    "metaTitle": "Shared Health Context for Longevity Practices | xHeal",
+    "metaDescription": "Prepare for appointments with the health context clients choose to share from the xHeal app. Book a private demo of xHeal Provider Workspace.",
+    "heroEyebrow": "For longevity and functional-health practices",
+    "heroHeading": "Make every visit build on the last.",
+    "heroLead": "xHeal Provider Workspace helps your practice prepare for appointments with the health context clients choose to share from the xHeal app.",
+    "heroCta": "Book a Demo",
+    "heroNote": "We show the workspace in a private demo, around the way your practice works.",
+    "heroScreenAlt": "xHeal Provider Workspace analytics for a demonstration clinic: appointment value, utilisation, returning clients, no-shows and visit trends.",
+    "benefitsHeading": "Built around the client's choice.",
+    "benefit1Title": "Client-led sharing",
+    "benefit1Body": "Clients decide what to share with your practice. Your team works with what they make available.",
+    "benefit2Title": "Better-prepared visits",
+    "benefit2Body": "Start each appointment with the history behind it, rather than from memory.",
+    "benefit3Title": "Alongside your current tools",
+    "benefit3Body": "Provider Workspace works next to your clinical record system. We'll discuss your setup during the demo.",
+    "closingHeading": "Book a Demo",
+    "closingBody": "See Provider Workspace in a private walkthrough and discuss your practice's needs.",
+    "closingPricing": "Plans and pricing are covered during the demo.",
+    "closingEmailHint": "Prefer email?",
+    "closingEmail": "support@xheal.ai"
   }
 }

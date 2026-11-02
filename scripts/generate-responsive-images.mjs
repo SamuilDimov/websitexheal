@@ -1,6 +1,7 @@
 import { readdir, mkdir, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
+import { isProviderShowcaseAsset } from "./provider-site-mode.mjs";
 
 // Static export has no image optimizer. Generate actual smaller files, not just sizes hints.
 const root = path.resolve("public");
@@ -37,5 +38,9 @@ for (const source of sources.sort()) {
   }
   manifest[`/${source}`] = { width: metadata.width, height: metadata.height, variants };
 }
-await writeFile("src/data/responsive-images.json", `${JSON.stringify(manifest, null, 2)}\n`);
+// Provider showcase images get their own manifest so a minimal build does
+// not ship their paths (see scripts/provider-site-mode.mjs).
+const split = (provider) => Object.fromEntries(Object.entries(manifest).filter(([key]) => isProviderShowcaseAsset(key.slice(1)) === provider));
+await writeFile("src/data/responsive-images.json", `${JSON.stringify(split(false), null, 2)}\n`);
+await writeFile("src/data/responsive-images-provider.json", `${JSON.stringify(split(true), null, 2)}\n`);
 console.log(`Generated responsive WebP variants for ${sources.length} images.`);

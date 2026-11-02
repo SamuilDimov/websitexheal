@@ -1,6 +1,7 @@
 import { access, readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
+import { isProviderShowcaseAsset, providerSiteMode } from "./provider-site-mode.mjs";
 
 const exportRoot = path.resolve(process.env.EXPORT_DIR ?? "out");
 const errors = [];
@@ -148,6 +149,30 @@ for (const file of allFiles) {
   if (isHeavy) fail(`${publicPath} is shipped but referenced by nothing in the export`);
   else unreferencedImages.push(publicPath);
 }
+// The minimal provider site must not publish Provider Workspace pages, media
+// or their paths. The full site must still contain them.
+const providerMode = providerSiteMode();
+const featurePages = (await readdir(path.join(exportRoot, "en/professionals")).catch(() => [])).filter((name) => name.endsWith(".html"));
+const showcaseFiles = allFiles
+  .map((file) => path.relative(exportRoot, file).split(path.sep).join("/"))
+  .filter(isProviderShowcaseAsset);
+if (providerMode === "minimal") {
+  for (const page of featurePages) fail(`minimal provider site publishes /professionals/${page.replace(/\.html$/, "")}`);
+  for (const file of showcaseFiles) fail(`minimal provider site ships ${file}`);
+  // Showcase paths, other than the hero's kept Analytics screen.
+  const showcasePaths = new Set(
+    [...corpus.matchAll(/\/((?:images|videos)\/[\w./-]+)/g)].map((match) => match[1]).filter(isProviderShowcaseAsset),
+  );
+  for (const file of showcasePaths) fail(`minimal provider site export references /${file}`);
+  for (const marker of ["/blog/xheal-provider-workspace", "Client-controlled sharing", "Practice analytics"]) {
+    if (corpus.includes(marker)) fail(`minimal provider site export still contains "${marker}"`);
+  }
+  if (/(?<!images|videos)\/professionals\/[a-z]/.test(corpus)) fail("minimal provider site export links to a /professionals/ subpage");
+} else {
+  if (featurePages.length === 0) fail("full provider site is missing its feature pages");
+  if (showcaseFiles.length === 0) fail("full provider site is missing its workspace media");
+}
+
 if (unreferencedImages.length > 0) {
   console.warn(
     `Warning: ${unreferencedImages.length} image(s) in the export are not referenced by any HTML, CSS or JS:`,
@@ -160,5 +185,5 @@ if (errors.length > 0) {
   for (const error of errors) console.error(`- ${error}`);
   process.exitCode = 1;
 } else {
-  console.log(`Static export validation passed (${htmlFiles.length} HTML files).`);
+  console.log(`Static export validation passed (${htmlFiles.length} HTML files, ${providerMode} provider site).`);
 }

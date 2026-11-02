@@ -38,11 +38,11 @@ export default function Navbar() {
 
   // Header links open pages, never landing-page sections: a section jump
   // smooth-scrolled through the pinned walkthroughs and reported a stale
-  // "current" section once the reader scrolled away. Provider guides stay
-  // unlisted, so the practice view links to shared pages instead. Both
-  // views lead with a Features menu of their own feature pages.
-  // Find providers lives in the footer.
+  // "current" section once the reader scrolled away. Both views lead with a
+  // Features menu of their own feature pages; the minimal provider site has
+  // none, so the practice view omits it. Find providers lives in the footer.
   const links = [{ href: "/blog", label: t("blog") }];
+  const features = featureLinks(isPro);
   const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   useEffect(() => {
@@ -127,7 +127,7 @@ export default function Navbar() {
             <AudienceSwitch onNavigate={() => setIsOpen(false)} />
 
             <ul className="nav-capsule__links hidden min-[1200px]:flex" role="list">
-              <FeaturesDropdown key={String(isPro)} pathname={pathname} features={featureLinks(isPro)} />
+              {features.length > 0 && <FeaturesDropdown key={String(isPro)} pathname={pathname} features={features} />}
               {links.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} prefetch={false} aria-current={isCurrent(item.href) ? "page" : undefined} className="nav-capsule__link t-nav">
@@ -191,7 +191,7 @@ export default function Navbar() {
             onNavigate={() => setIsOpen(false)}
           />
           <ul role="list" className="nav-sheet__links">
-            <FeaturesSheetGroup key={String(isPro)} pathname={pathname} features={featureLinks(isPro)} tabIndex={isOpen ? 0 : -1} onNavigate={() => setIsOpen(false)} />
+            {features.length > 0 && <FeaturesSheetGroup key={String(isPro)} pathname={pathname} features={features} tabIndex={isOpen ? 0 : -1} onNavigate={() => setIsOpen(false)} />}
             {links.map((item) => (
               <li key={item.href}>
                 <Link

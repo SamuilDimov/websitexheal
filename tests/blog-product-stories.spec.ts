@@ -1,10 +1,15 @@
 import { expect, test } from "@playwright/test";
+import { providerShowcase } from "./fixtures/provider-site";
 
+// The Provider Workspace article is published only with the full provider site.
 const slugs = [
-  "xheal-provider-workspace",
+  ...(providerShowcase ? ["xheal-provider-workspace"] : []),
   "xheal-at-health-optimisation-summit",
   "xheal-at-sacred-vitality",
 ];
+// Card previews and the product walkthrough show Provider Workspace screens,
+// so only the full provider site publishes them.
+const fullOnly = "Published only with the full provider site.";
 
 test("imported English product stories are published with local media and xHeal metadata", async ({ page, request }) => {
   const sitemap = await request.get("/sitemap.xml");
@@ -36,6 +41,7 @@ test("the removed xHeal introduction is absent from the blog and sitemap", async
 });
 
 test("Sacred Vitality card has a fitted video preview without overlay buttons", async ({ page }) => {
+  test.skip(!providerShowcase, fullOnly);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/blog");
   const preview = page.locator("video[data-blog-preview]").first();
@@ -54,6 +60,7 @@ for (const { slug, video } of [
   { slug: "xheal-provider-workspace", video: "/images/products/xheal-provider-workspace-demo.mp4" },
 ]) {
   test(`${slug} has a playing card preview and an autoplaying article video`, async ({ page }) => {
+    test.skip(!providerShowcase, "The article is part of the full provider site.");
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.goto("/blog");
     const card = page.locator(`main a[href="/blog/${slug}"]`).first();
@@ -74,6 +81,7 @@ for (const { slug, video } of [
 }
 
 test("reduced motion keeps card previews still", async ({ page }) => {
+  test.skip(!providerShowcase, fullOnly);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/blog");
   const preview = page.locator("video[data-blog-preview]").first();
@@ -84,6 +92,7 @@ test("reduced motion keeps card previews still", async ({ page }) => {
 });
 
 test("card previews pause offscreen and resume when visible", async ({ page }) => {
+  test.skip(!providerShowcase, fullOnly);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/blog");
   const preview = page.locator("video[data-blog-preview]").first();
@@ -96,6 +105,7 @@ test("card previews pause offscreen and resume when visible", async ({ page }) =
 });
 
 test("data saver does not automatically load the card video", async ({ page }) => {
+  test.skip(!providerShowcase, fullOnly);
   await page.addInitScript(() => {
     Object.defineProperty(navigator, "connection", { value: { saveData: true }, configurable: true });
   });
@@ -132,10 +142,14 @@ test("Sacred Vitality autoplays its walkthrough and mixed-media gallery videos",
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/blog/xheal-at-sacred-vitality");
   const walkthrough = page.locator('[data-article-media="walkthrough"] video');
-  await walkthrough.scrollIntoViewIfNeeded();
-  await expect(walkthrough).toHaveAttribute("controls", "");
-  await expect(walkthrough).toHaveJSProperty("muted", true);
-  await expect.poll(() => walkthrough.evaluate((video: HTMLVideoElement) => !video.paused && video.currentTime > 0)).toBe(true);
+  if (providerShowcase) {
+    await walkthrough.scrollIntoViewIfNeeded();
+    await expect(walkthrough).toHaveAttribute("controls", "");
+    await expect(walkthrough).toHaveJSProperty("muted", true);
+    await expect.poll(() => walkthrough.evaluate((video: HTMLVideoElement) => !video.paused && video.currentTime > 0)).toBe(true);
+  } else {
+    await expect(walkthrough).toHaveCount(0);
+  }
 
   const gallery = page.getByRole("region", { name: "Photos and videos from Sacred Vitality" });
   await gallery.scrollIntoViewIfNeeded();
@@ -163,6 +177,7 @@ test("the Summit has two independent galleries and the provider demo plays", asy
   await galleries.first().getByRole("button", { name: /^Next/ }).click();
   await expect(galleries.first().getByRole("img")).toHaveAttribute("src", /summit-booth/);
   await expect(galleries.last().getByRole("img")).toHaveAttribute("src", /summit-altheome/);
+  if (!providerShowcase) return;
   await page.goto("/blog/xheal-provider-workspace");
   const demo = page.locator('[data-article-media="demo"] video');
   await demo.scrollIntoViewIfNeeded();
@@ -170,6 +185,7 @@ test("the Summit has two independent galleries and the provider demo plays", asy
 });
 
 test("article videos pause offscreen, respect a reader pause, and stay still for reduced motion", async ({ page }) => {
+  test.skip(!providerShowcase, fullOnly);
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/blog/xheal-provider-workspace");
   const demo = page.locator('[data-article-media="demo"] video');

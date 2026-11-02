@@ -1,11 +1,13 @@
 import { PROFESSIONAL_PATH } from "../../lib/audience.ts";
+import { providerShowcase } from "../../lib/provider-site.ts";
 import type { ProFeatureSlug } from "./types.ts";
 
 /**
  * Names and icons only, so the header menu does not ship page content.
  * Navigation order: the visit lifecycle, then practice operations.
+ * Empty in the minimal provider site, which publishes no feature pages.
  */
-export const proFeatures: { slug: ProFeatureSlug; title: string; icon: string }[] = [
+export const proFeatures: { slug: ProFeatureSlug; title: string; icon: string }[] = !providerShowcase ? [] : [
   { slug: "client-records", title: "Client records", icon: "medical_information" },
   { slug: "health-data-sharing", title: "Client-controlled sharing", icon: "shield" },
   { slug: "online-booking", title: "Services & online booking", icon: "storefront" },

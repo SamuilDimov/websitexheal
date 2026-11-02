@@ -2,6 +2,7 @@
 // Categories, authors, and all post metadata + content
 
 import type { BlogCategory, BlogSummary } from "@/types/content";
+import { PROVIDER_SHOWCASE_MEDIA, PROVIDER_SHOWCASE_POSTS, providerShowcase } from "../lib/provider-site.ts";
 
 export type { BlogCategory } from "@/types/content";
 
@@ -174,10 +175,38 @@ function publicationTime(post: BlogPost): number {
   return Date.parse(post.publishAt || post.date);
 }
 
+/**
+ * The minimal provider site does not publish articles or article media that
+ * show Provider Workspace. Links to hidden articles lead to /professionals;
+ * galleries left empty are removed with their markers.
+ */
+function withoutProviderShowcase(posts: BlogPost[]): BlogPost[] {
+  if (providerShowcase) return posts;
+  const hidden = new Set<string>(PROVIDER_SHOWCASE_POSTS);
+  const hiddenMedia = new Set<string>(PROVIDER_SHOWCASE_MEDIA);
+  const link = new RegExp(`href="/blog/(?:${[...hidden].join("|")})"`, "g");
+  return posts
+    .filter((post) => !hidden.has(post.slug))
+    .map((post) => {
+      const media = post.media
+        ?.map((group) => ({ ...group, items: group.items.filter((item) => !hiddenMedia.has(item.src)) }));
+      const emptied = new Set(media?.filter((group) => group.items.length === 0).map((group) => group.id));
+      return {
+        ...post,
+        previewVideo: post.previewVideo && hiddenMedia.has(post.previewVideo) ? undefined : post.previewVideo,
+        media: media?.filter((group) => !emptied.has(group.id)),
+        content: post.content
+          .replace(link, 'href="/professionals"')
+          .replace(/\n?<!--blog-media:([a-z0-9-]+)-->/g, (marker, id: string) => (emptied.has(id) ? "" : marker)),
+        relatedSlugs: post.relatedSlugs?.filter((slug) => !hidden.has(slug)),
+      };
+    });
+}
+
 export function getBlogPosts(locale: string = "en"): BlogPost[] {
   const posts = locale === "bg" ? blogPostsBg : blogPostsEn;
 
-  return posts
+  return withoutProviderShowcase(posts)
     .filter((post) => isPostPublished(post))
     .sort((a, b) => publicationTime(b) - publicationTime(a));
 }

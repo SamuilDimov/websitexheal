@@ -1,6 +1,10 @@
 /* eslint-disable @next/next/no-img-element -- real srcset variants for the static export */
 import type { ComponentPropsWithoutRef } from "react";
-import images from "@/data/responsive-images.json";
+import publicImages from "@/data/responsive-images.json";
+import providerImages from "@/data/responsive-images-provider.json";
+
+// next.config.ts inlines PROVIDER_SITE_MODE, so minimal bundles drop the provider showcase entries.
+const images = process.env.PROVIDER_SITE_MODE === "full" ? { ...publicImages, ...providerImages } : publicImages;
 
 export default function ResponsiveImage({ src, alt, sizes = "100vw", ...props }: ComponentPropsWithoutRef<"img"> & { src: string; alt: string }) {
   const image = (images as Record<string, { width: number; height: number; variants: { src: string; width: number }[] }>)[src];

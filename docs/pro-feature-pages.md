@@ -1,8 +1,9 @@
 # Provider Workspace feature pages
 
 Ten pages under `/professionals/<slug>`, listed in the practice header's Features menu.
+They are published only with `PROVIDER_SITE_MODE=full`; see [Provider site mode](provider-site-mode.md).
 
-- Route: `src/app/[locale]/professionals/[feature]/page.tsx` (static params from the registry)
+- Route: `src/app/[locale]/professionals/[feature]/page.full.tsx` (static params from the registry)
 - Layout: `src/components/professionals/ProFeaturePage.tsx` — owns all markup; pages are data only
 - Registry (menu names, icons, order): `src/data/pro-features/registry.ts`
 - Content contract: `src/data/pro-features/types.ts`

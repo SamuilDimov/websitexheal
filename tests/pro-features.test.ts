@@ -1,8 +1,11 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import test from "node:test";
-import { proFeatures } from "../src/data/pro-features/registry.ts";
 import type { ProFeatureContent, ProFeatureMedia } from "../src/data/pro-features/types.ts";
+
+// The registry is empty in the minimal provider site; check the full set.
+process.env.PROVIDER_SITE_MODE = "full";
+const { proFeatures } = await import("../src/data/pro-features/registry.ts");
 
 const pages: ProFeatureContent[] = await Promise.all(
   proFeatures.map(async ({ slug }) => (await import(`../src/data/pro-features/${slug}.ts`)).default),

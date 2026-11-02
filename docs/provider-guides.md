@@ -1,5 +1,12 @@
 # Provider guide journey
 
+> **Removed from the website on 2 November 2026.** The provider guides are moving
+> into the provider web app. Their routes, data (`src/data/provider-guides.ts`)
+> and tests were deleted; restore them from commit `aa0ba45` when migrating.
+> `/professionals/guides/*` now redirects to `/professionals`. The screenshots in
+> `public/images/guides/provider/` remain because the full provider site's
+> feature pages use them. The notes below are historical.
+
 ## Final route and review
 
 Latest route correction: the canonical provider collection is now `/professionals/guides`, matching the existing `/professionals` route and public `/guides` naming. Earlier singular-route notes below are historical. The collection remains unlisted and noindex, with no audience query parameter.

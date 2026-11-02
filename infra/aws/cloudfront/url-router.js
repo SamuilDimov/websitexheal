@@ -1,3 +1,6 @@
+// Set per deployment from PROVIDER_SITE_MODE by scripts/url-router.mjs.
+var PROVIDER_SHOWCASE = false;
+
 var HISTORICAL_REDIRECTS = {
   "/blog/how-xheal-guided-me-to-the-right-lab-tests":
     "/blog/how-to-know-which-lab-tests-to-order",
@@ -30,10 +33,10 @@ function querySuffix(querystring) {
   return parts.length ? "?" + parts.join("&") : "";
 }
 
-function redirect(location) {
+function redirect(location, temporary) {
   return {
-    statusCode: 308,
-    statusDescription: "Permanent Redirect",
+    statusCode: temporary ? 307 : 308,
+    statusDescription: temporary ? "Temporary Redirect" : "Permanent Redirect",
     headers: {
       location: { value: location },
       "cache-control": { value: "public, max-age=300" },
@@ -70,6 +73,23 @@ function handler(event) {
     )
   ) {
     return redirect(HISTORICAL_REDIRECTS[normalizedUri] + query);
+  }
+
+  // Provider guides moved to the provider web app for good.
+  if (/^\/professionals\/guides(?:[/.]|$)/.test(normalizedUri)) {
+    return redirect("/professionals" + query);
+  }
+
+  // Without the showcase, /professionals is the only practice page, so its
+  // subpages and the Provider Workspace article land there. Temporary, since
+  // switching back to the full site restores them. RSC payloads (.txt),
+  // including /professionals' own segment files, use the static lookup below.
+  if (
+    !PROVIDER_SHOWCASE &&
+    ((normalizedUri.indexOf("/professionals/") === 0 && !normalizedUri.endsWith(".txt")) ||
+      /^\/blog\/xheal-provider-workspace(?:\.html)?$/.test(normalizedUri))
+  ) {
+    return redirect("/professionals" + query, true);
   }
 
   // The error document is an implementation detail of the static export.

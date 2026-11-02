@@ -1,11 +1,13 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
 import test from "node:test";
 import vm from "node:vm";
+import { renderUrlRouter } from "../../../scripts/url-router.mjs";
 
-const source = await readFile(new URL("./url-router.js", import.meta.url), "utf8");
-const context = vm.createContext({});
-const handler = vm.runInContext(`${source}\nhandler;`, context);
+async function load(mode) {
+  return vm.runInContext(`${await renderUrlRouter(mode)}\nhandler;`, vm.createContext({}));
+}
+
+const handlers = { minimal: await load("minimal"), full: await load("full") };
 
 function request(uri, { host = "xheal.ai", querystring = {} } = {}) {
   return {
@@ -15,11 +17,11 @@ function request(uri, { host = "xheal.ai", querystring = {} } = {}) {
   };
 }
 
-function route(uri, options) {
+function route(uri, options, mode = "minimal") {
   const viewerRequest = request(uri, options);
   return {
     input: viewerRequest,
-    output: handler({ request: viewerRequest }),
+    output: handlers[mode]({ request: viewerRequest }),
   };
 }
 
@@ -154,4 +156,51 @@ test("redirects www to the canonical apex domain", () => {
     result.output.headers.location.value,
     "https://xheal.ai/about?source=email",
   );
+});
+
+// Follows viewer-request redirects, as a browser would, to the final location.
+function follow(uri, mode) {
+  for (let hops = 0; hops < 4; hops += 1) {
+    const output = route(uri, {}, mode).output;
+    if (output.statusCode !== 308 && output.statusCode !== 307) return uri;
+    uri = output.headers.location.value;
+  }
+  throw new Error(`redirect loop from ${uri}`);
+}
+
+test("retired provider guides redirect to the practice page in both modes", () => {
+  for (const mode of ["minimal", "full"]) {
+    for (const uri of ["/professionals/guides", "/professionals/guides/", "/professionals/guides/patients/sharing-and-access", "/en/professionals/guides.html", "/bg/professionals/guides/getting-started/welcome"]) {
+      assert.equal(follow(uri, mode), "/professionals", `${mode} ${uri}`);
+    }
+  }
+  const result = route("/professionals/guides/getting-started/welcome", { querystring: { source: { value: "old-link" } } }, "full");
+  assert.equal(result.output.statusCode, 308);
+  assert.equal(result.output.headers.location.value, "/professionals?source=old-link");
+});
+
+test("the minimal provider site redirects feature pages and the launch article; the full site serves them", () => {
+  const minimal = route("/professionals/xheal-ai", { querystring: { ref: { value: "nav" } } });
+  // Temporary: switching back to the full site restores the page.
+  assert.equal(minimal.output.statusCode, 307);
+  assert.equal(minimal.output.headers.location.value, "/professionals?ref=nav");
+  assert.equal(route("/professionals/xheal-ai", {}, "full").output.uri, "/en/professionals/xheal-ai.html");
+  assert.equal(follow("/blog/xheal-provider-workspace", "minimal"), "/professionals");
+  assert.equal(route("/blog/xheal-provider-workspace", {}, "full").output.uri, "/en/blog/xheal-provider-workspace.html");
+
+  for (const mode of ["minimal", "full"]) {
+    assert.equal(route("/professionals", {}, mode).output.uri, "/en/professionals.html", mode);
+    assert.equal(route("/professionals.txt", {}, mode).output.uri, "/en/professionals.txt", mode);
+    // Segment payloads for /professionals itself are never redirected.
+    assert.equal(route("/professionals/__next._tree.txt", {}, mode).output.uri, "/en/professionals/__next._tree.txt", mode);
+  }
+  assert.equal(route("/professionals-other").output.uri, "/en/professionals-other.html");
+});
+
+test("the rendered router only differs in the provider flag", async () => {
+  const [minimal, full] = await Promise.all([renderUrlRouter("minimal"), renderUrlRouter("full")]);
+  assert.match(minimal, /^var PROVIDER_SHOWCASE = false;$/m);
+  assert.match(full, /^var PROVIDER_SHOWCASE = true;$/m);
+  assert.equal(full.replace("PROVIDER_SHOWCASE = true;", "PROVIDER_SHOWCASE = false;"), minimal);
+  await assert.rejects(renderUrlRouter("everything"), /PROVIDER_SITE_MODE/);
 });

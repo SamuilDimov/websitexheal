@@ -145,7 +145,9 @@ CloudFront custom origin.
 ## 6. Create and Publish the CloudFront Function
 
 1. Create `xheal-website-routing` with runtime `cloudfront-js-2.0`.
-2. Paste `infra/aws/cloudfront/url-router.js` as its source.
+2. Paste the output of `PROVIDER_SITE_MODE=minimal node scripts/url-router.mjs`
+   as its source (use `full` for the full provider site). Deployments publish
+   it automatically for the configured mode.
 3. Test `/`, `/about`, `/about.txt`, `/bg/about`, and an unknown extensionless
    route.
 4. Publish the function.

@@ -16,7 +16,7 @@ export function audienceForLocation(pathname: string, search: string): Audience 
 export function audienceHref(href: string, audience: Audience) {
   if (!href.startsWith("/") || href.startsWith("//")) return href;
   const url = new URL(href, "https://xheal.ai");
-  if (url.pathname === "/guides" || url.pathname.startsWith("/guides/") || url.pathname === "/professionals/guides" || url.pathname.startsWith("/professionals/guides/")) {
+  if (url.pathname === "/guides" || url.pathname.startsWith("/guides/")) {
     url.searchParams.delete("audience");
     return `${url.pathname}${url.search}${url.hash}`;
   }

@@ -8,6 +8,7 @@ import { useAudience } from "@/components/AudienceProvider";
 import AppDownloadLinks from "@/components/ui/AppDownloadLinks";
 import { featureMeta } from "@/data/cross-links";
 import { proFeatureHref, proFeatureTitle } from "@/data/pro-features/registry";
+import { providerShowcase } from "@/lib/provider-site";
 
 /**
  * Closing chapter and footer (redesign phase 2).
@@ -99,8 +100,10 @@ function SiteFooter() {
       // Pages only: section anchors scrolled through the landing pages.
       links: isPro ? [
         { href: PROFESSIONAL_PATH, label: t("overview") },
-        { href: proFeatureHref("client-records"), label: proFeatureTitle("client-records") },
-        { href: proFeatureHref("xheal-ai"), label: proFeatureTitle("xheal-ai") },
+        ...(providerShowcase ? [
+          { href: proFeatureHref("client-records"), label: proFeatureTitle("client-records") },
+          { href: proFeatureHref("xheal-ai"), label: proFeatureTitle("xheal-ai") },
+        ] : []),
       ] : [
         { href: "/", label: t("overview") },
         { href: "/chat-with-your-health", label: featureMeta["chat-with-your-health"].title },

@@ -3,6 +3,7 @@ import net from "node:net";
 import path from "node:path";
 import process from "node:process";
 import { spawn } from "node:child_process";
+import { providerSiteMode } from "./provider-site-mode.mjs";
 
 const PUBLIC_ORIGIN = "https://xheal.ai";
 // Use the same address for the port probe, server and requests. `localhost`
@@ -17,6 +18,7 @@ const EXTERNAL_VALIDATION_ORIGIN = process.env.VALIDATION_ORIGIN?.replace(
 const LOCAL_ORIGIN =
   EXTERNAL_VALIDATION_ORIGIN ?? `http://${HOST}:${PORT}`;
 const SUPPORTED_HREFLANGS = new Set(["en", "x-default"]);
+const PROVIDER_MODE = providerSiteMode();
 const EXPECTED_SHOWCASE_HREFS = [
   "/workouts",
   "/nutrition",
@@ -74,7 +76,9 @@ const EXPECTED_SHOWCASE_IMAGES = new Map([
     ],
   ],
 ]);
-const responsiveImages = JSON.parse(await readFile(new URL("../src/data/responsive-images.json", import.meta.url), "utf8"));
+const responsiveImages = Object.assign(
+  ...await Promise.all(["responsive-images.json", "responsive-images-provider.json"].map(async (file) => JSON.parse(await readFile(new URL(`../src/data/${file}`, import.meta.url), "utf8")))),
+);
 const clinicCatalog = JSON.parse(await readFile(new URL("../src/data/clinics.json", import.meta.url), "utf8"));
 // Routes that must stay reachable but out of the index. Empty today: every
 // indexable route is translated and in the sitemap, and /smart-devices is
@@ -99,7 +103,14 @@ const HISTORICAL_REDIRECTS = new Map([
   ["/bg", "/"],
   ["/bg/about", "/about"],
   ["/bg/professionals", "/professionals"],
+  // Provider guides moved to the provider web app.
+  ["/professionals/guides/getting-started/create-workspace", "/professionals"],
 ]);
+// Mode-dependent, so temporary: the full provider site serves these pages.
+const TEMPORARY_REDIRECTS = new Map(PROVIDER_MODE === "minimal" ? [
+  ["/professionals/xheal-ai", "/professionals"],
+  ["/blog/xheal-provider-workspace", "/professionals"],
+] : []);
 
 const errors = [];
 const responseCache = new Map();
@@ -584,9 +595,10 @@ async function assertErrorDocument() {
     }
   }
 
+  // The minimal provider site redirects every /professionals/ subpage instead.
   for (const missing of [
     "/xheal-validation-path-that-does-not-exist",
-    "/professionals/xheal-validation-path-that-does-not-exist",
+    ...(PROVIDER_MODE === "full" ? ["/professionals/xheal-validation-path-that-does-not-exist"] : []),
   ]) {
     const page = await requestPublic(`${PUBLIC_ORIGIN}${missing}`);
     if (page.status !== 404) {
@@ -631,10 +643,13 @@ async function assertSpecialRoutes() {
     fail(`/google9d80d9bffb68e2b1.html: unexpected verification body`);
   }
 
-  for (const [source, destination] of HISTORICAL_REDIRECTS) {
+  for (const [source, destination, status] of [
+    ...[...HISTORICAL_REDIRECTS].map(([from, to]) => [from, to, 308]),
+    ...[...TEMPORARY_REDIRECTS].map(([from, to]) => [from, to, 307]),
+  ]) {
     const page = await requestPublic(`${PUBLIC_ORIGIN}${source}`);
-    if (page.status !== 308) {
-      fail(`${source}: expected 308, received ${page.status}`);
+    if (page.status !== status) {
+      fail(`${source}: expected ${status}, received ${page.status}`);
     }
     const location = page.headers.get("location");
     const resolvedLocation = location

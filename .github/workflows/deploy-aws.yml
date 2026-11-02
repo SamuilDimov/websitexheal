@@ -31,6 +31,8 @@ env:
   NEXT_PUBLIC_CLINIC_REQUEST_ENDPOINT: ${{ vars.NEXT_PUBLIC_CLINIC_REQUEST_ENDPOINT }}
   NEXT_PUBLIC_XHEAL_APP_ORIGIN: ${{ vars.NEXT_PUBLIC_XHEAL_APP_ORIGIN }}
   NEXT_PUBLIC_MAP_STYLE_URL: ${{ vars.NEXT_PUBLIC_MAP_STYLE_URL }}
+  # "minimal" (default) or "full". See scripts/provider-site-mode.mjs.
+  PROVIDER_SITE_MODE: ${{ vars.PROVIDER_SITE_MODE || 'minimal' }}
 
 jobs:
   deploy:
@@ -167,6 +169,7 @@ jobs:
 
       - name: Publish CloudFront URL router
         run: |
+          node scripts/url-router.mjs > "$RUNNER_TEMP/url-router.js"
           ETAG="$(aws cloudfront describe-function \
             --name "$CLOUDFRONT_FUNCTION_NAME" \
             --stage DEVELOPMENT \
@@ -176,7 +179,7 @@ jobs:
             --name "$CLOUDFRONT_FUNCTION_NAME" \
             --if-match "$ETAG" \
             --function-config "Comment=xHeal static URL router,Runtime=cloudfront-js-2.0" \
-            --function-code "fileb://infra/aws/cloudfront/url-router.js" \
+            --function-code "fileb://$RUNNER_TEMP/url-router.js" \
             >/dev/null
           ETAG="$(aws cloudfront describe-function \
             --name "$CLOUDFRONT_FUNCTION_NAME" \

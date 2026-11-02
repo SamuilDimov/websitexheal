@@ -24,10 +24,15 @@ function loadDataModule(relativePath) {
     },
   }).outputText;
   const loaded = { exports: {} };
+  // Relative TypeScript imports between data modules load the same way.
+  const requireFromModule = (specifier) =>
+    specifier.startsWith(".") && specifier.endsWith(".ts")
+      ? loadDataModule(new URL(specifier, new URL(relativePath, import.meta.url)))
+      : require(specifier);
   Function("exports", "module", "require", transpiled)(
     loaded.exports,
     loaded,
-    require
+    requireFromModule
   );
   return loaded.exports;
 }
