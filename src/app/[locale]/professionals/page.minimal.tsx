@@ -75,9 +75,11 @@ export default async function ProfessionalsPage({
       <div className="pro-view relative">
         <section id="pro-hero" className="pro-hero relative overflow-hidden border-b x-hairline pt-[72px]">
           {/* The full hero's layout: heading, laptop, then the ask when stacked;
-              copy left and the laptop spanning both rows from md. */}
+              copy left and the laptop spanning both rows from md. As with the
+              consumer phone, the laptop rests on the hero's bottom hairline
+              and rises out of it. */}
           <div className="x-container relative">
-            <div className="grid gap-10 pt-14 pb-16 md:grid-cols-12 md:grid-rows-[auto_1fr] md:gap-x-8 md:gap-y-6 md:pt-24 md:pb-24">
+            <div className="grid gap-10 pt-14 md:grid-cols-12 md:grid-rows-[auto_1fr] md:gap-x-8 md:gap-y-6 md:pt-24">
               <div className="flex flex-col items-start gap-5 md:col-span-6 md:col-start-1 md:row-start-1">
                 <p className="t-eyebrow text-xtertiary">{t("heroEyebrow")}</p>
                 <h1 className="t-display1 text-xprimary max-w-[15ch]">{t("heroHeading")}</h1>
@@ -86,9 +88,11 @@ export default async function ProfessionalsPage({
 
               <link rel="preload" href="/models/laptop.glb" as="fetch" crossOrigin="anonymous" fetchPriority="high" media={LIVE_MEDIA} />
               <link rel="preload" href={HERO_SCREEN} as="image" crossOrigin="anonymous" media={LIVE_MEDIA} />
-              <div className="relative flex items-center md:col-span-6 md:col-start-7 md:row-span-2 md:row-start-1">
+              <div className="relative flex items-end md:col-span-6 md:col-start-7 md:row-span-2 md:row-start-1">
                 {/* One screen and no cursor walk or screen switcher. */}
-                <div className="pro-laptop">
+                {/* The model's canvas leaves room below the base; pull it down
+                    so the laptop sits as close to the line as the phone does. */}
+                <div className="pro-laptop md:-mb-[6%]">
                   <DeviceCanvas
                     device="laptop"
                     entrance="open"
@@ -107,7 +111,7 @@ export default async function ProfessionalsPage({
                 </div>
               </div>
 
-              <div className="flex flex-col items-start gap-6 md:col-span-6 md:col-start-1 md:row-start-2 md:self-start">
+              <div className="flex flex-col items-start gap-6 pb-12 md:col-span-6 md:col-start-1 md:row-start-2 md:self-start md:pb-24">
                 <Link href="#book-demo" className="x-btn x-btn--primary" data-magnetic>
                   <span data-magnetic-inner>{t("heroCta")}</span>
                 </Link>
