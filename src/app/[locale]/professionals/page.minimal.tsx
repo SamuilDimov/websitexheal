@@ -73,7 +73,7 @@ export default async function ProfessionalsPage({
     <>
       <JsonLd data={jsonLd} />
       <div className="pro-view relative">
-        <section id="pro-hero" className="pro-hero relative overflow-hidden pt-[72px]">
+        <section id="pro-hero" className="pro-hero relative overflow-hidden border-b x-hairline pt-[72px]">
           {/* The full hero's layout: heading, laptop, then the ask when stacked;
               copy left and the laptop spanning both rows from md. */}
           <div className="x-container relative">
@@ -119,7 +119,7 @@ export default async function ProfessionalsPage({
         </section>
 
         <section id="how-it-works" aria-labelledby="pro-benefits-heading" className="scroll-mt-[88px]">
-          <div className="x-container">
+          <div className="x-container pt-16 md:pt-24">
             <h2 id="pro-benefits-heading" className="t-display2 text-xprimary max-w-[20ch]">{t("benefitsHeading")}</h2>
             <ul role="list" className="mt-10 grid gap-5 md:grid-cols-3">
               {benefits.map((benefit) => (
