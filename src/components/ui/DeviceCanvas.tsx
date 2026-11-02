@@ -59,6 +59,7 @@ export default function DeviceCanvas({
   pointer,
   className = "",
   aspect = "1494 / 2364",
+  overscan = 0,
 }: {
   screen: string;
   poster?: string;
@@ -81,6 +82,12 @@ export default function DeviceCanvas({
   className?: string;
   /** The canvas box. Wider than the device, which needs room to turn. */
   aspect?: string;
+  /**
+   * Extra live-canvas width on each side, as a fraction of the box width. The
+   * device keeps its resting size and place; the margin is only room for a
+   * turn that would otherwise be clipped at the box's edge. Width-fit only.
+   */
+  overscan?: number;
 }) {
   const [ready, setReady] = useState(false);
   const [enhance, setEnhance] = useState(false);
@@ -217,13 +224,17 @@ export default function DeviceCanvas({
           className={`absolute inset-0 h-full w-full object-contain ${showModel ? "opacity-0" : "opacity-100"}`}
         />
       )}
-      {entrance === "flip" && <noscript><style>{'[data-device-entrance="flip"] > [data-device-poster] { opacity: 1 !important; }'}</style></noscript>}
-      <div data-device-live className={`absolute inset-0 ${showModel ? "opacity-100" : "opacity-0"}`}>
+      {(entrance === "flip" || entrance === "open") && <noscript><style>{`[data-device-entrance="${entrance}"] > [data-device-poster] { opacity: 1 !important; }`}</style></noscript>}
+      <div
+        data-device-live
+        className={`absolute inset-y-0 ${overscan ? "pointer-events-none" : ""} ${showModel ? "opacity-100" : "opacity-0"}`}
+        style={{ left: `${-overscan * 100}%`, right: `${-overscan * 100}%` }}
+      >
         {enhance && DeviceModel && <DeviceBoundary onError={handleError}><DeviceModel
           screen={screen}
           device={device}
           entrance={entrance}
-          fill={fill}
+          fill={fill / (1 + 2 * overscan)}
           fitBy={fitBy ?? (device === "laptop" ? "width" : "height")}
           envIntensity={envIntensity}
           parallax={parallax}

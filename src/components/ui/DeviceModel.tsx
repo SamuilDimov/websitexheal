@@ -71,7 +71,7 @@ export type DeviceName = keyof typeof MODELS;
  * beat. Other phones get `settle`, which is deliberately a different gesture:
  * the phone is already there, turned away three-quarters, and swings round to
  * face you as it comes into view. A second full flip on every section would
- * read as a tic. The laptop gets `open`, which is its own gesture entirely.
+ * read as a tic. The laptop gets `open`: the hero's rise and turn, plus its lid.
  */
 export const ENTRANCES = {
   // Pinned walkthroughs already have a correctly positioned poster. Their
@@ -103,30 +103,31 @@ export const ENTRANCES = {
     exit: null,
   },
   /**
-   * The laptop's entrance, on the professional view. A phone's gesture is a
-   * turn, because a phone has no moving part; a laptop's is the lid, and
-   * borrowing the flip for it would waste the one thing the geometry was
-   * modelled for. It arrives nearly shut and a little low, then rises,
-   * squares up and opens onto the workspace.
+   * The laptop's entrance, on the professional view. It rises shut from below
+   * with the consumer hero's turn, at the same speed, so the two audiences'
+   * heroes arrive the same way. The lid is the laptop's own gesture: it opens
+   * on its own clock (`lidOpen`) while the body is still on its way up. The
+   * poster is hidden until then (see globals.css), as it is for the phone.
    *
    * The body rests at 9 deg of pitch rather than square to the camera: an
    * open laptop seen dead-on shows its deck edge-on, so the keyboard vanishes
    * and the machine reads as a screen on a stick. The resting pose is the
    * same one `hero-laptop.blend.py --export-still` renders for the poster, so
-   * the still and the live model are the same object in the same attitude and
-   * the hand-off between them is invisible.
+   * the still matches the live model wherever the still is what people see.
    */
   open: {
-    from: { y: -0.1, x: 0.03, rot: [13 * R, -15 * R, 1.5 * R], lid: 58 * R },
+    from: { y: -1.15, x: 0, rot: [13 * R, -364 * R, -8 * R], lid: 88 * R },
     // The lid rests just off upright, not thrown back: at -20 deg the screen
     // was so foreshortened that the deck became the subject and the workspace
     // — the thing the page is actually selling — was reading edge-on. The
     // body's pitch is what shows the keyboard; the lid's job is to face you.
     to: { y: 0, x: 0, rot: [7 * R, -4 * R, 0], lid: -5 * R },
-    duration: 1.7,
-    delay: 0.12,
-    ease: "power3.out",
+    // Same rise as the phone's `flip`, so both heroes arrive at one speed.
+    duration: 1.8,
+    delay: 0,
+    ease: "power2.out",
     exit: null,
+    lidOpen: { delay: 0.3, duration: 1.5, ease: "power2.inOut" },
   },
 } as const;
 
@@ -479,7 +480,9 @@ export default function DeviceModel({
     scene.add(deviceGroup);
 
     const config = ENTRANCES[entrance];
-    const intro = { t: reduced || entrance === "none" ? 1 : 0 };
+    const lidOpen = "lidOpen" in config ? config.lidOpen : null;
+    /** `lid` only diverges from `t` for an entrance with its own lid timing. */
+    const intro = { t: reduced || entrance === "none" ? 1 : 0, lid: reduced || entrance === "none" ? 1 : 0 };
     let exitProgress = 0;
     let visible = false;
     let canStart = false;
@@ -547,13 +550,13 @@ export default function DeviceModel({
     };
 
     /** Poses are in units of the device's own height, so `fill` can change freely. */
-    const setPose = (from: DevicePose, to: DevicePose, t: number) => {
+    const setPose = (from: DevicePose, to: DevicePose, t: number, lidT = t) => {
       poseY = lerp(from.y, to.y, t);
       poseX = lerp(from.x ?? 0, to.x ?? 0, t);
       poseRot[0] = lerp(from.rot[0], to.rot[0], t);
       poseRot[1] = lerp(from.rot[1], to.rot[1], t);
       poseRot[2] = lerp(from.rot[2], to.rot[2], t);
-      if (lidNode) lidNode.rotation.x = lerp(from.lid ?? 0, to.lid ?? 0, t);
+      if (lidNode) lidNode.rotation.x = lerp(from.lid ?? 0, to.lid ?? 0, lidT);
       place();
     };
 
@@ -574,7 +577,7 @@ export default function DeviceModel({
           lerp(rest.rot[2], exit.rot[2], p),
         ],
       } : rest;
-      setPose(config.from, target, intro.t);
+      setPose(config.from, target, intro.t, lidOpen ? intro.lid : intro.t);
     };
 
     /**
@@ -645,7 +648,7 @@ export default function DeviceModel({
       document.addEventListener("pointerleave", onPointerLeave);
     }
 
-    let introTween: gsap.core.Tween | undefined;
+    let introTween: gsap.core.Animation | undefined;
     let trigger: ScrollTrigger | undefined;
     let startEntrance: (() => void) | undefined;
     let showPointer = () => {};
@@ -662,7 +665,7 @@ export default function DeviceModel({
     };
     const visibilityObserver = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
-      canStart = entrance === "flip" || entry.intersectionRatio >= 0.3;
+      canStart = entrance === "flip" || entrance === "open" || entry.intersectionRatio >= 0.3;
       updateVisibility();
     }, { threshold: [0, 0.3] });
     visibilityObserver.observe(host);
@@ -907,26 +910,23 @@ export default function DeviceModel({
 
         startEntrance = () => {
           if (disposed || introTween) return;
-          introTween = gsap.to(
-            intro,
-            {
-              t: 1,
-              duration: config.duration,
-              delay: config.delay,
-              ease: config.ease,
-              onStart: () => {
-                host.dataset.devicePhase = "entering";
-                reveal();
-              },
-              onUpdate: applyPose,
-              onComplete: () => {
-                applyPose();
-                host.dataset.devicePhase = "settled";
-                reveal();
-                showPointer();
-              },
+          const timeline = gsap.timeline({
+            delay: config.delay,
+            onStart: () => {
+              host.dataset.devicePhase = "entering";
+              reveal();
             },
-          );
+            onUpdate: applyPose,
+            onComplete: () => {
+              applyPose();
+              host.dataset.devicePhase = "settled";
+              reveal();
+              showPointer();
+            },
+          });
+          timeline.to(intro, { t: 1, duration: config.duration, ease: config.ease }, 0);
+          if (lidOpen) timeline.to(intro, { lid: 1, duration: lidOpen.duration, ease: lidOpen.ease }, lidOpen.delay);
+          introTween = timeline;
         };
 
         if (config.exit && scrollScope) {

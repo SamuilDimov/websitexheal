@@ -49,7 +49,8 @@ const SCREENS = [
  * pipeline as the phone (`laptop.glb` -> `DeviceModel`) for one reason: a
  * laptop's gesture is the
  * lid, and a CSS bezel around a screenshot cannot open. The `open` entrance
- * brings it in nearly shut and swings the lid up as the hero settles.
+ * brings it up shut from below with the consumer hero's turn and speed, and
+ * swings the lid up on the way.
  *
  * The columns are 6/6 rather than the consumer hero's 7/5. A phone is
  * portrait and takes the narrow half happily; a laptop in that slot is a

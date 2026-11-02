@@ -112,9 +112,14 @@ script:
 - rotates the assembly out of Blender's Z-up into the camera space the site's
   models are authored in.
 
-Nothing about the opening is baked into the GLB. The `open` entrance tweens
-that one number from +58 deg down to **-5 deg** while the body rises and
-squares up, which keeps it interruptible and skippable under
+Nothing about the opening is baked into the GLB. The `open` entrance brings
+the body up from below the frame with the consumer hero's turn and speed
+(1.8 s), and tweens that one number from +88 deg (shut) down to **-5 deg** on
+its own clock while the body is still rising (from 0.3 s, over 1.5 s). The
+poster stays hidden until the model enters, as the phone hero's does, so a
+finished still never shows and then vanishes. The live canvas overscans 20 %
+on each side (`DeviceCanvas` `overscan`) so the turn is not clipped at the
+slot's edge. Tweening keeps it interruptible and skippable under
 `prefers-reduced-motion` in the way a baked clip would not be. It rested at
 -20 deg until Samuil said the screen was too open: at that angle the panel was
 so foreshortened that the deck became the subject and the workspace — the
@@ -176,7 +181,8 @@ under `prefers-reduced-motion`:
   itself, the dots fade in behind it.
 - Heatmap cells wipe in by weekday.
 - The readiness meter fills to 76 %.
-- The hero laptop rises, squares up and opens its lid (see above).
+- The hero laptop rises shut from below with the phone's turn and opens its
+  lid on the way up (see above).
 
 Framing is measured rather than eyeballed: `fill` and the model's `REST_LIFT`
 are set so the drawn object leaves roughly 3-6 % margin at the sides and 13 %

@@ -258,6 +258,30 @@ test("the practice hero hands off to the laptop without overlapping the still", 
   await expect(page.locator("#pro-hero canvas")).toHaveCount(1);
 });
 
+test("the practice hero keeps the laptop slot blank while the model loads", async ({ page }) => {
+  // A finished still that vanishes when the laptop starts below the frame reads
+  // as a glitch. Hold the model download so the loading state can be observed.
+  await page.route("**/models/laptop.glb", () => {});
+  await page.goto("/professionals");
+  const device = page.locator("#pro-hero [data-device]");
+  await expect(device).toHaveAttribute("data-device-state", "loading");
+  await expect(device.locator("[data-device-poster]")).toHaveCSS("opacity", "0");
+});
+
+test("the laptop canvas leaves room to turn without moving its resting slot", async ({ page }) => {
+  await page.goto("/professionals");
+  const device = page.locator("#pro-hero [data-device]");
+  await expect(device).toHaveAttribute("data-device-ready", "true", { timeout: 15_000 });
+  const slot = await device.boundingBox();
+  const live = await device.locator("[data-device-live]").boundingBox();
+  expect(slot).not.toBeNull();
+  expect(live).not.toBeNull();
+  expect(live!.width).toBeGreaterThan(slot!.width * 1.3);
+  expect(live!.x + live!.width / 2).toBeCloseTo(slot!.x + slot!.width / 2, 0);
+  expect(live!.height).toBeCloseTo(slot!.height, 0);
+  await expect(device.locator("[data-device-live]")).toHaveCSS("pointer-events", "none");
+});
+
 test("the laptop activates after resizing and follows motion preference changes", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/professionals");

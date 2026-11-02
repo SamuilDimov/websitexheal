@@ -156,6 +156,7 @@ export default function ProHeroLaptop({
         priority
         aspect="1.3 / 1"
         fill={0.8}
+        overscan={0.2}
         envIntensity={0.45}
         parallax={0.03}
         tilt={7}

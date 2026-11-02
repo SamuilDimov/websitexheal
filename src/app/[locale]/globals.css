@@ -2137,7 +2137,9 @@ blockquote {
    DeviceCanvas supplies a noscript override for the static HTML experience. */
 @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
   [data-device-entrance="flip"][data-device-state="pending"] > [data-device-poster],
-  [data-device-entrance="flip"][data-device-state="loading"] > [data-device-poster] {
+  [data-device-entrance="flip"][data-device-state="loading"] > [data-device-poster],
+  [data-device-entrance="open"][data-device-state="pending"] > [data-device-poster],
+  [data-device-entrance="open"][data-device-state="loading"] > [data-device-poster] {
     opacity: 0;
   }
 }
