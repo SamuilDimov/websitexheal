@@ -119,7 +119,7 @@ test("data saver does not automatically load the card video", async ({ page }) =
 test("the v2 release uses the framed-phone photo instead of a card video", async ({ page }) => {
   await page.goto("/blog");
   const card = page.locator('main a[href="/blog/xheal-v2-launches-ios-eu-us"]').first();
-  await expect(card.locator("img").first()).toHaveAttribute("src", /xheal-v2-release-phone/);
+  await expect(card.locator("img").first()).toHaveAttribute("src", /xheal[-_]v2[-_]release[-_]phone/);
   await expect(card.locator("video")).toHaveCount(0);
   await card.getByRole("heading").click();
   await expect(page.getByRole("img", { name: /xHeal V2 running inside an iPhone frame/ })).toBeVisible();

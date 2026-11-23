@@ -1,6 +1,7 @@
 // Run with node --experimental-strip-types and a temporary full-access token.
 // Existing documents are skipped: this never overwrites an editor's changes.
 import { getBlogPosts, blogCategories } from '../src/data/blog-posts.ts';
+import { isoDate } from '../src/lib/llms.ts';
 
 const origin = process.env.STRAPI_URL;
 const token = process.env.STRAPI_TOKEN;
@@ -39,7 +40,7 @@ for (const language of ['en', 'bg']) {
       content: post.content,
       excerpt: post.excerpt,
       imageAlt: post.imageAlt || post.title,
-      date: new Date(post.date).toISOString().slice(0, 10),
+      date: isoDate(post.date),
       seoTitle: post.seoTitle,
       metaDescription: post.metaDescription,
       featured: post.featured || false,

@@ -85,8 +85,9 @@ to AWS** workflow for failures or run it manually to force publication.
 Builds use `STRAPI_URL` and a read-only `STRAPI_TOKEN` (GitHub Actions secret).
 `CMS_REQUIRED=true` makes missing credentials fatal. Article HTML is sanitized
 and CMS images are copied into the static export, so visitors use CloudFront.
-`src/data/cms-content.json` is a generated build input: commit only its disabled
-placeholder. Without credentials local builds use the checked-in article data.
+`src/data/cms-content.json` and `src/data/cms-images.json` are generated build
+inputs: commit only their disabled/empty placeholders. Raster CMS images receive
+responsive WebP variants at build time. Without credentials local builds use the checked-in article data.
 Generated `public/cms-media/` and `public/cms-revision.json` are ignored.
 
 ### CMS operations

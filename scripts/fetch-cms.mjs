@@ -72,6 +72,7 @@ async function main() {
   }
 
   const assets = new Map();
+  const images = {};
   async function media(path) {
     if (!path) return undefined;
     const url = new URL(path, origin);
@@ -86,6 +87,17 @@ async function main() {
     const local = `/cms-media/${name}`;
     await mkdir(new URL('public/cms-media/', root), { recursive: true });
     await writeFile(new URL(`public${local}`, root), buffer);
+    if (/\.(png|jpe?g|webp|avif)$/i.test(name)) {
+      const sharp = require('sharp');
+      const metadata = await sharp(buffer).metadata();
+      const widths = [...new Set([384, 768, 1280, 1920].map((width) => Math.min(width, metadata.width)))];
+      const variants = await Promise.all(widths.map(async (width) => {
+        const src = `/cms-media/${name.replace(/\.[^.]+$/, '')}-${width}.webp`;
+        await sharp(buffer).rotate().resize({ width, withoutEnlargement: true }).webp({ quality: 82 }).toFile(new URL(`public${src}`, root).pathname);
+        return { src, width };
+      }));
+      images[local] = { width: metadata.width, height: metadata.height, variants };
+    }
     assets.set(url.href, local);
     return local;
   }
@@ -111,7 +123,7 @@ async function main() {
       title: article.title,
       content: rendered,
       excerpt: article.excerpt,
-      date: article.date,
+      date: new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${article.date}T00:00:00Z`)),
       seoTitle: article.seoTitle || undefined,
       metaDescription: article.metaDescription || undefined,
       image,
@@ -128,6 +140,7 @@ async function main() {
   }
   await writeFile(new URL('src/data/cms-content.json', root), JSON.stringify({ enabled: true, posts, categories: categories.map((category) => ({ slug: category.slug, label: category.name, description: category.description || '' })) }, null, 2) + '\n');
   await writeFile(new URL('public/cms-revision.json', root), JSON.stringify({ revision }) + '\n');
+  await writeFile(new URL('src/data/cms-images.json', root), JSON.stringify(images) + '\n');
   console.log(`Fetched ${articles.length} published articles and copied ${assets.size} CMS assets.`);
 }
 

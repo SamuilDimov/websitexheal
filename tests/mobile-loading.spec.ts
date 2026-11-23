@@ -13,5 +13,5 @@ test("mobile first paint keeps device posters and avoids 3D assets", async ({ pa
   }
   expect(models).toEqual([]);
   await page.goto("/blog/the-doctor-visit-cheat-sheet");
-  await expect(page.getByRole("img", { name: await page.locator("h1").innerText(), exact: true })).toHaveAttribute("srcset", /optimized\/blog-doctor-visit/);
+  await expect(page.getByRole("img", { name: await page.locator("h1").innerText(), exact: true })).toHaveAttribute("srcset", /(?:optimized\/blog-doctor-visit|cms-media\/doctor_visit).*384\.webp 384w/);
 });
