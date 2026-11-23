@@ -21,8 +21,8 @@ import Icon from "@/components/ui/Icon";
 import PageHeader from "@/components/ui/PageHeader";
 export const dynamicParams = false;
 
-export function generateStaticParams() {
-  return getBlogPosts("en").map(({ slug }) => ({ slug }));
+export function generateStaticParams({ params }: { params: { locale: string } }) {
+  return getBlogPosts(params.locale).map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({

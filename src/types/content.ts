@@ -1,12 +1,4 @@
-export type BlogCategory =
-  | "chronic-condition-management"
-  | "fitness-recovery"
-  | "lifestyle-wellness"
-  | "lab-results-records"
-  | "doctor-specialist-visits"
-  | "product-updates"
-  | "product-stories"
-  | "newsletter";
+export type BlogCategory = string;
 
 export interface BlogSummary {
   slug: string;

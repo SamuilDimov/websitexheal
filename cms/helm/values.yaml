@@ -1,0 +1,17 @@
+image:
+  repository: 569380617479.dkr.ecr.eu-central-1.amazonaws.com/xheal-staging/cms
+  tag: ""
+certificateArn: ""
+runtimeRoleArn: arn:aws:iam::569380617479:role/xheal-cms-runtime
+backupBucket: xheal-cms-backups-569380617479
+host: cms.xheal.ai
+storage:
+  class: xheal-cms-gp3-retain
+  size: 10Gi
+resources:
+  requests:
+    cpu: "1"
+    memory: 2Gi
+  limits:
+    cpu: "1"
+    memory: 2Gi

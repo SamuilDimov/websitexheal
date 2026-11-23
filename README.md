@@ -66,7 +66,59 @@ MapLibre module workers into `public/vendor/`. Their generated versioned paths
 and license are included in the static export. OpenFreeMap Positron is the
 default style; a licensed alternative can be set with `NEXT_PUBLIC_MAP_STYLE_URL`.
 
-## Getting Started
+## Article CMS
+
+Editors sign in at https://cms.xheal.ai/admin. The owner is `nikolay@xheal.ai`;
+use **Forgot your password?** to set a personal password. Invite SEO teammates
+under Settings → Administration panel → Users with the **Editor** role.
+Create/edit Articles in Content Manager and upload images in Media Library.
+Supply a title, stable slug, summary, body, date, English language and cover image,
+then **Publish**. Saving a draft does not update the public article. Keep existing
+slugs unchanged until a CloudFront redirect has been arranged.
+
+GitHub Actions checks published content every five minutes and rebuilds only when
+its revision changes. Allow the check interval plus build/deployment time; GitHub
+can delay scheduled jobs. Unpublishing removes the page on the next successful
+deployment. A failed build leaves the previous website live. Check the **Deploy
+to AWS** workflow for failures or run it manually to force publication.
+
+Builds use `STRAPI_URL` and a read-only `STRAPI_TOKEN` (GitHub Actions secret).
+`CMS_REQUIRED=true` makes missing credentials fatal. Article HTML is sanitized
+and CMS images are copied into the static export, so visitors use CloudFront.
+`src/data/cms-content.json` is a generated build input: commit only its disabled
+placeholder. Without credentials local builds use the checked-in article data.
+Generated `public/cms-media/` and `public/cms-revision.json` are ignored.
+
+### CMS operations
+
+`cms/` contains Strapi and its Helm chart; `infra/cms/` owns isolated Terraform
+state at `s3://xheal-staging-tf-remote-state/cms/terraform.tfstate`. Apply with AWS
+profile `xheal-staging` (DNS additionally uses `xheal`). The **Deploy CMS** workflow
+builds ECR images, syncs Secrets Manager values, backs up and upgrades Helm.
+One 1-CPU/2GiB replica shares the existing staging EKS node capacity and ALB.
+Deployments briefly interrupt CMS access; the static website stays available.
+
+Daily backups run inside the pod at 03:00 UTC, using SQLite's online backup API
+and including uploads, to `s3://xheal-cms-backups-569380617479/daily/` (14 days).
+Run a manual backup with:
+
+```sh
+kubectl --context arn:aws:eks:eu-central-1:569380617479:cluster/xheal-staging -n xheal-cms exec deployment/cms -- npm run backup
+```
+
+For recovery, download/extract the chosen archive and check `PRAGMA integrity_check`
+on `data.db`. Stop the deployment, mount retained PVC `cms-data` in a maintenance
+pod in the same availability zone, and preserve the current data before replacing
+`/data/data.db` and `/data/public/uploads`. Remove stale SQLite WAL/SHM sidecars,
+restore ownership to UID/GID 1000, remove the maintenance pod and restart the
+single replica. Keep runtime keys from Secrets Manager `xheal-cms/runtime`.
+Verify health, login, articles and media before rebuilding the website. The PVC
+and underlying encrypted 10GiB gp3 volume have retention safeguards.
+
+Backup failures appear in pod logs; dedicated backup-staleness alerts are not yet
+configured. Inspect backup timestamps and pod health during operational checks.
+
+## Local development
 
 First, run the development server:
 

@@ -3,6 +3,7 @@
 
 import type { BlogCategory, BlogSummary } from "@/types/content";
 import { PROVIDER_SHOWCASE_MEDIA, PROVIDER_SHOWCASE_POSTS, providerShowcase } from "../lib/provider-site.ts";
+import cms from "./cms-content.json" with { type: "json" };
 
 export type { BlogCategory } from "@/types/content";
 
@@ -12,7 +13,7 @@ export interface BlogCategoryInfo {
   description: string;
 }
 
-export const blogCategories: BlogCategoryInfo[] = [
+const localCategories: BlogCategoryInfo[] = [
   {
     slug: "chronic-condition-management",
     label: "Chronic Condition Management",
@@ -163,6 +164,8 @@ export interface BlogPost {
   relatedSlugs?: string[];
 }
 
+export const blogCategories: BlogCategoryInfo[] = cms.enabled ? cms.categories : localCategories;
+
 export function getCategoryLabel(slug: BlogCategory): string {
   return blogCategories.find((c) => c.slug === slug)?.label || slug;
 }
@@ -204,7 +207,9 @@ function withoutProviderShowcase(posts: BlogPost[]): BlogPost[] {
 }
 
 export function getBlogPosts(locale: string = "en"): BlogPost[] {
-  const posts = locale === "bg" ? blogPostsBg : blogPostsEn;
+  const posts: BlogPost[] = cms.enabled
+    ? (cms.posts[locale === "bg" ? "bg" : "en"] as BlogPost[])
+    : locale === "bg" ? blogPostsBg : blogPostsEn;
 
   return withoutProviderShowcase(posts)
     .filter((post) => isPostPublished(post))

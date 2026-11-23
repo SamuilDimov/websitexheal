@@ -2,7 +2,6 @@ import { existsSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import ts from "typescript";
 
-const require = createRequire(import.meta.url);
 const source = readFileSync(
   new URL("../src/data/blog-posts.ts", import.meta.url),
   "utf8"
@@ -20,6 +19,7 @@ function loadDataModule(relativePath) {
   const transpiled = ts.transpileModule(moduleSource, {
     compilerOptions: {
       module: ts.ModuleKind.CommonJS,
+      esModuleInterop: true,
       target: ts.ScriptTarget.ES2020,
     },
   }).outputText;
@@ -28,7 +28,7 @@ function loadDataModule(relativePath) {
   const requireFromModule = (specifier) =>
     specifier.startsWith(".") && specifier.endsWith(".ts")
       ? loadDataModule(new URL(specifier, new URL(relativePath, import.meta.url)))
-      : require(specifier);
+      : createRequire(new URL(relativePath, import.meta.url))(specifier);
   Function("exports", "module", "require", transpiled)(
     loaded.exports,
     loaded,

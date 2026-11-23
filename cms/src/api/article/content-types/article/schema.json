@@ -1,0 +1,23 @@
+{
+  "kind": "collectionType",
+  "collectionName": "articles",
+  "info": { "singularName": "article", "pluralName": "articles", "displayName": "Article", "description": "Website articles. Publish triggers a website build." },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "slug": { "type": "uid", "targetField": "title", "required": true },
+    "content": { "type": "richtext", "required": true },
+    "excerpt": { "type": "text", "required": true },
+    "cover": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "imageAlt": { "type": "string" },
+    "author": { "type": "relation", "relation": "manyToOne", "target": "api::author.author" },
+    "category": { "type": "relation", "relation": "manyToOne", "target": "api::category.category" },
+    "date": { "type": "date", "required": true },
+    "seoTitle": { "type": "string", "maxLength": 100 },
+    "metaDescription": { "type": "text", "maxLength": 320 },
+    "featured": { "type": "boolean", "default": false },
+    "readingTime": { "type": "integer", "min": 1, "default": 5 },
+    "legacy": { "type": "json", "private": false },
+    "language": { "type": "enumeration", "enum": ["en", "bg"], "default": "en", "required": true }
+  }
+}

@@ -5,6 +5,8 @@ on:
     branches:
       - main
   workflow_dispatch:
+  schedule:
+    - cron: '3-58/5 * * * *'
 
 concurrency:
   group: aws-production
@@ -35,7 +37,28 @@ env:
   PROVIDER_SITE_MODE: ${{ vars.PROVIDER_SITE_MODE || 'minimal' }}
 
 jobs:
+  content:
+    name: Check for published CMS changes
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.check.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: check
+        env:
+          STRAPI_URL: https://cms.xheal.ai
+          STRAPI_TOKEN: ${{ secrets.STRAPI_TOKEN }}
+          CMS_REQUIRED: 'true'
+          WEBSITE_ORIGIN: https://${{ vars.AWS_CLOUDFRONT_DOMAIN }}
+        run: node scripts/fetch-cms.mjs --check
+
   deploy:
+    needs: content
+    if: ${{ !cancelled() && (github.event_name != 'schedule' || needs.content.outputs.changed == 'true') }}
     name: Validate and deploy static site
     runs-on: ubuntu-latest
 
@@ -67,12 +90,19 @@ jobs:
           npm ci --prefix infra/aws/lambda/demo
 
       - name: Validate source and infrastructure handlers
+        env:
+          STRAPI_URL: https://cms.xheal.ai
+          STRAPI_TOKEN: ${{ secrets.STRAPI_TOKEN }}
+          CMS_REQUIRED: 'true'
         run: |
           npm run lint
           npm run validate:source
           npm run test:infra
           npm run test:newsletter
           npm run test:unit
+          node scripts/fetch-cms.mjs
+          npm run validate:seo
+          echo "CMS_FETCHED=true" >> "$GITHUB_ENV"
 
       - name: Build and validate static export
         run: |

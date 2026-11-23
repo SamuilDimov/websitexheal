@@ -5,7 +5,7 @@
   "scripts": {
     "predev": "node scripts/prepare-map-assets.mjs && node scripts/generate-clinic-data.mjs",
     "dev": "next dev",
-    "prebuild": "node scripts/prepare-map-assets.mjs && node scripts/generate-clinic-data.mjs",
+    "prebuild": "node scripts/fetch-cms.mjs && node scripts/prepare-map-assets.mjs && node scripts/generate-clinic-data.mjs",
     "dev:newsletter": "npm run build && node scripts/dev-newsletter.mjs",
     "dev:newsletter:live": "npm run build && node scripts/dev-newsletter.mjs --live",
     "dev:demo": "npm run build && node scripts/dev-demo.mjs",
@@ -18,7 +18,7 @@
     "start": "node scripts/serve-static-export.mjs",
     "lint": "eslint",
     "test:infra": "node --test infra/aws/cloudfront/url-router.test.mjs infra/aws/lambda/preorder/index.test.mjs infra/aws/lambda/demo/*.test.mjs",
-    "test:unit": "node --experimental-strip-types --test tests/clinic-logic.test.ts tests/clinic-import.test.mjs tests/lead-delivery.test.ts tests/audience.test.ts tests/provider-site.test.ts tests/llms.test.ts tests/pro-features.test.ts",
+    "test:unit": "node --experimental-strip-types --test tests/clinic-logic.test.ts tests/clinic-import.test.mjs tests/lead-delivery.test.ts tests/audience.test.ts tests/provider-site.test.ts tests/llms.test.ts tests/pro-features.test.ts tests/cms-content.test.mjs",
     "test:e2e": "npm run build && playwright test",
     "test:forms": "node scripts/test-lead-forms.mjs",
     "test:e2e:showcase": "npm run build && playwright test tests/homepage-flow.spec.ts",
@@ -49,6 +49,8 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.1.6",
+    "marked": "^18.2.1",
+    "sanitize-html": "^2.18.2",
     "sharp": "^0.34.5",
     "tailwindcss": "^4",
     "typescript": "^5"

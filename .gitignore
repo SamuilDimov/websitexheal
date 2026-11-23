@@ -24,6 +24,8 @@
 /.local/
 /out/
 /public/vendor/maplibre/
+/public/cms-media/
+/public/cms-revision.json
 
 # production
 /build
