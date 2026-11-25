@@ -77,7 +77,9 @@ function ClosingSection({ isHome = false }: { isHome?: boolean }) {
           <div className="relative mx-auto flex w-full max-w-[380px] items-center justify-center md:max-w-none md:justify-end">
             <DeviceCanvas
               screen="/images/screens-hero.webp"
+              screenDark="/images/screens-hero-dark.webp"
               poster="/images/closing-phone.webp"
+              posterDark="/images/closing-phone-dark.webp"
               entrance="settle"
               className="w-[62%] max-w-[260px] md:w-full md:max-w-[300px]"
             />

@@ -2121,6 +2121,12 @@ blockquote {
   height: auto;
   display: block;
 }
+/* Device stills come in a light and a dark app screen; show the one that
+   matches the site's theme. */
+[data-surface="dark"] [data-surface-only="light"],
+:root:not([data-surface="dark"]) [data-surface-only="dark"] {
+  display: none;
+}
 @media (prefers-reduced-motion: no-preference) {
   .hero-panel h1,
   .hero-panel .t-lead,

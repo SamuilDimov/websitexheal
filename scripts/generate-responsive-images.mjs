@@ -8,7 +8,8 @@ const root = path.resolve("public");
 const portraits = ["trifon.png", "kalin.png", "kristiyan.png", "nikolay-k.png", "rayna.jpg", "nikolay-m.png"].map((file) => `images/${file}`);
 const workspace = (await readdir("public/images/professionals")).filter((file) => /\.(png|jpe?g|webp)$/.test(file)).map((file) => `images/professionals/${file}`);
 const sources = [
-  "images/closing-phone.webp", "images/screens-hero.webp",
+  "images/closing-phone.webp", "images/closing-phone-dark.webp",
+  "images/screens-hero.webp", "images/screens-hero-dark.webp",
   ...workspace,
   ...portraits,
   ...(await readdir("public/images/blog", { recursive: true })).filter((file) => /\.(png|jpe?g|webp)$/.test(file)).map((file) => `images/blog/${file}`),
@@ -24,7 +25,7 @@ for (const source of sources.sort()) {
   // the larger widths on high-density screens.
   const sizes = portraits.includes(source)
     ? [72, 144, 384]
-    : source === "images/closing-phone.webp"
+    : source.startsWith("images/closing-phone")
       ? [256, 384, 512, 768, 1280]
       : workspace.includes(source)
         ? [640, 1280, 1920, 2560]

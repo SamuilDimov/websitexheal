@@ -3,6 +3,7 @@
 import { Component, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import ResponsiveImage from "@/components/ui/ResponsiveImage";
 import type { DeviceName, EntranceName, ScreenPointer } from "@/components/ui/DeviceModel";
+import { useTheme } from "@/lib/theme";
 
 /**
  * Lazy boundary for every 3D device on the site.
@@ -43,7 +44,9 @@ class DeviceBoundary extends Component<{ children: ReactNode; onError: () => voi
 
 export default function DeviceCanvas({
   screen,
+  screenDark,
   poster,
+  posterDark,
   posterContent,
   posterSizes,
   alt = "",
@@ -62,7 +65,11 @@ export default function DeviceCanvas({
   overscan = 0,
 }: {
   screen: string;
+  /** The same screen in the app's dark theme, shown when the site is dark. */
+  screenDark?: string;
   poster?: string;
+  /** The poster with `screenDark` on it. */
+  posterDark?: string;
   /** A composed fallback, such as a screen inside a phone frame. */
   posterContent?: ReactNode;
   /** Width of the painted poster, which can be narrower than its canvas box. */
@@ -95,6 +102,8 @@ export default function DeviceCanvas({
   const [prepared, setPrepared] = useState(false);
   const [DeviceModel, setDeviceModel] = useState<DeviceModelComponent | null>(null);
   const container = useRef<HTMLDivElement>(null);
+  const { theme } = useTheme();
+  const liveScreen = theme === "dark" && screenDark ? screenDark : screen;
 
   const handleReady = useCallback((value: boolean) => {
     setReady(value);
@@ -214,15 +223,31 @@ export default function DeviceCanvas({
           {posterContent}
         </div>
       ) : (
-        <ResponsiveImage
-          src={poster ?? screen}
-          alt={alt}
-          sizes={posterSizes ?? (device === "laptop" ? "(max-width: 767px) 90vw, 600px" : "(max-width: 767px) 80vw, 480px")}
-          loading={priority ? "eager" : "lazy"}
-          fetchPriority={priority ? "high" : "auto"}
-          data-device-poster
-          className={`absolute inset-0 h-full w-full object-contain ${showModel ? "opacity-0" : "opacity-100"}`}
-        />
+        <>
+          <ResponsiveImage
+            src={poster ?? screen}
+            alt={alt}
+            sizes={posterSizes ?? (device === "laptop" ? "(max-width: 767px) 90vw, 600px" : "(max-width: 767px) 80vw, 480px")}
+            loading={priority ? "eager" : "lazy"}
+            fetchPriority={priority ? "high" : "auto"}
+            data-device-poster
+            data-surface-only={posterDark ? "light" : undefined}
+            className={`absolute inset-0 h-full w-full object-contain ${showModel ? "opacity-0" : "opacity-100"}`}
+          />
+          {/* The server cannot know the visitor's theme, so both stills are
+              in the HTML and CSS shows one. The hidden one is lazy, which
+              keeps it from downloading while it is display: none. */}
+          {posterDark && (
+            <ResponsiveImage
+              src={posterDark}
+              alt={alt}
+              sizes={posterSizes ?? "(max-width: 767px) 80vw, 480px"}
+              data-device-poster
+              data-surface-only="dark"
+              className={`absolute inset-0 h-full w-full object-contain ${showModel ? "opacity-0" : "opacity-100"}`}
+            />
+          )}
+        </>
       )}
       {(entrance === "flip" || entrance === "open") && <noscript><style>{`[data-device-entrance="${entrance}"] > [data-device-poster] { opacity: 1 !important; }`}</style></noscript>}
       <div
@@ -231,7 +256,7 @@ export default function DeviceCanvas({
         style={{ left: `${-overscan * 100}%`, right: `${-overscan * 100}%` }}
       >
         {enhance && DeviceModel && <DeviceBoundary onError={handleError}><DeviceModel
-          screen={screen}
+          screen={liveScreen}
           device={device}
           entrance={entrance}
           fill={fill / (1 + 2 * overscan)}

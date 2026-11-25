@@ -37,7 +37,9 @@ export default function HeroSection() {
             <div className="relative flex items-end justify-center md:col-span-5 md:col-start-8 md:row-span-2 md:row-start-1 md:justify-end">
               <DeviceCanvas
                 screen="/images/screens-hero.webp"
+                screenDark="/images/screens-hero-dark.webp"
                 poster="/images/closing-phone.webp"
+                posterDark="/images/closing-phone-dark.webp"
                 alt={t("phoneAlt")}
                 posterSizes="(max-width: 536px) calc(59vw - 28px), (max-width: 767px) 288px, 330px"
                 priority

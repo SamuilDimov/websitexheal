@@ -585,9 +585,35 @@
       }
     ]
   },
+  "/images/closing-phone-dark.webp": {
+    "width": 1494,
+    "height": 2364,
+    "variants": [
+      {
+        "src": "/images/optimized/closing-phone-dark-256.webp",
+        "width": 256
+      },
+      {
+        "src": "/images/optimized/closing-phone-dark-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/closing-phone-dark-512.webp",
+        "width": 512
+      },
+      {
+        "src": "/images/optimized/closing-phone-dark-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/closing-phone-dark-1280.webp",
+        "width": 1280
+      }
+    ]
+  },
   "/images/closing-phone.webp": {
-    "width": 1326,
-    "height": 2097,
+    "width": 1494,
+    "height": 2364,
     "variants": [
       {
         "src": "/images/optimized/closing-phone-256.webp",
@@ -741,9 +767,27 @@
       }
     ]
   },
+  "/images/screens-hero-dark.webp": {
+    "width": 1206,
+    "height": 2622,
+    "variants": [
+      {
+        "src": "/images/optimized/screens-hero-dark-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/screens-hero-dark-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/screens-hero-dark-1206.webp",
+        "width": 1206
+      }
+    ]
+  },
   "/images/screens-hero.webp": {
-    "width": 1024,
-    "height": 2180,
+    "width": 1206,
+    "height": 2622,
     "variants": [
       {
         "src": "/images/optimized/screens-hero-384.webp",
@@ -754,8 +798,8 @@
         "width": 768
       },
       {
-        "src": "/images/optimized/screens-hero-1024.webp",
-        "width": 1024
+        "src": "/images/optimized/screens-hero-1206.webp",
+        "width": 1206
       }
     ]
   },
