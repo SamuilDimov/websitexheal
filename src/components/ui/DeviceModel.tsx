@@ -194,6 +194,9 @@ function gradientEnvironment(renderer: THREE.WebGLRenderer) {
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
+/** The app's own screen backgrounds, which a screen swap fades through. */
+const APP_BACKGROUND = { light: "#f7f8fc", dark: "#000e1b" } as const;
+
 /** Where a pointer sits on the display, as fractions of the screenshot. */
 export type ScreenPointer = { x: number; y: number; click?: number };
 
@@ -510,8 +513,10 @@ export default function DeviceModel({
       if (rect.width < 1 || rect.height < 1) return;
       // Recheck on zoom and display changes; a canvas created at 1x must not
       // stay at 1x after moving to a Retina display. Bound the device buffer
-      // independently of its fixed CSS slot.
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 3));
+      // independently of its fixed CSS slot. Rendered 1.5x over the display
+      // and scaled down by the browser: at exactly 1x the screenshot's UI text
+      // lands on a mip between levels and reads soft.
+      renderer.setPixelRatio(Math.min(Math.max((window.devicePixelRatio || 1) * 1.5, 1.5), 3));
       renderer.setSize(rect.width, rect.height, false);
       camera.aspect = rect.width / rect.height;
       fitCamera();
@@ -716,13 +721,18 @@ export default function DeviceModel({
             // UI lettering softens when trilinear filtering blends in the
             // next smaller mip. A half-level bias retains the finer detail
             // while keeping mipmaps and anisotropic filtering for the turn.
+            // The screen swap fades toward the app's own background rather
+            // than dimming, so a light screen passes through white, not black.
+            material.userData.dip = { amount: { value: 0 }, color: { value: new THREE.Color(APP_BACKGROUND.light) } };
             material.onBeforeCompile = (shader) => {
-              shader.fragmentShader = shader.fragmentShader.replace(
+              shader.uniforms.uDipAmount = material.userData.dip.amount;
+              shader.uniforms.uDipColor = material.userData.dip.color;
+              shader.fragmentShader = "uniform float uDipAmount;\nuniform vec3 uDipColor;\n" + shader.fragmentShader.replace(
                 "#include <map_fragment>",
                 THREE.ShaderChunk.map_fragment.replace(
                   "texture2D( map, vMapUv )",
                   "texture2D( map, vMapUv, -0.5 )",
-                ),
+                ) + "\ndiffuseColor.rgb = mix( diffuseColor.rgb, uDipColor, uDipAmount );",
               );
             };
             node.material = material;
@@ -762,23 +772,23 @@ export default function DeviceModel({
           // the same few images forever. Keep one texture per source so a
           // cycle reuses GPU memory instead of uploading a new copy each turn.
           const textures = new Map<string, THREE.Texture>([[initialScreen, texture]]);
+          const dip = material.userData.dip as { amount: { value: number }; color: { value: THREE.Color } };
           const show = (next: THREE.Texture) => {
             pending = next;
-            gsap.killTweensOf(material.color);
+            gsap.killTweensOf(dip.amount);
             if (reduced) {
               // No dip under reduced motion; every texture this instance
               // loaded is in `owned` and disposed together at teardown.
               material.map = pending;
-              material.color.setScalar(1);
+              dip.amount.value = 0;
               material.needsUpdate = true;
               pending = null;
               needsRender = true;
               return;
             }
-            gsap.to(material.color, {
-              r: 0.06,
-              g: 0.06,
-              b: 0.06,
+            dip.color.value.set(document.documentElement.dataset.surface === "dark" ? APP_BACKGROUND.dark : APP_BACKGROUND.light);
+            gsap.to(dip.amount, {
+              value: 1,
               duration: 0.18,
               ease: "power2.in",
               onUpdate: () => {
@@ -789,10 +799,8 @@ export default function DeviceModel({
                 material.map = pending;
                 material.needsUpdate = true;
                 pending = null;
-                gsap.to(material.color, {
-                  r: 1,
-                  g: 1,
-                  b: 1,
+                gsap.to(dip.amount, {
+                  value: 0,
                   duration: 0.28,
                   ease: "power2.out",
                   onUpdate: () => {

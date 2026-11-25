@@ -2122,7 +2122,11 @@ blockquote {
   display: block;
 }
 /* Device stills come in a light and a dark app screen; show the one that
-   matches the site's theme. */
+   matches the site's theme. A screenshot's frame is the app's own background
+   underneath, so it never shows navy while a light screen loads. */
+:root:not([data-surface="dark"]) .phone-frame__screen:has(> img) {
+  background: #f7f8fc;
+}
 [data-surface="dark"] [data-surface-only="light"],
 :root:not([data-surface="dark"]) [data-surface-only="dark"] {
   display: none;

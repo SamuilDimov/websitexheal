@@ -26,7 +26,7 @@ for (const source of sources.sort()) {
   const sizes = portraits.includes(source)
     ? [72, 144, 384]
     : source.startsWith("images/closing-phone")
-      ? [256, 384, 512, 768, 1280]
+      ? [256, 384, 512, 768, 1280, 1494]
       : workspace.includes(source)
         ? [640, 1280, 1920, 2560]
         : [384, 768, 1280];

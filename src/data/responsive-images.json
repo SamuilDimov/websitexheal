@@ -608,6 +608,10 @@
       {
         "src": "/images/optimized/closing-phone-dark-1280.webp",
         "width": 1280
+      },
+      {
+        "src": "/images/optimized/closing-phone-dark-1494.webp",
+        "width": 1494
       }
     ]
   },
@@ -634,6 +638,10 @@
       {
         "src": "/images/optimized/closing-phone-1280.webp",
         "width": 1280
+      },
+      {
+        "src": "/images/optimized/closing-phone-1494.webp",
+        "width": 1494
       }
     ]
   },

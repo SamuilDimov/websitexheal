@@ -41,7 +41,7 @@ export default function HeroSection() {
                 poster="/images/closing-phone.webp"
                 posterDark="/images/closing-phone-dark.webp"
                 alt={t("phoneAlt")}
-                posterSizes="(max-width: 536px) calc(59vw - 28px), (max-width: 767px) 288px, 330px"
+                posterSizes="(max-width: 767px) min(86vw, 420px), 480px"
                 priority
                 entrance="flip"
                 scrollScope="#hero"
