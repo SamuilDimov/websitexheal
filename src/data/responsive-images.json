@@ -586,8 +586,8 @@
     ]
   },
   "/images/closing-phone.webp": {
-    "width": 1100,
-    "height": 2548,
+    "width": 1326,
+    "height": 2097,
     "variants": [
       {
         "src": "/images/optimized/closing-phone-256.webp",
@@ -606,8 +606,8 @@
         "width": 768
       },
       {
-        "src": "/images/optimized/closing-phone-1100.webp",
-        "width": 1100
+        "src": "/images/optimized/closing-phone-1280.webp",
+        "width": 1280
       }
     ]
   },
