@@ -803,6 +803,114 @@
       }
     ]
   },
+  "/images/screenshots/app-awareness-dark.webp": {
+    "width": 1206,
+    "height": 2622,
+    "variants": [
+      {
+        "src": "/images/optimized/screenshots-app-awareness-dark-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/screenshots-app-awareness-dark-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/screenshots-app-awareness-dark-1206.webp",
+        "width": 1206
+      }
+    ]
+  },
+  "/images/screenshots/app-awareness.webp": {
+    "width": 1206,
+    "height": 2622,
+    "variants": [
+      {
+        "src": "/images/optimized/screenshots-app-awareness-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/screenshots-app-awareness-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/screenshots-app-awareness-1206.webp",
+        "width": 1206
+      }
+    ]
+  },
+  "/images/screenshots/app-doctor-ready-dark.webp": {
+    "width": 1206,
+    "height": 2622,
+    "variants": [
+      {
+        "src": "/images/optimized/screenshots-app-doctor-ready-dark-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/screenshots-app-doctor-ready-dark-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/screenshots-app-doctor-ready-dark-1206.webp",
+        "width": 1206
+      }
+    ]
+  },
+  "/images/screenshots/app-doctor-ready.webp": {
+    "width": 1206,
+    "height": 2622,
+    "variants": [
+      {
+        "src": "/images/optimized/screenshots-app-doctor-ready-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/screenshots-app-doctor-ready-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/screenshots-app-doctor-ready-1206.webp",
+        "width": 1206
+      }
+    ]
+  },
+  "/images/screenshots/app-timeline-dark.webp": {
+    "width": 1206,
+    "height": 2622,
+    "variants": [
+      {
+        "src": "/images/optimized/screenshots-app-timeline-dark-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/screenshots-app-timeline-dark-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/screenshots-app-timeline-dark-1206.webp",
+        "width": 1206
+      }
+    ]
+  },
+  "/images/screenshots/app-timeline.webp": {
+    "width": 1206,
+    "height": 2622,
+    "variants": [
+      {
+        "src": "/images/optimized/screenshots-app-timeline-384.webp",
+        "width": 384
+      },
+      {
+        "src": "/images/optimized/screenshots-app-timeline-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/images/optimized/screenshots-app-timeline-1206.webp",
+        "width": 1206
+      }
+    ]
+  },
   "/images/screenshots/chat-flare-up.png": {
     "width": 730,
     "height": 1583,

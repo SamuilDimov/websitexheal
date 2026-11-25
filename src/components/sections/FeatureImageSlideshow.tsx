@@ -1,6 +1,6 @@
 "use client";
 
-import ResponsiveImage from "@/components/ui/ResponsiveImage";
+import ThemedScreen from "@/components/ui/ThemedScreen";
 import { useEffect, useRef, useState } from "react";
 import DeviceCanvas from "@/components/ui/DeviceCanvas";
 
@@ -14,6 +14,7 @@ const DEVICE_SLIDE_INTERVAL_MS = 3800;
 
 export interface FeatureSlideshowImage {
   src: string;
+  darkSrc?: string;
   alt: string;
   width: number;
   height: number;
@@ -84,9 +85,10 @@ export default function FeatureImageSlideshow({
     const isActive = index === activeIndex;
 
     return (
-      <ResponsiveImage
+      <ThemedScreen
         key={image.src}
         src={image.src}
+        darkSrc={image.darkSrc}
         alt={isActive ? image.alt : ""}
         sizes={
           isLanding
@@ -119,7 +121,9 @@ export default function FeatureImageSlideshow({
       >
         <DeviceCanvas
           screen={images[activeIndex].src}
+          screenDark={images[activeIndex].darkSrc}
           poster={images[activeIndex].src}
+          posterDark={images[activeIndex].darkSrc}
           alt={images[activeIndex].alt}
           priority={priority}
           entrance="settle"

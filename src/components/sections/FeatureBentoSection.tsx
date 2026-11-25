@@ -4,7 +4,7 @@ import AppDownloadLinks from "@/components/ui/AppDownloadLinks";
 import Icon from "@/components/ui/Icon";
 import PhoneFrame from "@/components/ui/PhoneFrame";
 import ScrollReveal from "@/components/ui/ScrollReveal";
-import ResponsiveImage from "@/components/ui/ResponsiveImage";
+import ThemedScreen from "@/components/ui/ThemedScreen";
 
 type Tile = {
   id: string;
@@ -21,7 +21,7 @@ type Tile = {
   icon: string;
   title: string;
   line: string;
-  large?: { src: string; width: number; height: number; alt: string };
+  large?: { src: string; darkSrc?: string; width: number; height: number; alt: string };
 };
 
 const actions: Record<string, string> = {
@@ -54,9 +54,10 @@ export default function FeatureBentoSection() {
       title: t("feature5Title"),
       line: b("timeline"),
       large: {
-        src: "/images/screenshots/timeline-dashboard.png",
-        width: 1290,
-        height: 2796,
+        src: "/images/screenshots/app-timeline.webp",
+        darkSrc: "/images/screenshots/app-timeline-dark.webp",
+        width: 1206,
+        height: 2622,
         alt: t("feature5Alt"),
       },
     },
@@ -71,9 +72,10 @@ export default function FeatureBentoSection() {
       title: t("feature4Title"),
       line: b("reports"),
       large: {
-        src: "/images/screenshots/doctor-report.webp",
-        width: 730,
-        height: 1583,
+        src: "/images/screenshots/app-doctor-ready.webp",
+        darkSrc: "/images/screenshots/app-doctor-ready-dark.webp",
+        width: 1206,
+        height: 2622,
         alt: t("feature4Alt"),
       },
     },
@@ -132,8 +134,9 @@ export default function FeatureBentoSection() {
                         tilt
                         chrome
                       >
-                        <ResponsiveImage
+                        <ThemedScreen
                           src={tile.large.src}
+                          darkSrc={tile.large.darkSrc}
                           alt=""
                           width={tile.large.width}
                           height={tile.large.height}

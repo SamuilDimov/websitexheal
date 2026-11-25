@@ -62,9 +62,9 @@ const EXPECTED_SHOWCASE_IMAGES = new Map([
       "/images/screenshots/log-flare-up.webp",
     ],
   ],
-  ["/health-awareness", ["/images/screenshots/health-awareness.webp"]],
-  ["/specialist-ready-reports", ["/images/screenshots/doctor-report.webp"]],
-  ["/health-timeline", ["/images/screenshots/timeline-dashboard.png"]],
+  ["/health-awareness", ["/images/screenshots/app-awareness.webp"]],
+  ["/specialist-ready-reports", ["/images/screenshots/app-doctor-ready.webp"]],
+  ["/health-timeline", ["/images/screenshots/app-timeline.webp"]],
   [
     "/log-life-events",
     [

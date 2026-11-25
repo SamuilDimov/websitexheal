@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import ResponsiveImage from "@/components/ui/ResponsiveImage";
+import ThemedScreen from "@/components/ui/ThemedScreen";
 import { useTranslations } from "next-intl";
 import PhoneFrame from "@/components/ui/PhoneFrame";
 import DeviceCanvas from "@/components/ui/DeviceCanvas";
@@ -10,19 +10,22 @@ import WorkflowStepHeading from "@/components/ui/WorkflowStepHeading";
 
 const SCREENS = [
   {
-    src: "/images/screenshots/timeline-dashboard.png",
-    width: 1290,
-    height: 2796,
+    src: "/images/screenshots/app-timeline.webp",
+    darkSrc: "/images/screenshots/app-timeline-dark.webp",
+    width: 1206,
+    height: 2622,
   },
   {
-    src: "/images/screenshots/health-awareness.webp",
-    width: 730,
-    height: 1583,
+    src: "/images/screenshots/app-awareness.webp",
+    darkSrc: "/images/screenshots/app-awareness-dark.webp",
+    width: 1206,
+    height: 2622,
   },
   {
-    src: "/images/screenshots/doctor-report.webp",
-    width: 730,
-    height: 1583,
+    src: "/images/screenshots/app-doctor-ready.webp",
+    darkSrc: "/images/screenshots/app-doctor-ready-dark.webp",
+    width: 1206,
+    height: 2622,
   },
 ] as const;
 
@@ -97,8 +100,9 @@ export default function HowItWorksSection() {
                     tilt
                     chrome
                   >
-                    <ResponsiveImage
+                    <ThemedScreen
                       src={step.screen.src}
+                      darkSrc={step.screen.darkSrc}
                       alt={step.alt}
                       width={step.screen.width}
                       height={step.screen.height}
@@ -118,13 +122,15 @@ export default function HowItWorksSection() {
             <div className="how-device">
               <DeviceCanvas
                 screen={steps[active].screen.src}
+                screenDark={steps[active].screen.darkSrc}
                 alt={steps[active].alt}
                 posterContent={
                   <div role="img" aria-label={steps[active].alt} className="flex h-full items-center justify-center">
                     {/* Match the 90% model fill, including the frame asset's 3% transparent margin. */}
                     <PhoneFrame chrome className="h-[92.7%]">
-                      <ResponsiveImage
+                      <ThemedScreen
                         src={steps[active].screen.src}
+                        darkSrc={steps[active].screen.darkSrc}
                         alt=""
                         width={steps[active].screen.width}
                         height={steps[active].screen.height}

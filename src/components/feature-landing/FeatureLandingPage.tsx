@@ -186,6 +186,7 @@ export default function FeatureLandingPage(props: FeatureLandingPageProps) {
   const sourcedTestimonials = props.testimonials.filter((testimonial) => testimonial.source);
   const heroImages = visual.images.map((image) => ({
     src: image.src,
+    darkSrc: "darkSrc" in image ? image.darkSrc : undefined,
     alt: visualT(image.altKey),
     width: image.width,
     height: image.height,

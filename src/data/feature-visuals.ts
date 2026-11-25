@@ -105,9 +105,10 @@ export const featureVisuals = {
     deviceFrame: true,
     images: [
       {
-        src: "/images/screenshots/health-awareness.webp",
-        width: 730,
-        height: 1583,
+        src: "/images/screenshots/app-awareness.webp",
+        darkSrc: "/images/screenshots/app-awareness-dark.webp",
+        width: 1206,
+        height: 2622,
         altKey: "feature3Alt",
       },
     ],
@@ -116,9 +117,10 @@ export const featureVisuals = {
     deviceFrame: true,
     images: [
       {
-        src: "/images/screenshots/doctor-report.webp",
-        width: 730,
-        height: 1583,
+        src: "/images/screenshots/app-doctor-ready.webp",
+        darkSrc: "/images/screenshots/app-doctor-ready-dark.webp",
+        width: 1206,
+        height: 2622,
         altKey: "feature4Alt",
       },
     ],
@@ -127,9 +129,10 @@ export const featureVisuals = {
     deviceFrame: true,
     images: [
       {
-        src: "/images/screenshots/timeline-dashboard.png",
-        width: 1290,
-        height: 2796,
+        src: "/images/screenshots/app-timeline.webp",
+        darkSrc: "/images/screenshots/app-timeline-dark.webp",
+        width: 1206,
+        height: 2622,
         altKey: "feature5Alt",
       },
     ],
@@ -182,6 +185,8 @@ export const featureVisuals = {
     deviceFrame: boolean;
     images: readonly {
       src: string;
+      /** The same screen in the app's dark theme, shown when the site is dark. */
+      darkSrc?: string;
       width: number;
       height: number;
       altKey: string;
