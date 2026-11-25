@@ -39,7 +39,6 @@ export default function HowItWorksSection() {
   const stepRefs = useRef<Array<HTMLLIElement | null>>([]);
 
   const steps = [1, 2, 3].map((n, index) => ({
-    label: t(`step${n}Label`),
     title: t(`step${n}Heading`),
     text: t(`step${n}Text`),
     alt: t(`step${n}Alt`),
@@ -80,7 +79,7 @@ export default function HowItWorksSection() {
           <ol role="list" className="flex flex-col md:col-span-6 lg:col-span-6">
             {steps.map((step, index) => (
               <li
-                key={step.label}
+                key={step.title}
                 data-step={index}
                 ref={(node) => {
                   stepRefs.current[index] = node;
@@ -88,7 +87,7 @@ export default function HowItWorksSection() {
                 className="how-step flex flex-col gap-5 border-t x-hairline py-10 md:min-h-[56vh] md:justify-center md:py-14"
                 data-active={active === index ? "true" : "false"}
               >
-                <WorkflowStepHeading label={step.label} title={step.title} text={step.text} />
+                <WorkflowStepHeading title={step.title} text={step.text} />
 
                 {/* Mobile: each step carries its own screen */}
                 <div className="mt-4 md:hidden">

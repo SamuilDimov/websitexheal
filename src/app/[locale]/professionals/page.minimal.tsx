@@ -81,7 +81,6 @@ export default async function ProfessionalsPage({
           <div className="x-container relative">
             <div className="grid gap-10 pt-14 md:grid-cols-12 md:grid-rows-[auto_1fr] md:gap-x-8 md:gap-y-6 md:pt-24">
               <div className="flex flex-col items-start gap-5 md:col-span-6 md:col-start-1 md:row-start-1">
-                <p className="t-eyebrow text-xtertiary">{t("heroEyebrow")}</p>
                 <h1 className="t-display1 text-xprimary max-w-[15ch]">{t("heroHeading")}</h1>
                 <p className="t-lead text-xsecondary max-w-[46ch]">{t("heroLead")}</p>
               </div>
