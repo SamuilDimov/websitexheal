@@ -717,9 +717,31 @@
       }
     ]
   },
+  "/images/professionals/laptop-poster-dark.webp": {
+    "width": 1992,
+    "height": 1530,
+    "variants": [
+      {
+        "src": "/images/optimized/professionals-laptop-poster-dark-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/images/optimized/professionals-laptop-poster-dark-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/images/optimized/professionals-laptop-poster-dark-1920.webp",
+        "width": 1920
+      },
+      {
+        "src": "/images/optimized/professionals-laptop-poster-dark-1992.webp",
+        "width": 1992
+      }
+    ]
+  },
   "/images/professionals/laptop-poster.webp": {
-    "width": 1660,
-    "height": 1280,
+    "width": 1992,
+    "height": 1530,
     "variants": [
       {
         "src": "/images/optimized/professionals-laptop-poster-640.webp",
@@ -730,8 +752,34 @@
         "width": 1280
       },
       {
-        "src": "/images/optimized/professionals-laptop-poster-1660.webp",
-        "width": 1660
+        "src": "/images/optimized/professionals-laptop-poster-1920.webp",
+        "width": 1920
+      },
+      {
+        "src": "/images/optimized/professionals-laptop-poster-1992.webp",
+        "width": 1992
+      }
+    ]
+  },
+  "/images/professionals/screen-analytics-dark.webp": {
+    "width": 2560,
+    "height": 1655,
+    "variants": [
+      {
+        "src": "/images/optimized/professionals-screen-analytics-dark-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/images/optimized/professionals-screen-analytics-dark-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/images/optimized/professionals-screen-analytics-dark-1920.webp",
+        "width": 1920
+      },
+      {
+        "src": "/images/optimized/professionals-screen-analytics-dark-2560.webp",
+        "width": 2560
       }
     ]
   },

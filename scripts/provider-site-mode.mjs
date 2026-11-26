@@ -40,7 +40,9 @@ export const PROVIDER_SHOWCASE_ASSETS = [
 /** Exceptions kept in a minimal export: the hero laptop's Analytics screen. */
 export const PROVIDER_MINIMAL_ASSETS = [
   "images/professionals/laptop-poster.webp",
+  "images/professionals/laptop-poster-dark.webp",
   "images/professionals/screen-analytics.webp",
+  "images/professionals/screen-analytics-dark.webp",
   "images/optimized/professionals-laptop-poster-",
   "images/optimized/professionals-screen-analytics-",
 ];

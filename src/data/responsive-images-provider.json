@@ -111,6 +111,28 @@
       }
     ]
   },
+  "/images/professionals/screen-appointments-dark.webp": {
+    "width": 2560,
+    "height": 1655,
+    "variants": [
+      {
+        "src": "/images/optimized/professionals-screen-appointments-dark-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/images/optimized/professionals-screen-appointments-dark-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/images/optimized/professionals-screen-appointments-dark-1920.webp",
+        "width": 1920
+      },
+      {
+        "src": "/images/optimized/professionals-screen-appointments-dark-2560.webp",
+        "width": 2560
+      }
+    ]
+  },
   "/images/professionals/screen-appointments.webp": {
     "width": 2560,
     "height": 1655,
@@ -133,6 +155,28 @@
       }
     ]
   },
+  "/images/professionals/screen-client-profile-dark.webp": {
+    "width": 2560,
+    "height": 1655,
+    "variants": [
+      {
+        "src": "/images/optimized/professionals-screen-client-profile-dark-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/images/optimized/professionals-screen-client-profile-dark-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/images/optimized/professionals-screen-client-profile-dark-1920.webp",
+        "width": 1920
+      },
+      {
+        "src": "/images/optimized/professionals-screen-client-profile-dark-2560.webp",
+        "width": 2560
+      }
+    ]
+  },
   "/images/professionals/screen-client-profile.webp": {
     "width": 2560,
     "height": 1655,
@@ -151,6 +195,28 @@
       },
       {
         "src": "/images/optimized/professionals-screen-client-profile-2560.webp",
+        "width": 2560
+      }
+    ]
+  },
+  "/images/professionals/screen-patient-dashboard-dark.webp": {
+    "width": 2560,
+    "height": 1655,
+    "variants": [
+      {
+        "src": "/images/optimized/professionals-screen-patient-dashboard-dark-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/images/optimized/professionals-screen-patient-dashboard-dark-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/images/optimized/professionals-screen-patient-dashboard-dark-1920.webp",
+        "width": 1920
+      },
+      {
+        "src": "/images/optimized/professionals-screen-patient-dashboard-dark-2560.webp",
         "width": 2560
       }
     ]

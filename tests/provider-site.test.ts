@@ -43,7 +43,7 @@ test("the minimal provider site hides the Provider Workspace article and its lin
 });
 
 test("a minimal export keeps only the hero laptop's Analytics screen", () => {
-  for (const file of ["images/professionals/laptop-poster.webp", "images/professionals/screen-analytics.webp", "images/optimized/professionals-screen-analytics-1280.webp", "images/logo.svg"]) {
+  for (const file of ["images/professionals/laptop-poster.webp", "images/professionals/laptop-poster-dark.webp", "images/professionals/screen-analytics.webp", "images/professionals/screen-analytics-dark.webp", "images/optimized/professionals-screen-analytics-1280.webp", "images/logo.svg"]) {
     assert.equal(isProviderShowcaseAsset(file), false, file);
   }
   for (const file of ["images/professionals/screen-appointments.webp", "images/optimized/professionals-video-inbox-640.webp", "videos/professionals/inbox.mp4", "images/guides/provider/workspace.webp", "images/blog/xheal-provider-workspace.jpg"]) {

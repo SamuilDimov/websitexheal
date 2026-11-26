@@ -241,7 +241,7 @@ export default function DeviceCanvas({
             <ResponsiveImage
               src={posterDark}
               alt={alt}
-              sizes={posterSizes ?? "(max-width: 767px) 80vw, 480px"}
+              sizes={posterSizes ?? (device === "laptop" ? "(max-width: 767px) 90vw, 600px" : "(max-width: 767px) 80vw, 480px")}
               data-device-poster
               data-surface-only="dark"
               className={`absolute inset-0 h-full w-full object-contain ${showModel ? "opacity-0" : "opacity-100"}`}

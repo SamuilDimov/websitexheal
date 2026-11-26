@@ -11,6 +11,7 @@ import { organizationId } from "@/lib/structured-data";
 const LIVE_MEDIA = "(min-width: 768px) and (prefers-reduced-motion: no-preference)";
 /** The only workspace screen the minimal site shows. */
 const HERO_SCREEN = "/images/professionals/screen-analytics.webp";
+const HERO_SCREEN_DARK = "/images/professionals/screen-analytics-dark.webp";
 
 /**
  * The minimal professional view (PROVIDER_SITE_MODE=minimal).
@@ -96,7 +97,9 @@ export default async function ProfessionalsPage({
                     device="laptop"
                     entrance="open"
                     screen={HERO_SCREEN}
+                    screenDark={HERO_SCREEN_DARK}
                     poster="/images/professionals/laptop-poster.webp"
+                    posterDark="/images/professionals/laptop-poster-dark.webp"
                     alt={t("heroScreenAlt")}
                     priority
                     aspect="1.3 / 1"

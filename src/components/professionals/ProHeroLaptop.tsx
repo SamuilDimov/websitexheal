@@ -8,6 +8,7 @@ type Point = { x: number; y: number };
 
 export type LaptopScreen = {
   src: string;
+  darkSrc?: string;
   label: string;
   alt: string;
   /** Where to click, on any screen, to open this one (its sidebar item). */
@@ -42,10 +43,12 @@ const REST_AFTER_MS = 1400;
 export default function ProHeroLaptop({
   screens,
   poster,
+  posterDark,
   label,
 }: {
   screens: LaptopScreen[];
   poster: string;
+  posterDark?: string;
   label: string;
 }) {
   const [active, setActive] = useState(0);
@@ -150,7 +153,9 @@ export default function ProHeroLaptop({
         device="laptop"
         entrance="open"
         screen={screen.src}
+        screenDark={screen.darkSrc}
         poster={poster}
+        posterDark={posterDark}
         alt={screen.alt}
         pointer={pointer}
         priority

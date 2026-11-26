@@ -86,10 +86,12 @@ export default function ProHero() {
           <div className="relative flex items-center md:col-span-6 md:col-start-7 md:row-span-2 md:row-start-1">
             <ProHeroLaptop
               poster="/images/professionals/laptop-poster.webp"
+              posterDark="/images/professionals/laptop-poster-dark.webp"
               label={t("heroScreensLabel")}
               screens={SCREENS.map(({ file, key, ...points }) => ({
                 ...points,
                 src: `/images/professionals/screen-${file}.webp`,
+                darkSrc: `/images/professionals/screen-${file}-dark.webp`,
                 label: t(`heroScreen${key}Label`),
                 alt: t(`heroScreen${key}Alt`),
               }))}
