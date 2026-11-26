@@ -243,6 +243,24 @@
       }
     ]
   },
+  "/images/professionals/video-ai-chat-dark.webp": {
+    "width": 1600,
+    "height": 1000,
+    "variants": [
+      {
+        "src": "/images/optimized/professionals-video-ai-chat-dark-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/images/optimized/professionals-video-ai-chat-dark-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/images/optimized/professionals-video-ai-chat-dark-1600.webp",
+        "width": 1600
+      }
+    ]
+  },
   "/images/professionals/video-ai-chat.webp": {
     "width": 1600,
     "height": 1000,
@@ -257,6 +275,24 @@
       },
       {
         "src": "/images/optimized/professionals-video-ai-chat-1600.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "/images/professionals/video-client-record-dark.webp": {
+    "width": 1600,
+    "height": 1000,
+    "variants": [
+      {
+        "src": "/images/optimized/professionals-video-client-record-dark-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/images/optimized/professionals-video-client-record-dark-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/images/optimized/professionals-video-client-record-dark-1600.webp",
         "width": 1600
       }
     ]
@@ -279,6 +315,24 @@
       }
     ]
   },
+  "/images/professionals/video-inbox-dark.webp": {
+    "width": 1600,
+    "height": 1000,
+    "variants": [
+      {
+        "src": "/images/optimized/professionals-video-inbox-dark-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/images/optimized/professionals-video-inbox-dark-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/images/optimized/professionals-video-inbox-dark-1600.webp",
+        "width": 1600
+      }
+    ]
+  },
   "/images/professionals/video-inbox.webp": {
     "width": 1600,
     "height": 1000,
@@ -293,6 +347,60 @@
       },
       {
         "src": "/images/optimized/professionals-video-inbox-1600.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "/images/professionals/video-sessions-dark.webp": {
+    "width": 1600,
+    "height": 1000,
+    "variants": [
+      {
+        "src": "/images/optimized/professionals-video-sessions-dark-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/images/optimized/professionals-video-sessions-dark-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/images/optimized/professionals-video-sessions-dark-1600.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "/images/professionals/video-sessions.webp": {
+    "width": 1600,
+    "height": 1000,
+    "variants": [
+      {
+        "src": "/images/optimized/professionals-video-sessions-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/images/optimized/professionals-video-sessions-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/images/optimized/professionals-video-sessions-1600.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "/images/professionals/video-sharing-dark.webp": {
+    "width": 1600,
+    "height": 1000,
+    "variants": [
+      {
+        "src": "/images/optimized/professionals-video-sharing-dark-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/images/optimized/professionals-video-sharing-dark-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/images/optimized/professionals-video-sharing-dark-1600.webp",
         "width": 1600
       }
     ]

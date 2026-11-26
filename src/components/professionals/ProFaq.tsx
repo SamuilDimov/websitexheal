@@ -2,10 +2,10 @@ import { useTranslations } from "next-intl";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import Icon from "@/components/ui/Icon";
 
-/** The five things a practice asks first. Native disclosure, no JS. */
+/** What a practice asks first. Native disclosure, no JS. */
 export default function ProFaq() {
   const t = useTranslations("Pro");
-  const items = [1, 2, 3, 4, 5].map((n) => ({
+  const items = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({
     q: t(`faq${n}Q`),
     a: t(`faq${n}A`),
   }));

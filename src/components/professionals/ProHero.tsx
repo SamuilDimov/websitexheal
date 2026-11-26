@@ -2,35 +2,36 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import ComplianceStrip from "@/components/sections/ComplianceStrip";
 import ProHeroLaptop from "@/components/professionals/ProHeroLaptop";
+import ProTour from "@/components/professionals/ProTour";
 
 /** Where DeviceCanvas mounts the live model; the preloads use the same query. */
 const LIVE_MEDIA = "(min-width: 768px) and (prefers-reduced-motion: no-preference)";
 
 /**
  * The four screens and where the pointer goes on them, as fractions of the
- * screenshot (captured at 1440 x 931). `entry` is the sidebar item that opens
- * the screen. In the walk, the client record is opened from the appointment's
- * own View client link and the patient dashboard from the record's button,
- * so `fromPrevious` clicks those instead of going back to the sidebar. `rest` is where the
- * pointer settles to look at the screen. Recapturing the screens means
- * re-measuring these.
+ * screenshot (captured at 1728 x 1117, 26 Nov 2026). `entry` is the sidebar
+ * item that opens the screen. In the walk, the client record is opened from
+ * the open appointment's View client link and the patient dashboard from the
+ * record's Vitals tab, so `fromPrevious` clicks those instead of going back to
+ * the sidebar. `rest` is where the pointer settles to look at the screen.
+ * Recapturing the screens means re-measuring these.
  */
 const SCREENS = [
-  { file: "analytics", key: "Analytics", entry: { x: 0.0344, y: 0.1676 }, rest: { x: 0.3083, y: 0.4556 } },
-  { file: "appointments", key: "Appointments", entry: { x: 0.0344, y: 0.2363 }, rest: { x: 0.72, y: 0.33 } },
+  { file: "analytics", key: "Analytics", entry: { x: 0.0286, y: 0.1397 }, rest: { x: 0.3034, y: 0.3741 } },
+  { file: "appointments", key: "Appointments", entry: { x: 0.0286, y: 0.197 }, rest: { x: 0.62, y: 0.42 } },
   {
     file: "client-profile",
     key: "ClientProfile",
-    entry: { x: 0.0344, y: 0.305 },
-    fromPrevious: { x: 0.7447, y: 0.1917 },
-    rest: { x: 0.5347, y: 0.4721 },
+    entry: { x: 0.0286, y: 0.2543 },
+    fromPrevious: { x: 0.7067, y: 0.2292 },
+    rest: { x: 0.5917, y: 0.17 },
   },
   {
     file: "patient-dashboard",
     key: "PatientDashboard",
-    entry: { x: 0.0344, y: 0.305 },
-    fromPrevious: { x: 0.8569, y: 0.1378 },
-    rest: { x: 0.3069, y: 0.6678 },
+    entry: { x: 0.0286, y: 0.2543 },
+    fromPrevious: { x: 0.3576, y: 0.0349 },
+    rest: { x: 0.45, y: 0.45 },
   },
 ];
 
@@ -99,9 +100,12 @@ export default function ProHero() {
           </div>
 
           <div className="flex flex-col items-start gap-6 pb-2 md:col-span-6 md:col-start-1 md:row-start-2 md:self-start md:pb-16">
-            <Link href="#book-demo" className="x-btn x-btn--primary" data-magnetic>
-              <span data-magnetic-inner>{t("heroCta")}</span>
-            </Link>
+            <div className="flex flex-wrap items-center gap-3">
+              <Link href="#book-demo" className="x-btn x-btn--primary" data-magnetic>
+                <span data-magnetic-inner>{t("heroCta")}</span>
+              </Link>
+              <ProTour label={t("heroTourLabel")} open={t("heroTour")} close={t("heroTourClose")} />
+            </div>
 
             <p className="t-caption text-xtertiary max-w-[46ch] whitespace-pre-line">{t("heroNote")}</p>
             <ComplianceStrip compact />

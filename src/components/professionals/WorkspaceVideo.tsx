@@ -1,7 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import ResponsiveImage from "@/components/ui/ResponsiveImage";
+import ThemedScreen from "@/components/ui/ThemedScreen";
+import { useTheme } from "@/lib/theme";
+
+/** Every walkthrough is recorded in both workspace themes, side by side as `name-dark`. */
+const dark = (path: string) => path.replace(/(\.[a-z0-9]+)$/i, "-dark$1");
 
 /**
  * A recorded walkthrough of the workspace, framed like the flat screenshots.
@@ -10,7 +14,8 @@ import ResponsiveImage from "@/components/ui/ResponsiveImage";
  * page never runs four videos at once. Nothing downloads until it is near the
  * viewport. Under reduced motion it holds its still frame and offers a play
  * button instead of starting on its own; Save-Data gets the still and the
- * button too.
+ * button too. The clip and still follow the site theme: each walkthrough is
+ * recorded in the workspace's light and dark themes.
  */
 export default function WorkspaceVideo({
   src,
@@ -40,6 +45,8 @@ export default function WorkspaceVideo({
   const [playing, setPlaying] = useState(false);
   /** Set once the visitor presses play or pause; after that they decide. */
   const [chosen, setChosen] = useState(false);
+  const { theme } = useTheme();
+  const clipSrc = theme === "dark" ? dark(src) : src;
 
   useEffect(() => {
     const element = box.current;
@@ -87,12 +94,13 @@ export default function WorkspaceVideo({
   return (
     <div ref={box} className={`pro-shot pro-video ${className}`} data-autoplay={shouldAuto}>
       {/* The still carries the description; the clip on top is the same view in motion. */}
-      <ResponsiveImage src={poster} alt={label} sizes={sizes} className="h-auto w-full" loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : undefined} />
+      <ThemedScreen src={poster} darkSrc={dark(poster)} alt={label} sizes={sizes} className="h-auto w-full" loading={eager ? "eager" : "lazy"} fetchPriority={eager ? "high" : undefined} />
       {near && (
         <video
           ref={video}
           className="pro-video__clip"
-          src={src}
+          key={clipSrc}
+          src={clipSrc}
           muted
           loop
           playsInline

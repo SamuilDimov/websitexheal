@@ -5,9 +5,10 @@ import { Camera, FilePlus2, NotebookPen } from "lucide-react";
 /**
  * Works-with strip: where the data comes from. Sits directly under the hero.
  * Group health platforms, wearables/activity and personal records so a
- * visitor can scan for the sources they already use.
+ * visitor can scan for the sources they already use. The professionals page
+ * reuses it with its own heading: the sources are the same, told to a practice.
  */
-export default function WorksWithSection() {
+export default function WorksWithSection({ heading, description }: { heading?: string; description?: string } = {}) {
   const t = useTranslations("Integrations");
 
   const groups = [
@@ -55,9 +56,9 @@ export default function WorksWithSection() {
       <div className="x-container py-8">
         <div className="mb-6 max-w-[62ch]">
           <h2 id="works-with-heading" className="t-body2 text-xsecondary">
-            {t("importText")}
+            {heading ?? t("importText")}
           </h2>
-          <p className="t-body3 text-xsecondary mt-3">{t("importDescription")}</p>
+          <p className="t-body3 text-xsecondary mt-3">{description ?? t("importDescription")}</p>
         </div>
         <div className="divide-y divide-xborder-subtle">
           {groups.map((group) => (
