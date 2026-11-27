@@ -1,18 +1,14 @@
 import { useTranslations } from "next-intl";
-import { MessageSquare, Sparkles } from "lucide-react";
+import { MessageSquare } from "lucide-react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 import WorkspaceVideo from "@/components/professionals/WorkspaceVideo";
 
 /**
- * What happens between visits: asking xHeal AI about a client, and writing to
- * them. Two equal columns because the two are peers, each a heading, a line and
- * the real screen, recorded. The note under them is the same boundary the product itself
- * prints under every AI answer.
+ * What happens between visits: writing to clients from the workspace. Asking
+ * xHeal AI has its own scroll-told section just above (ProAsk), so this keeps
+ * the recorded inbox, one wide panel.
  */
-const PANELS = [
-  { key: "Ai", icon: Sparkles, shot: "ai-chat" },
-  { key: "Inbox", icon: MessageSquare, shot: "inbox" },
-] as const;
+const PANELS = [{ key: "Inbox", icon: MessageSquare, shot: "inbox" }] as const;
 
 export default function ProAssist() {
   const t = useTranslations("Pro");
@@ -23,12 +19,12 @@ export default function ProAssist() {
         <ScrollReveal>
           <div className="flex flex-col gap-4">
             <p className="t-eyebrow text-xtertiary">{t("assistEyebrow")}</p>
-            <h2 id="pro-assist-heading" className="t-display2 text-xprimary max-w-[24ch]">{t("assistHeading")}</h2>
-            <p className="t-lead text-xsecondary max-w-[60ch]">{t("assistLead")}</p>
+            <h2 id="pro-assist-heading" className="t-display2 text-xprimary max-w-[24ch]">{t("assistReplyHeading")}</h2>
+            <p className="t-lead text-xsecondary max-w-[60ch]">{t("assistReplyLead")}</p>
           </div>
         </ScrollReveal>
 
-        <ul role="list" className="grid gap-12 md:grid-cols-2 md:gap-8">
+        <ul role="list" className="grid max-w-[980px] gap-12">
           {PANELS.map((panel, index) => (
             <li key={panel.key}>
               <ScrollReveal delay={index * 90} className="flex flex-col gap-5">
@@ -43,14 +39,12 @@ export default function ProAssist() {
                   label={t(`assist${panel.key}Alt`)}
                   play={t("videoPlay")}
                   pause={t("videoPause")}
-                  sizes="(max-width: 767px) 92vw, (max-width: 1280px) 48vw, 620px"
+                  sizes="(max-width: 767px) 92vw, 980px"
                 />
               </ScrollReveal>
             </li>
           ))}
         </ul>
-
-        <p className="t-caption text-xtertiary max-w-[70ch]">{t("assistNote")}</p>
       </div>
     </section>
   );

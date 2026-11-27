@@ -10,6 +10,7 @@ import ProStack from "@/components/professionals/ProStack";
 import ProPricing from "@/components/professionals/ProPricing";
 import ProClosing from "@/components/professionals/ProClosing";
 import ProNotes from "@/components/professionals/ProNotes";
+import ProAsk from "@/components/professionals/ProAsk";
 import ProProof from "@/components/professionals/ProProof";
 import WorksWithSection from "@/components/sections/WorksWithSection";
 
@@ -78,6 +79,7 @@ export default async function ProfessionalsPage({
           <ProContextWalkthrough />
         </div>
         <ProNotes />
+        <ProAsk />
         <ProAssist />
         <ProProof />
         <ProPricing />
