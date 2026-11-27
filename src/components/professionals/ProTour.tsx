@@ -2,18 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Play, X } from "lucide-react";
-import { useTheme } from "@/lib/theme";
 
 /**
- * The hero's second, lighter way in: a two-minute tour in a dialog, for the
- * visitor who wants to see the product before talking to anyone. The clip
- * follows the site theme like every other workspace recording.
+ * The hero's second, lighter way in: the narrated two-minute xHeal Provider
+ * Workspace tour in a dialog, for the visitor who wants to see the product
+ * before talking to anyone. Opening it is the visitor's own click, so it plays
+ * with sound; nothing downloads until then.
  */
+const SRC = "/videos/professionals/demo-tour.mp4";
+const POSTER = "/images/professionals/demo-tour-poster.webp";
 export default function ProTour({ label, open: openLabel, close }: { label: string; open: string; close: string }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [shown, setShown] = useState(false);
-  const { theme } = useTheme();
-  const src = theme === "dark" ? "/videos/professionals/tour-dark.mp4" : "/videos/professionals/tour.mp4";
 
   useEffect(() => {
     const element = dialog.current;
@@ -45,7 +45,21 @@ export default function ProTour({ label, open: openLabel, close }: { label: stri
       >
         <div className="relative overflow-hidden rounded-[18px] border border-xborder-subtle bg-xbg shadow-2xl">
           {shown && (
-            <video key={src} src={src} className="block aspect-[16/10] w-full" controls autoPlay muted playsInline />
+            <video
+              src={SRC}
+              poster={POSTER}
+              className="block aspect-video w-full bg-black"
+              controls
+              playsInline
+              ref={(clip) => {
+                if (!clip || !clip.paused) return;
+                // Sound first; if the browser refuses, play muted so the tour still starts.
+                clip.play().catch(() => {
+                  clip.muted = true;
+                  clip.play().catch(() => {});
+                });
+              }}
+            />
           )}
           <button
             type="button"

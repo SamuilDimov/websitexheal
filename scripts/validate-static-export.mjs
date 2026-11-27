@@ -141,8 +141,8 @@ for (const file of allFiles) {
   if (publicPath.startsWith("/_next/")) continue;
   // The hero frame sequence is addressed by pattern from HeroSequence.tsx.
   if (publicPath.startsWith("/images/hero-seq/")) continue;
-  // A dark-theme recording is addressed by pattern from WorkspaceVideo.tsx and
-  // ProTour.tsx: it ships only beside a light file that is referenced.
+  // A dark-theme recording is addressed by pattern from WorkspaceVideo.tsx: it
+  // ships only beside a light file that is referenced.
   const lightTwin = publicPath.replace(/-dark(\.[a-z0-9]+)$/i, "$1");
   if (lightTwin !== publicPath && publicPath.startsWith("/videos/") && corpus.includes(lightTwin)) continue;
   const referenced =

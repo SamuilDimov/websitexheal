@@ -111,6 +111,24 @@
       }
     ]
   },
+  "/images/professionals/demo-tour-poster.webp": {
+    "width": 1920,
+    "height": 1080,
+    "variants": [
+      {
+        "src": "/images/optimized/professionals-demo-tour-poster-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/images/optimized/professionals-demo-tour-poster-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/images/optimized/professionals-demo-tour-poster-1920.webp",
+        "width": 1920
+      }
+    ]
+  },
   "/images/professionals/screen-appointments-dark.webp": {
     "width": 2560,
     "height": 1655,
