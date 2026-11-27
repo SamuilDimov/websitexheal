@@ -16,22 +16,24 @@ export type ChapterStep = { title: string; text: string; at: number };
  * and `progress` (0..1) drives what the stage shows. The steps on the left
  * follow the same progress, so copy and product move together.
  *
+ * Pacing follows the pinned sections measured on Abridge and Nabla: the scene
+ * plays over the first `play` share of the scroll and its finished state then
+ * holds, still, for the rest before the page moves on. Scrolling stays native
+ * (position: sticky, no smooth-scroll library), as on Attio, Apple and Linear.
+ *
  * Without JavaScript or under reduced motion the section is ordinary flow at
  * progress 1: every step listed and the stage in its finished state.
  */
+const PLAY = 0.6;
 export default function ScrollChapter({
   id,
-  index,
-  eyebrow,
   heading,
   headingAfter,
   steps,
-  screens = 3.4,
+  screens = 4,
   children,
 }: {
   id: string;
-  index: string;
-  eyebrow: string;
   heading: string;
   headingAfter: string;
   steps: ChapterStep[];
@@ -62,7 +64,7 @@ export default function ScrollChapter({
       const element = section.current;
       if (!element) return;
       const total = element.offsetHeight - window.innerHeight;
-      const next = clamp(-element.getBoundingClientRect().top / Math.max(total, 1));
+      const next = clamp(-element.getBoundingClientRect().top / Math.max(total, 1) / PLAY);
       setProgress((current) => (Math.abs(current - next) > 0.0015 ? next : current));
     };
     const schedule = () => {
@@ -89,12 +91,9 @@ export default function ScrollChapter({
       className="scene relative scroll-mt-[88px] border-t x-hairline"
       style={animated ? { height: `${screens * 100}svh` } : undefined}
     >
-      <div className={animated ? "sticky top-0 flex h-[100svh] items-center overflow-hidden pt-[72px]" : "py-20 md:py-28"}>
-        <div className="mx-auto grid w-full max-w-[1360px] items-center gap-6 px-5 md:grid-cols-12 md:gap-10 md:px-8">
+      <div className={animated ? "sticky top-0 flex h-[100svh] items-center overflow-hidden pt-[72px]" : "py-16 md:py-32"}>
+        <div className="mx-auto grid w-full max-w-[1304px] items-center gap-6 px-6 md:grid-cols-12 md:gap-12 md:px-8">
           <div className="flex flex-col gap-4 md:col-span-4 md:gap-6 lg:col-span-3">
-            <div className="scene-eyebrow">
-              <span className="tabular-nums">{index}</span> · {eyebrow}
-            </div>
             <h2 id={`${id}-heading`} className="scene-heading text-xprimary">
               {heading} <span className="text-xtertiary">{headingAfter}</span>
             </h2>

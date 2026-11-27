@@ -192,7 +192,8 @@ export default function ProAskScroll({ copy }: { copy: AskCopy }) {
       const element = section.current;
       if (!element) return;
       const total = element.offsetHeight - window.innerHeight;
-      const next = clamp(-element.getBoundingClientRect().top / Math.max(total, 1));
+      // The thread finishes at 88% of the scroll and holds there before the page moves on.
+      const next = clamp(-element.getBoundingClientRect().top / Math.max(total, 1) / 0.88);
       setP((current) => (Math.abs(current - next) > 0.0015 ? next : current));
     };
     const onScroll = () => {
@@ -256,8 +257,7 @@ export default function ProAskScroll({ copy }: { copy: AskCopy }) {
           style={animated ? { opacity: intro, transform: `translateY(${(1 - intro) * -40}px)`, pointerEvents: intro < 0.5 ? "none" : undefined } : undefined}
         >
           <Mascot thinking={animated && checking} still={!animated} className="size-[96px] md:size-[120px]" />
-          <div className="mt-6 text-[13px] font-medium uppercase tracking-[0.14em] text-[#9AA8FF]">{animated && checking ? copy.checking : copy.eyebrow}</div>
-          <h2 id="pro-ask-heading" className="mt-3 max-w-[18ch] text-[clamp(2.25rem,5vw,4rem)] font-semibold leading-[1.04] tracking-[-0.035em]">
+          <h2 id="pro-ask-heading" className="mt-7 max-w-[18ch] text-[clamp(2.25rem,5vw,4rem)] font-semibold leading-[1.04] tracking-[-0.035em]">
             {copy.heading} <span className="text-white/45">{copy.headingAfter}</span>
           </h2>
           <ul role="list" className="mt-7 flex flex-wrap justify-center gap-2" style={{ opacity: animated ? seg(at, 0.15, 0.2) : 1 }}>
@@ -343,7 +343,7 @@ export default function ProAskScroll({ copy }: { copy: AskCopy }) {
                 )}
                 {show(0.78) && (
                   <div className="ask-in text-[12px] text-white/45">
-                    {copy.sourcesLabel}: {copy.sources.join(" · ")}
+                    {copy.sourcesLabel}: {copy.sources.join(", ")}
                   </div>
                 )}
               </div>

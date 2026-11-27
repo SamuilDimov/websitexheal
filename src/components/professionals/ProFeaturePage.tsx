@@ -193,7 +193,6 @@ export default async function ProFeaturePage({ feature, locale }: { feature: Pro
           <div className="grid gap-10 md:grid-cols-12 md:gap-8">
             <ScrollReveal className="md:col-span-4">
               <div className="flex flex-col gap-4 md:sticky md:top-[14vh]">
-                <p className="t-eyebrow text-xtertiary">{t("faqEyebrow")}</p>
                 <h2 id="pro-feature-faq" className="t-display2 text-xprimary max-w-[18ch]">Before you book a demo.</h2>
               </div>
             </ScrollReveal>

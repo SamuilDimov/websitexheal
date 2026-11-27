@@ -8,7 +8,7 @@ import { Camera, FilePlus2, NotebookPen } from "lucide-react";
  * visitor can scan for the sources they already use. The professionals page
  * reuses it with its own heading: the sources are the same, told to a practice.
  */
-export default function WorksWithSection({ heading, description }: { heading?: string; description?: string } = {}) {
+export default function WorksWithSection({ heading, description, plainLabels = false }: { heading?: string; description?: string; plainLabels?: boolean } = {}) {
   const t = useTranslations("Integrations");
 
   const groups = [
@@ -63,7 +63,7 @@ export default function WorksWithSection({ heading, description }: { heading?: s
         <div className="divide-y divide-xborder-subtle">
           {groups.map((group) => (
             <div key={group.id} className="grid gap-4 py-5 first:pt-0 last:pb-0 lg:grid-cols-[180px_1fr] lg:gap-8">
-              <h3 id={group.id} className="t-eyebrow text-xtertiary lg:pt-2.5">{group.label}</h3>
+              <h3 id={group.id} className={`${plainLabels ? "t-body3 font-medium" : "t-eyebrow"} text-xtertiary lg:pt-2.5`}>{group.label}</h3>
               <ul role="list" aria-labelledby={group.id} className="grid min-w-0 grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3 sm:gap-x-6 xl:grid-cols-4">
                 {group.sources.map((source) => (
                   <li key={source.icon} className="flex min-w-0 items-center gap-3">

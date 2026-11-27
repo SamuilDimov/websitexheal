@@ -18,7 +18,6 @@ export default function ProAssist() {
       <div className="x-container x-section flex flex-col gap-12 md:gap-16">
         <ScrollReveal>
           <div className="flex flex-col gap-4">
-            <p className="t-eyebrow text-xtertiary">{t("assistEyebrow")}</p>
             <h2 id="pro-assist-heading" className="t-display2 text-xprimary max-w-[24ch]">{t("assistReplyHeading")}</h2>
             <p className="t-lead text-xsecondary max-w-[60ch]">{t("assistReplyLead")}</p>
           </div>

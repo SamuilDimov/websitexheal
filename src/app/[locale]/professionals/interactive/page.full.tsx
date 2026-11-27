@@ -36,7 +36,7 @@ export default async function ProfessionalsInteractivePage({ params }: { params:
   return (
     <div className="pro-view relative">
       <ProHero />
-      <WorksWithSection heading={t("sourcesHeading")} description={t("sourcesLead")} />
+      <WorksWithSection heading={t("sourcesHeading")} description={t("sourcesLead")} plainLabels />
       <ClientMessagesProvider locale={locale} namespaces={["ProScenes"]}>
         <RecordScene />
         <ShareScene />

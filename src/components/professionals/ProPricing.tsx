@@ -12,7 +12,6 @@ export default function ProPricing() {
     <section id="pricing" aria-labelledby="pro-pricing-heading" className="scroll-mt-[88px] border-b x-hairline">
       <div className="x-container x-section flex flex-col gap-10 md:gap-12">
         <div className="flex flex-col gap-4">
-          <p className="t-eyebrow text-xtertiary">{tNav("pricing")}</p>
           <h2 id="pro-pricing-heading" className="t-display2 max-w-[24ch]">{t("heading")}</h2>
           <p className="t-lead text-xsecondary max-w-[60ch]">{t("lead")}</p>
         </div>
@@ -20,7 +19,7 @@ export default function ProPricing() {
         <div className="grid gap-6 md:grid-cols-2">
           <article aria-labelledby="partner-heading" className="x-card flex min-w-0 flex-col gap-6 p-6 md:row-span-5 md:grid md:grid-rows-subgrid lg:p-8">
             <div className="flex flex-col gap-2">
-              <p className="t-eyebrow text-xbrand">{t("partner.payer")}</p>
+              <p className="t-body3 font-medium text-xbrand">{t("partner.payer")}</p>
               <h3 id="partner-heading" className="t-h2">{t("partner.name")}</h3>
               <p className="t-body2 text-xsecondary">{t("partner.audience")}</p>
             </div>
@@ -59,7 +58,7 @@ export default function ProPricing() {
 
           <article aria-labelledby="enterprise-heading" className="x-card flex min-w-0 flex-col gap-6 p-6 md:row-span-5 md:grid md:grid-rows-subgrid lg:p-8">
             <div className="flex flex-col gap-2">
-              <p className="t-eyebrow text-xbrand">{t("enterprise.payer")}</p>
+              <p className="t-body3 font-medium text-xbrand">{t("enterprise.payer")}</p>
               <h3 id="enterprise-heading" className="t-h2">{t("enterprise.name")}</h3>
               <p className="t-body2 text-xsecondary">{t("enterprise.audience")}</p>
             </div>

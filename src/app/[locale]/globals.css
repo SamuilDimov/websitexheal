@@ -3477,15 +3477,15 @@ a.pro-shot:focus-visible {
     radial-gradient(40% 30% at 50% 0%, rgba(71, 100, 255, 0.12), transparent 70%);
 }
 .ask-panel {
-  border-radius: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 19px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(10, 20, 36, 0.82);
-  box-shadow: 0 40px 120px -40px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  box-shadow: 0 4px 40px 8px rgba(0, 0, 0, 0.4), 0 0 40px 20px rgba(255, 255, 255, 0.02), inset 0 0.5px 0 rgba(255, 255, 255, 0.3);
   backdrop-filter: blur(18px);
 }
 .ask-card {
-  border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(255, 255, 255, 0.035);
   padding: 18px 20px;
 }
@@ -3529,7 +3529,7 @@ a.pro-shot:focus-visible {
   color: rgba(255, 255, 255, 0.7);
 }
 @media (prefers-reduced-motion: no-preference) {
-  .ask-in { animation: ask-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .ask-in { animation: ask-in 0.6s cubic-bezier(0.32, 0.72, 0, 1) both; }
 }
 @keyframes ask-in {
   from { opacity: 0; transform: translateY(14px); }
@@ -3543,13 +3543,6 @@ a.pro-shot:focus-visible {
 }
 
 /* Scroll-told product chapters (professionals/scenes). Follow the site theme. */
-.scene-eyebrow {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-xbrand);
-}
 .scene-heading {
   font-size: clamp(1.9rem, 3.4vw, 3rem);
   font-weight: 600;
@@ -3560,7 +3553,7 @@ a.pro-shot:focus-visible {
 .scene-step {
   position: relative;
   padding: 10px 0 10px 18px;
-  transition: opacity 0.35s ease;
+  transition: opacity 0.32s cubic-bezier(0.33, 1, 0.68, 1);
 }
 .scene-step::before {
   content: "";
@@ -3573,7 +3566,7 @@ a.pro-shot:focus-visible {
   background: var(--color-xbrand);
   transform: scaleY(0);
   transform-origin: top;
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.32s cubic-bezier(0.33, 1, 0.68, 1);
 }
 .scene-step[data-state="active"]::before { transform: scaleY(1); }
 .scene-step__title { font-size: 15px; font-weight: 600; color: var(--text-primary); }
@@ -3583,7 +3576,7 @@ a.pro-shot:focus-visible {
   font-size: 14px;
   line-height: 1.5;
   color: var(--text-secondary);
-  transition: grid-template-rows 0.4s ease, opacity 0.4s ease, margin 0.4s ease;
+  transition: grid-template-rows 0.32s cubic-bezier(0.33, 1, 0.68, 1), opacity 0.32s cubic-bezier(0.33, 1, 0.68, 1), margin 0.32s cubic-bezier(0.33, 1, 0.68, 1);
   opacity: 0;
   overflow: hidden;
 }
@@ -3598,27 +3591,40 @@ a.pro-shot:focus-visible {
   .scene-steps { display: none; }
   .scene .sticky .scene-heading { font-size: 1.6rem; }
 }
+/* Elevation, measured from Attio (light) and Linear/Raycast (dark): the first
+   layer is a 1px ring that does the border's job, the rest a soft stack. */
+.pro-view {
+  --elev-card: 0 0 0 1px rgba(11, 13, 24, 0.06), 0 1px 2px rgba(11, 13, 24, 0.024), 0 3px 6px rgba(11, 13, 24, 0.03), 0 8px 14px rgba(11, 13, 24, 0.035), 0 16px 28px rgba(11, 13, 24, 0.04);
+  --elev-inner: 0 0 0 1px rgba(11, 13, 24, 0.05);
+}
+[data-surface="dark"] .pro-view {
+  --elev-card: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 2px 32px rgba(0, 0, 0, 0.25), inset 0 0.5px 0 rgba(255, 255, 255, 0.12);
+  --elev-inner: 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+.pro-view .x-card {
+  border-color: transparent;
+  border-radius: 16px;
+  box-shadow: var(--elev-card);
+}
 .scene-stage {
-  border-radius: 22px;
-  border: 1px solid var(--border-default);
+  border-radius: 16px;
   background: var(--surface-card);
-  box-shadow: 0 30px 80px -40px rgba(24, 35, 80, 0.25);
+  box-shadow: var(--elev-card);
   overflow: hidden;
 }
 .scene-phone {
-  border-radius: 30px;
-  border: 1px solid var(--border-default);
+  border-radius: 28px;
   background: var(--surface-card);
-  box-shadow: 0 30px 80px -40px rgba(24, 35, 80, 0.3), 0 0 0 6px var(--bg-secondary);
+  box-shadow: var(--elev-card), 0 0 0 7px var(--bg-secondary), 0 0 0 8px rgba(11, 13, 24, 0.05);
   overflow: hidden;
 }
 .scene-tile {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  border-radius: 16px;
-  border: 1px solid var(--border-default);
+  border-radius: 12px;
   background: var(--bg-secondary);
+  box-shadow: var(--elev-inner);
   padding: 12px 14px;
 }
 .scene-toggle {
@@ -3663,7 +3669,8 @@ a.pro-shot:focus-visible {
 }
 .scene-bubble--in { align-self: flex-start; border-radius: 16px 16px 16px 6px; background: var(--bg-secondary); color: var(--text-primary); }
 .scene-bubble--out { align-self: flex-end; border-radius: 16px 16px 6px 16px; background: #4764ff; color: #fff; }
-.scene .scene-heading { font-size: clamp(1.75rem, 2.6vw, 2.6rem); }
+.scene .scene-heading { font-size: clamp(1.75rem, 2.8vw, 2.75rem); line-height: 1.05; letter-spacing: -0.022em; }
+.scene-step__title { letter-spacing: -0.005em; }
 /* The product UI is drawn at app scale; enlarge it on wide screens so it reads at a glance. */
 @media (min-width: 1200px) { .scene-zoom { zoom: 1.12; } }
 @media (min-width: 1500px) { .scene-zoom { zoom: 1.22; } }

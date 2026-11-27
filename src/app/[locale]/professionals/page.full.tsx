@@ -73,7 +73,7 @@ export default async function ProfessionalsPage({
       <JsonLd data={jsonLd} />
       <div className="pro-view relative">
         <ProHero />
-        <WorksWithSection heading={t("sourcesHeading")} description={t("sourcesLead")} />
+        <WorksWithSection heading={t("sourcesHeading")} description={t("sourcesLead")} plainLabels />
         <ProStack />
         <div id="how-it-works" className="scroll-mt-[88px]">
           <ProContextWalkthrough />

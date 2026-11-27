@@ -43,8 +43,8 @@ export default function ProProof() {
           <h3 className="t-h3 text-xprimary">{t("compareHeading2")}</h3>
           <div className="x-card overflow-hidden">
             <div className="hidden grid-cols-2 border-b x-hairline md:grid">
-              <p className="t-eyebrow px-6 py-4 text-xtertiary">{t("beforeLabel")}</p>
-              <p className="t-eyebrow border-l x-hairline px-6 py-4 text-xbrand">{t("afterLabel")}</p>
+              <p className="t-body3 px-6 py-4 font-medium text-xtertiary">{t("beforeLabel")}</p>
+              <p className="t-body3 border-l x-hairline px-6 py-4 font-medium text-xbrand">{t("afterLabel")}</p>
             </div>
             <ul role="list" className="divide-y divide-xborder-subtle">
               {rows.map((n) => (

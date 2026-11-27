@@ -21,7 +21,6 @@ export default function ProNotes() {
     <section id="session-notes" aria-labelledby="pro-notes-heading" className="scroll-mt-[88px] border-t x-hairline">
       <div className="x-container x-section grid gap-12 md:grid-cols-12 md:items-center md:gap-10">
         <ScrollReveal className="flex flex-col gap-6 md:col-span-5">
-          <p className="t-eyebrow text-xtertiary">{t("notesEyebrow")}</p>
           <h2 id="pro-notes-heading" className="t-display2 text-xprimary max-w-[16ch]">{t("notesHeading")}</h2>
           <p className="t-lead text-xsecondary max-w-[46ch]">{t("notesLead")}</p>
           <ul role="list" className="mt-2 flex flex-col gap-5">

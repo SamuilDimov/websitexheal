@@ -52,8 +52,6 @@ export function RecordScene() {
   return (
     <ScrollChapter
       id="scene-record"
-      index="01"
-      eyebrow={t("recordEyebrow")}
       heading={t("recordHeading")}
       headingAfter={t("recordHeadingAfter")}
       steps={[
@@ -132,8 +130,6 @@ export function ShareScene() {
   return (
     <ScrollChapter
       id="scene-share"
-      index="02"
-      eyebrow={t("shareEyebrow")}
       heading={t("shareHeading")}
       headingAfter={t("shareHeadingAfter")}
       steps={[
@@ -220,8 +216,6 @@ export function NoteScene() {
   return (
     <ScrollChapter
       id="scene-note"
-      index="03"
-      eyebrow={t("noteEyebrow")}
       heading={t("noteHeading")}
       headingAfter={t("noteHeadingAfter")}
       steps={[
@@ -248,7 +242,7 @@ export function NoteScene() {
             </div>
             <div className="grid md:grid-cols-[1fr_1.25fr]">
               <div className="flex flex-col gap-3 border-b x-hairline p-5 md:border-b-0 md:border-r">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-xtertiary">{t("noteTranscript")}</span>
+                <span className="text-[12px] font-medium text-xtertiary">{t("noteTranscript")}</span>
                 {[1, 2, 3, 4].map((n) => {
                   const show = seg(p, 0.06 + (n - 1) * 0.09, 0.12 + (n - 1) * 0.09);
                   const practitioner = n % 2 === 1;
@@ -262,7 +256,7 @@ export function NoteScene() {
               </div>
               <div className="flex flex-col gap-3 p-5">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-xtertiary">{t("noteTemplate")}</span>
+                  <span className="text-[12px] font-medium text-xtertiary">{t("noteTemplate")}</span>
                   <span className="text-[11px] text-xtertiary" style={{ opacity: seg(p, 0.45, 0.5) }}>{signed ? t("noteSigned") : t("noteDraft")}</span>
                 </div>
                 {(["S", "O", "A", "P"] as const).map((key, i) => {
@@ -300,8 +294,6 @@ export function ReplyScene() {
   return (
     <ScrollChapter
       id="scene-reply"
-      index="05"
-      eyebrow={t("replyEyebrow")}
       heading={t("replyHeading")}
       headingAfter={t("replyHeadingAfter")}
       steps={[
@@ -354,7 +346,7 @@ export function ReplyScene() {
               </div>
             </div>
             <div className="scene-stage hidden flex-col gap-3 p-5 lg:flex">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-xtertiary">{t("replySide")}</span>
+              <span className="text-[12px] font-medium text-xtertiary">{t("replySide")}</span>
               <span className="text-[13px] text-xsecondary">{t("metric_glucose")}</span>
               <span className="flex items-baseline gap-1">
                 <span className="text-[30px] font-semibold tracking-[-0.02em] text-xprimary tabular-nums">{answered ? "5.9" : "6.4"}</span>

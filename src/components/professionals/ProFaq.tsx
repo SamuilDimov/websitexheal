@@ -34,7 +34,6 @@ export default function ProFaq() {
         <div className="grid gap-10 border-t border-xborder pt-12 md:grid-cols-12 md:gap-8 md:pt-16">
           <ScrollReveal className="md:col-span-4">
             <div className="flex flex-col gap-4 md:sticky md:top-[14vh]">
-              <p className="t-eyebrow text-xtertiary">{t("faqEyebrow")}</p>
               <h2
                 id="pro-faq-heading"
                 className="t-display2 text-xprimary max-w-[18ch]"
