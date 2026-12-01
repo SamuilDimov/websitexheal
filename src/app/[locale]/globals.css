@@ -3676,3 +3676,56 @@ a.pro-shot:focus-visible {
 @media (min-width: 1500px) { .scene-zoom { zoom: 1.22; } }
 /* On phones the pinned stage shares the screen with the heading: scale the product to fit. */
 @media (max-width: 767px) { .scene .sticky .scene-zoom { zoom: 0.82; } }
+
+/* Practice pricing: a dark chapter with faint concentric rings in the top corner. */
+.pricing-rings::before {
+  content: "";
+  position: absolute;
+  top: -260px;
+  right: -260px;
+  width: 900px;
+  height: 900px;
+  pointer-events: none;
+  background: repeating-radial-gradient(circle, rgba(140, 160, 255, 0.11) 0 1px, transparent 1px 14px);
+  mask-image: radial-gradient(circle, #000 20%, transparent 68%);
+}
+.pricing-card {
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.02));
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 2px 32px rgba(0, 0, 0, 0.25), inset 0 0.5px 0 rgba(255, 255, 255, 0.12);
+}
+
+/* Tour player volume: a hairline track that fills white, a small round thumb. */
+.tour-volume {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 16px;
+  background: transparent;
+  cursor: pointer;
+}
+.tour-volume::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #fff var(--fill), rgba(255, 255, 255, 0.25) var(--fill));
+}
+.tour-volume::-moz-range-track {
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #fff var(--fill), rgba(255, 255, 255, 0.25) var(--fill));
+}
+.tour-volume::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 11px;
+  height: 11px;
+  margin-top: -4px;
+  border-radius: 999px;
+  background: #fff;
+  border: 0;
+}
+.tour-volume::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background: #fff;
+  border: 0;
+}

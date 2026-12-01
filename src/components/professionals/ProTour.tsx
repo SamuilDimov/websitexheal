@@ -10,9 +10,11 @@ import { Pause, Play, Volume2, VolumeX, X } from "lucide-react";
  * with sound; nothing downloads until then.
  *
  * The player is deliberately bare: the film, a hairline progress bar you can
- * click to seek, play/pause and mute. Controls fade out while it plays and
- * come back on pointer movement, focus or pause. Space toggles play, M mutes,
- * arrows skip 5 s, Escape closes.
+ * click to seek, play/pause, and volume (a slider that opens beside the
+ * speaker on hover or focus; the speaker itself mutes). Controls fade out
+ * while it plays and come back on pointer movement, focus or pause. Space
+ * toggles play, M mutes, left/right skip 5 s, up/down change volume,
+ * Escape closes.
  */
 const SRC = "/videos/professionals/demo-tour.mp4";
 const POSTER = "/images/professionals/demo-tour-poster.webp";
@@ -31,6 +33,7 @@ export default function ProTour({ label, open: openLabel, close }: { label: stri
   const [shown, setShown] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
+  const [volume, setVolume] = useState(1);
   const [time, setTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [awake, setAwake] = useState(true);
@@ -73,6 +76,13 @@ export default function ProTour({ label, open: openLabel, close }: { label: stri
     }
     if (event.key === "m") {
       clip.muted = !clip.muted;
+      wake();
+    }
+    if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+      if ((event.target as HTMLElement).tagName === "INPUT") return;
+      event.preventDefault();
+      clip.volume = Math.min(1, Math.max(0, clip.volume + (event.key === "ArrowUp" ? 0.1 : -0.1)));
+      clip.muted = clip.volume === 0;
       wake();
     }
     if (event.key === "ArrowRight") clip.currentTime = Math.min(clip.duration, clip.currentTime + 5);
@@ -144,7 +154,10 @@ export default function ProTour({ label, open: openLabel, close }: { label: stri
               }}
               onPause={() => setPlaying(false)}
               onEnded={() => setPlaying(false)}
-              onVolumeChange={(event) => setMuted(event.currentTarget.muted)}
+              onVolumeChange={(event) => {
+                setMuted(event.currentTarget.muted);
+                setVolume(event.currentTarget.volume);
+              }}
               onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}
               onTimeUpdate={(event) => setTime(event.currentTarget.currentTime)}
             />
@@ -202,17 +215,39 @@ export default function ProTour({ label, open: openLabel, close }: { label: stri
                 <div className="h-full bg-white" style={{ width: `${progress}%` }} />
               </div>
             </div>
-            <button
-              type="button"
-              onClick={() => {
-                if (video.current) video.current.muted = !video.current.muted;
-                wake();
-              }}
-              aria-label={muted ? "Unmute" : "Mute"}
-              className="flex size-7 items-center justify-center text-white/90 hover:text-white"
-            >
-              {muted ? <VolumeX size={16} aria-hidden="true" /> : <Volume2 size={16} aria-hidden="true" />}
-            </button>
+            <div className="group/vol flex items-center">
+              <input
+                type="range"
+                min={0}
+                max={1}
+                step={0.05}
+                value={muted ? 0 : volume}
+                aria-label="Volume"
+                className="tour-volume w-0 opacity-0 transition-[width,opacity,margin] duration-200 group-focus-within/vol:mr-2 group-focus-within/vol:w-[76px] group-focus-within/vol:opacity-100 group-hover/vol:mr-2 group-hover/vol:w-[76px] group-hover/vol:opacity-100"
+                style={{ "--fill": `${(muted ? 0 : volume) * 100}%` } as React.CSSProperties}
+                onChange={(event) => {
+                  const clip = video.current;
+                  if (!clip) return;
+                  clip.volume = Number(event.target.value);
+                  clip.muted = clip.volume === 0;
+                  wake();
+                }}
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  const clip = video.current;
+                  if (!clip) return;
+                  if (clip.muted && clip.volume === 0) clip.volume = 0.6;
+                  clip.muted = !clip.muted;
+                  wake();
+                }}
+                aria-label={muted ? "Unmute" : "Mute"}
+                className="flex size-7 items-center justify-center text-white/90 hover:text-white"
+              >
+                {muted || volume === 0 ? <VolumeX size={16} aria-hidden="true" /> : <Volume2 size={16} aria-hidden="true" />}
+              </button>
+            </div>
           </div>
         </div>
       </dialog>

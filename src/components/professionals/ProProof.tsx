@@ -8,7 +8,7 @@ import Icon from "@/components/ui/Icon";
  * Proof the company can stand behind, and the difference for a practice.
  * The three figures are ours to state: the Summit demo count (from the blog
  * post the link opens), the number of sources on the consumer integrations
- * strip, and the Partner revenue share. No borrowed logos or quotes until a
+ * strip, and the Free plan. No borrowed logos or quotes until a
  * practice has agreed to be named.
  */
 export default function ProProof() {

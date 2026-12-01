@@ -1759,51 +1759,95 @@
     "goalsIntent": "Goals & intent"
   },
   "ProPricing": {
-    "heading": "Free for your practice. Clients subscribe.",
-    "lead": "On Partner, clients pay xHeal and your practice earns 30% of their subscription. Or include xHeal in your own programme on Enterprise.",
-    "partner": {
-      "name": "Partner",
-      "payer": "Clients pay xHeal",
-      "audience": "For clinics and coaches.",
-      "plansLabel": "Client plans (USD)",
-      "premium": {
-        "name": "Premium",
-        "price": "$12.99",
-        "period": "/month"
+    "heading": "Pricing for your practice.",
+    "lead": "Start with up to five members. Starter increases capacity with the same features. Professional and Enterprise add tools and custom scope.",
+    "confirm": "We confirm feature availability, supported inputs, setup, AI allowances and commercial terms with you during the demo and quote.",
+    "period": "/month",
+    "plans": [
+      {
+        "name": "Free",
+        "tagline": "Start with a small member group.",
+        "price": "€0",
+        "included": "Up to 5 members",
+        "details": [
+          "No subscription fee. Five members maximum. Upgrade for more capacity."
+        ],
+        "featuresLabel": "All Starter features:",
+        "features": [
+          "Dedicated xHeal member app",
+          "Supported integrations and wearables",
+          "Health dashboards and indicator scores",
+          "Health records and lab uploads",
+          "AI chat and health reports",
+          "Shared records and appointment booking",
+          "Custom branding within xHeal",
+          "Onboarding support"
+        ],
+        "note": "Fair-use limits apply to AI features."
       },
-      "ultra": {
-        "name": "Ultra",
-        "price": "$249",
-        "period": "/year"
+      {
+        "name": "Starter",
+        "tagline": "The same features, for more members.",
+        "price": "€179",
+        "included": "25 members included",
+        "details": [
+          "€6 per additional member per month above 25.",
+          "€1,000 one-time implementation fee."
+        ],
+        "featuresLabel": "Same features as Free:",
+        "features": [
+          "Dedicated xHeal member app",
+          "Supported integrations and wearables",
+          "Health dashboards and indicator scores",
+          "Health records and lab uploads",
+          "AI chat and health reports",
+          "Shared records and appointment booking",
+          "Custom branding within xHeal",
+          "Onboarding support"
+        ],
+        "note": "Paid-plan AI allowances are confirmed separately."
       },
-      "connection": "Clients need a paid plan to connect.",
-      "shareHeading": "Earn 30% of subscription fees.",
-      "shareConditions": "For paying clients connected to you who log in at least once in the calendar month.",
-      "annualPayout": "Annual-plan payouts follow your agreement.",
-      "billing": "xHeal handles billing, onboarding and support."
-    },
-    "enterprise": {
-      "name": "Enterprise",
-      "payer": "Your practice pays xHeal",
-      "audience": "Include xHeal in your own programme.",
-      "priceLabel": "Pay per seat",
-      "price": "Custom pricing",
-      "priceDetail": "Based on your seats and setup.",
-      "billingHeading": "You set the price.",
-      "billing": "Bill clients for your programme. Pay xHeal per seat.",
-      "scope": "Your quote defines seats, features and support.",
-      "subscriptionShare": "No subscription revenue share."
-    },
-    "marketplace": {
-      "heading": "Keep 70% of your Marketplace service sales.",
-      "split": "Paid to the selling professional. xHeal takes 30% commission.",
-      "products": "Product-sale terms agreed separately."
-    },
-    "branding": {
-      "heading": "Your brand, powered by xHeal",
-      "domain": "your-brand.xheal.ai on both models.",
-      "setup": "Optional white-label. Setup fee applies."
-    }
+      {
+        "name": "Professional",
+        "tagline": "Add follow-up tools, sales and reports.",
+        "price": "€479",
+        "included": "100 members included",
+        "details": [
+          "€4 per additional member per month above 100.",
+          "€2,500 one-time implementation fee."
+        ],
+        "featuresLabel": "Everything in Starter, plus:",
+        "features": [
+          "Suggested follow-up actions",
+          "Supported camera and voice health inputs",
+          "Booking and revenue reports",
+          "Member activity reports"
+        ],
+        "note": "Supported camera and voice functions and AI allowances are confirmed during the demo and quote."
+      },
+      {
+        "name": "Enterprise",
+        "tagline": "Agree your own capacity and setup.",
+        "price": "Custom pricing",
+        "included": "Custom member capacity",
+        "details": [
+          "Member fees and setup scope are defined in your quote."
+        ],
+        "featuresLabel": "Everything in Professional, plus:",
+        "features": [
+          "White-label option",
+          "Custom system integrations",
+          "Single sign-on (SSO)",
+          "Team alerts and workflows",
+          "Custom deployment",
+          "Implementation support"
+        ],
+        "note": "Your quote defines white-label scope, deployment, implementation, AI allowances and any setup charges."
+      }
+    ],
+    "brandingHeading": "Custom branding on every plan.",
+    "branding": "Add your clinic's logo, colours and branded web address within xHeal. Members use the xHeal app. A separate clinic-branded app is part of the agreed Enterprise white-label scope.",
+    "allowances": "Plan allowances count members, not staff. Staff access and billing rules are agreed separately. Indicator scores summarize available information and trends, not diagnoses."
   },
   "Pro": {
     "metaTitle": "Shared Health Context for Longevity Practices | xHeal",
@@ -1812,7 +1856,7 @@
     "heroHeading": "Make every visit build on the last.",
     "heroLead": "See what changed for each client since their last visit: the labs, wearable trends and symptoms they choose to share from the xHeal app. Prepare in minutes, write the note with AI, and keep bookings, messages and billing in one place.",
     "heroCta": "Book a Demo",
-    "heroNote": "Free for your practice on the Partner plan. Clients subscribe to xHeal, and you earn 30% of what they pay.",
+    "heroNote": "Free for up to five members. Starter from €179 a month as your practice grows.",
     "heroScreensLabel": "Workspace screens shown on the laptop",
     "heroScreenAnalyticsLabel": "Analytics",
     "heroScreenAnalyticsAlt": "xHeal Provider Workspace analytics for a demonstration clinic: appointment value, utilisation, returning clients, no-shows and visit trends.",
@@ -1953,7 +1997,7 @@
     "faq4Q": "How does this fit with our current software?",
     "faq4A": "Use Provider Workspace for services, bookings, documents and shared health information alongside your clinical record system. We'll discuss your current tools and setup needs during the demo.",
     "faq5Q": "What does it cost?",
-    "faq5A": "On Partner, your practice pays nothing: clients subscribe to xHeal ($12.99/month or $249/year, USD) and you earn 30% of their subscription. With Enterprise, your practice pays a custom per-seat price and sets its own price for clients.",
+    "faq5A": "The Free plan costs nothing for up to five members. Starter is €179 a month with 25 members included, and Professional €479 a month with 100 included; both have a one-time implementation fee. Enterprise is quoted. We confirm allowances and terms with you during the demo.",
     "closingHeading": "Book a Demo",
     "closingBody": "See xHeal in action and discuss your practice's needs.",
     "formEmail": "Work email",
@@ -1988,8 +2032,8 @@
     "proof1Label": "Practitioner demos at the Health Optimisation Summit, London",
     "proof2Value": "15+",
     "proof2Label": "Apps, wearables and record sources clients can connect",
-    "proof3Value": "30%",
-    "proof3Label": "Of client subscription fees paid to your practice on Partner",
+    "proof3Value": "€0",
+    "proof3Label": "To start on the Free plan, with up to five members",
     "proofLink": "Read what practitioners asked us",
     "compareHeading2": "What changes for your practice",
     "before1": "Clients summarise months from memory",
@@ -1998,8 +2042,8 @@
     "after2": "Trends arrive in one place, with the client's consent",
     "before3": "Notes written after hours",
     "after3": "A drafted note, ready to review after the visit",
-    "before4": "Software that costs the practice per seat",
-    "after4": "Free on Partner, and you earn from client subscriptions",
+    "before4": "Client data spread across tools you pay for separately",
+    "after4": "One workspace, free to start with up to five members",
     "beforeLabel": "Without xHeal",
     "afterLabel": "With xHeal",
     "faq6Q": "How long does setup take?",
