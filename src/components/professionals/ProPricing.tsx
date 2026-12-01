@@ -1,5 +1,5 @@
 import { useTranslations } from "next-intl";
-import { Building2, CircleCheck, Mail, Receipt, Rocket, Sparkles, Sprout, Users, Wrench } from "lucide-react";
+import { Building2, Check, Mail, Receipt, Rocket, Sparkles, Sprout, Users, Wrench } from "lucide-react";
 import { PROFESSIONAL_PATH } from "@/lib/audience";
 import { Link } from "@/i18n/navigation";
 
@@ -14,26 +14,20 @@ type Plan = {
   note: string;
 };
 
-/*
- * Each plan's tone: the glow in the card's top corner and its icon tile.
- * Starter is the featured card (taller, brighter, solid call to action).
- */
-const LOOK = [
-  { icon: Sprout, glow: "148, 163, 184", tile: "from-slate-300 to-slate-500" },
-  { icon: Rocket, glow: "71, 100, 255", tile: "from-[#7A90FF] to-[#3A52E0]", featured: true },
-  { icon: Sparkles, glow: "139, 92, 246", tile: "from-[#B79CFF] to-[#7C4DEB]" },
-  { icon: Building2, glow: "226, 232, 240", tile: "from-white to-slate-400" },
-] as const;
-
+const ICONS = [Sprout, Rocket, Sparkles, Building2];
 /** Icons for the capacity rows, in the order the plan lists them. */
 const ROW_ICONS = [Users, Receipt, Wrench];
+/** Features shown before the rest fold behind "+N more". */
+const SHOWN = 4;
+const FEATURED = 1;
 
 /**
  * The practice plans (Free, Starter, Professional, Enterprise), as approved
- * on 1 Dec 2026. A dark chapter in either theme. Each card is a tinted glass
- * panel with a faint xHeal mark in its corner: icon, name, line, price, a
- * call to action, the capacity rows, then a labelled divider and the
- * features. Starter stands forward as the featured plan.
+ * on 1 Dec 2026, in the landing design system's dark chapter: dark2 cards on
+ * the dark ground, hairline rings for depth (no glows on marketing), and the
+ * one accent, indigo, kept for the featured plan's ring, pill and button.
+ * Long feature lists fold after four behind a native disclosure, so the
+ * cards stay short and the same height.
  */
 export default function ProPricing() {
   const t = useTranslations("ProPricing");
@@ -41,80 +35,92 @@ export default function ProPricing() {
   const ctas = t.raw("ctas") as string[];
 
   return (
-    <section id="pricing" data-surface="dark" aria-labelledby="pro-pricing-heading" className="pricing-rings relative scroll-mt-[88px] overflow-hidden bg-xbg text-xprimary">
-      <div className="x-container x-section relative flex flex-col gap-14 md:gap-16">
+    <section id="pricing" data-surface="dark" aria-labelledby="pro-pricing-heading" className="pricing-rings relative scroll-mt-[88px] overflow-hidden bg-[#000E1B] text-[#F0F2FD]">
+      <div className="x-container x-section relative flex flex-col gap-14">
         <div className="flex max-w-[64ch] flex-col gap-4">
-          <h2 id="pro-pricing-heading" className="t-display2 text-xprimary">{t("heading")}</h2>
-          <p className="t-lead text-xsecondary">{t("lead")}</p>
-          <p className="t-body3 text-xtertiary">{t("confirm")}</p>
+          <h2 id="pro-pricing-heading" className="t-display2 text-[#F0F2FD]">{t("heading")}</h2>
+          <p className="t-lead text-[#B4BAD3]">{t("lead")}</p>
+          <p className="t-body3 text-[#8A91B0]">{t("confirm")}</p>
         </div>
 
-        <ul role="list" className="grid items-stretch gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-4 lg:pt-6">
+        <ul role="list" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {plans.map((plan, index) => {
-            const look = LOOK[index];
-            const featured = "featured" in look && look.featured;
+            const featured = index === FEATURED;
             const custom = !plan.price.startsWith("€");
-            const Icon = look.icon;
+            const Icon = ICONS[index];
+            const shown = plan.features.slice(0, SHOWN);
+            const rest = plan.features.slice(SHOWN);
             return (
-              <li
-                key={plan.name}
-                className={`pricing-card relative flex flex-col overflow-hidden ${featured ? "pricing-card--featured lg:-mt-6" : ""}`}
-                style={{ "--glow": look.glow } as React.CSSProperties}
-              >
+              <li key={plan.name} className={`pricing-card relative flex flex-col overflow-hidden ${featured ? "pricing-card--featured" : ""}`}>
                 <span aria-hidden="true" className="pricing-card__mark" />
-                <div className="relative flex flex-1 flex-col gap-6 p-6 lg:p-7">
-                  <div className="flex items-start justify-between gap-3">
-                    <span className={`flex size-12 items-center justify-center rounded-full bg-gradient-to-br ${look.tile} shadow-[inset_0_1px_0_rgba(255,255,255,.5),0_8px_20px_-8px_rgba(0,0,0,.7)]`}>
-                      <Icon size={21} strokeWidth={2.1} aria-hidden="true" className={index === 0 || index === 3 ? "text-slate-800" : "text-white"} />
+                <div className="relative flex flex-1 flex-col gap-5 p-6">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className={`flex size-10 items-center justify-center rounded-full ${featured ? "bg-[#4764FF] text-white" : "bg-[#141B36] text-[#8C9DFF] shadow-[inset_0_0_0_1px_#232B4D]"}`}>
+                      <Icon size={18} strokeWidth={2} aria-hidden="true" />
                     </span>
-                    {featured && <span className="rounded-full bg-white/12 px-3 py-1 text-[13px] font-medium text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,.18)] backdrop-blur-sm">{t("featured")}</span>}
+                    {featured && <span className="rounded-full bg-[#1B2350] px-2.5 py-1 text-[12px] font-semibold text-[#A9B5FF] shadow-[inset_0_0_0_1px_rgba(140,157,255,.3)]">{t("featured")}</span>}
                   </div>
 
-                  <div className="flex flex-col gap-1.5">
-                    <h3 className="text-[22px] font-semibold tracking-[-0.02em] text-xprimary">{plan.name}</h3>
-                    <span className="text-[15px] leading-[1.45] text-xsecondary">{plan.tagline}</span>
+                  <div className="flex flex-col gap-1">
+                    <h3 className="text-[22px] font-semibold leading-[1.2] tracking-[-0.015em] text-[#F0F2FD]">{plan.name}</h3>
+                    <span className="text-[14px] leading-[1.45] text-[#B4BAD3]">{plan.tagline}</span>
                   </div>
 
-                  <span className="flex items-baseline gap-1.5">
-                    <span className={`${custom ? "text-[30px]" : "text-[40px]"} font-semibold leading-none tracking-[-0.035em] text-xprimary tabular-nums`}>{plan.price}</span>
-                    {!custom && <span className="text-[15px] text-xtertiary">{t("period")}</span>}
+                  <span className="flex min-h-[40px] items-baseline gap-1.5">
+                    <span className={`${custom ? "text-[28px]" : "text-[38px]"} font-semibold leading-none tracking-[-0.03em] text-[#F0F2FD] tabular-nums`}>{plan.price}</span>
+                    {!custom && <span className="text-[14px] text-[#8A91B0]">{t("period")}</span>}
                   </span>
 
                   <Link
                     href={`${PROFESSIONAL_PATH}#book-demo`}
-                    className={`flex items-center justify-center gap-2 rounded-[12px] py-3 text-[15px] font-semibold transition-colors ${featured ? "bg-[#4764FF] text-white shadow-[inset_0_1px_0_rgba(255,255,255,.25),0_8px_24px_-8px_rgba(71,100,255,.7)] hover:bg-[#5873FF]" : "bg-white/[0.06] text-white shadow-[inset_0_0_0_1px_rgba(255,255,255,.08)] hover:bg-white/[0.1]"}`}
+                    className={`flex items-center justify-center gap-2 rounded-[12px] py-2.5 text-[14px] font-semibold transition-colors ${featured ? "bg-[#4764FF] text-white hover:bg-[#5873FF]" : "bg-[#141B36] text-[#F0F2FD] shadow-[inset_0_0_0_1px_#232B4D] hover:bg-[#1B2350]"}`}
                   >
-                    {index === 3 && <Mail size={16} aria-hidden="true" />} {ctas[index]}
+                    {index === 3 && <Mail size={15} aria-hidden="true" />} {ctas[index]}
                   </Link>
 
-                  <ul role="list" className="flex flex-col gap-3">
+                  <ul role="list" className="flex flex-col gap-2.5">
                     {[plan.included, ...plan.details].map((row, i) => {
                       const RowIcon = ROW_ICONS[Math.min(i, ROW_ICONS.length - 1)];
                       return (
-                        <li key={row} className={`flex gap-3 text-[14px] leading-[1.45] ${i === 0 ? "font-semibold text-xprimary" : "text-xsecondary"}`}>
-                          <RowIcon size={17} className="mt-[1px] shrink-0 text-xtertiary" aria-hidden="true" />
+                        <li key={row} className={`flex gap-2.5 text-[13.5px] leading-[1.45] ${i === 0 ? "font-semibold text-[#F0F2FD]" : "text-[#B4BAD3]"}`}>
+                          <RowIcon size={16} className="mt-[1px] shrink-0 text-[#8A91B0]" aria-hidden="true" />
                           {row}
                         </li>
                       );
                     })}
                   </ul>
 
-                  <div className="flex items-center gap-3 text-[13px] text-xtertiary">
-                    <span className="h-px flex-1 bg-white/10" />
+                  <div className="flex items-center gap-3 text-[12.5px] text-[#8A91B0]">
+                    <span className="h-px flex-1 bg-[#232B4D]" />
                     <span className="shrink-0 whitespace-nowrap">{plan.featuresLabel}</span>
-                    <span className="h-px flex-1 bg-white/10" />
+                    <span className="h-px flex-1 bg-[#232B4D]" />
                   </div>
 
-                  <ul role="list" className="flex flex-col gap-3">
-                    {plan.features.map((feature) => (
-                      <li key={feature} className="flex gap-3 text-[14px] leading-[1.45] text-xprimary/90">
-                        <CircleCheck size={17} className="mt-[1px] shrink-0 text-xtertiary" aria-hidden="true" />
+                  <ul role="list" className="flex flex-col gap-2.5">
+                    {shown.map((feature) => (
+                      <li key={feature} className="flex gap-2.5 text-[13.5px] leading-[1.45] text-[#F0F2FD]">
+                        <Check size={16} strokeWidth={2.25} className="mt-[1px] shrink-0 text-[#8C9DFF]" aria-hidden="true" />
                         {feature}
                       </li>
                     ))}
                   </ul>
+                  {rest.length > 0 && (
+                    <details className="pricing-more -mt-1">
+                      <summary className="cursor-pointer list-none text-[13px] font-semibold text-[#A9B5FF] hover:text-white">
+                        {t("more", { count: rest.length })}
+                      </summary>
+                      <ul role="list" className="mt-2.5 flex flex-col gap-2.5">
+                        {rest.map((feature) => (
+                          <li key={feature} className="flex gap-2.5 text-[13.5px] leading-[1.45] text-[#F0F2FD]">
+                            <Check size={16} strokeWidth={2.25} className="mt-[1px] shrink-0 text-[#8C9DFF]" aria-hidden="true" />
+                            {feature}
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  )}
 
-                  <span className="mt-auto pt-2 text-[13px] leading-[1.5] text-xtertiary">{plan.note}</span>
+                  <span className="mt-auto border-t border-[#232B4D] pt-4 text-[12.5px] leading-[1.5] text-[#8A91B0]">{plan.note}</span>
                 </div>
               </li>
             );
@@ -123,10 +129,10 @@ export default function ProPricing() {
 
         <div className="grid gap-8 md:grid-cols-2 md:gap-16">
           <div className="flex flex-col gap-2">
-            <h3 className="text-[17px] font-semibold text-xprimary">{t("brandingHeading")}</h3>
-            <span className="t-body3 text-xsecondary">{t("branding")}</span>
+            <h3 className="text-[17px] font-semibold text-[#F0F2FD]">{t("brandingHeading")}</h3>
+            <span className="t-body3 text-[#B4BAD3]">{t("branding")}</span>
           </div>
-          <span className="t-body3 self-end text-xsecondary">{t("allowances")}</span>
+          <span className="t-body3 self-end text-[#B4BAD3]">{t("allowances")}</span>
         </div>
       </div>
     </section>

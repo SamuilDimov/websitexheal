@@ -3686,35 +3686,35 @@ a.pro-shot:focus-visible {
   width: 900px;
   height: 900px;
   pointer-events: none;
-  background: repeating-radial-gradient(circle, rgba(140, 160, 255, 0.11) 0 1px, transparent 1px 14px);
+  background: repeating-radial-gradient(circle, rgba(140, 157, 255, 0.07) 0 1px, transparent 1px 14px);
   mask-image: radial-gradient(circle, #000 20%, transparent 68%);
 }
+/* Landing design system, dark chapter: dark2 cards on the dark ground, depth
+   from hairline rings, no glows. Indigo only on the featured plan. */
 .pricing-card {
-  border-radius: 22px;
-  background:
-    radial-gradient(120% 55% at 30% -8%, rgba(var(--glow), 0.34), transparent 62%),
-    linear-gradient(180deg, #121826, #0c111c 55%);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.07), 0 24px 60px -24px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  background: #0c1222;
+  box-shadow: inset 0 0 0 1px #232b4d;
 }
 .pricing-card--featured {
-  background:
-    radial-gradient(130% 60% at 40% -10%, rgba(var(--glow), 0.55), transparent 65%),
-    linear-gradient(180deg, #151b2e, #0d1220 60%);
-  box-shadow: 0 0 0 1px rgba(122, 144, 255, 0.28), 0 40px 90px -30px rgba(71, 100, 255, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  background: linear-gradient(180deg, #121830, #0c1222 42%);
+  box-shadow: inset 0 0 0 1px rgba(140, 157, 255, 0.45);
 }
-/* The xHeal mark as a faint outline in the top corner, the plan's tone behind it. */
+/* The xHeal mark as a faint outline in the top corner. */
 .pricing-card__mark {
   position: absolute;
-  top: -28px;
-  right: -34px;
-  width: 190px;
-  height: 190px;
+  top: -26px;
+  right: -30px;
+  width: 170px;
+  height: 170px;
   background: url("/images/professionals/x-mark-outline.svg") center / contain no-repeat;
-  opacity: 0.13;
+  opacity: 0.08;
   mask-image: radial-gradient(circle at 60% 40%, #000 30%, transparent 70%);
   pointer-events: none;
 }
-.pricing-card--featured .pricing-card__mark { opacity: 0.26; }
+.pricing-card--featured .pricing-card__mark { opacity: 0.14; }
+.pricing-more summary::-webkit-details-marker { display: none; }
+.pricing-more[open] summary { display: none; }
 
 /* Tour player volume: a hairline track that fills white, a small round thumb. */
 .tour-volume {

@@ -1848,7 +1848,9 @@
       "Choose Professional",
       "Contact us"
     ],
-    "featured": "Recommended"
+    "featured": "Recommended",
+    "more": "+{count} more",
+    "showAll": "Show all features"
   },
   "Pro": {
     "metaTitle": "Shared Health Context for Longevity Practices | xHeal",
