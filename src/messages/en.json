@@ -1772,7 +1772,7 @@
         "details": [
           "No subscription fee. Five members maximum. Upgrade for more capacity."
         ],
-        "featuresLabel": "All Starter features:",
+        "featuresLabel": "Included",
         "features": [
           "Dedicated xHeal member app",
           "Supported integrations and wearables",
@@ -1794,16 +1794,10 @@
           "€6 per additional member per month above 25.",
           "€1,000 one-time implementation fee."
         ],
-        "featuresLabel": "Same features as Free:",
+        "featuresLabel": "Same features as Free",
         "features": [
-          "Dedicated xHeal member app",
-          "Supported integrations and wearables",
-          "Health dashboards and indicator scores",
-          "Health records and lab uploads",
-          "AI chat and health reports",
-          "Shared records and appointment booking",
-          "Custom branding within xHeal",
-          "Onboarding support"
+          "Everything in Free, for up to 25 members",
+          "More members as you grow, at €6 each"
         ],
         "note": "Paid-plan AI allowances are confirmed separately."
       },
@@ -1816,7 +1810,7 @@
           "€4 per additional member per month above 100.",
           "€2,500 one-time implementation fee."
         ],
-        "featuresLabel": "Everything in Starter, plus:",
+        "featuresLabel": "Starter, plus",
         "features": [
           "Suggested follow-up actions",
           "Supported camera and voice health inputs",
@@ -1833,7 +1827,7 @@
         "details": [
           "Member fees and setup scope are defined in your quote."
         ],
-        "featuresLabel": "Everything in Professional, plus:",
+        "featuresLabel": "Professional, plus",
         "features": [
           "White-label option",
           "Custom system integrations",
@@ -1847,7 +1841,14 @@
     ],
     "brandingHeading": "Custom branding on every plan.",
     "branding": "Add your clinic's logo, colours and branded web address within xHeal. Members use the xHeal app. A separate clinic-branded app is part of the agreed Enterprise white-label scope.",
-    "allowances": "Plan allowances count members, not staff. Staff access and billing rules are agreed separately. Indicator scores summarize available information and trends, not diagnoses."
+    "allowances": "Plan allowances count members, not staff. Staff access and billing rules are agreed separately. Indicator scores summarize available information and trends, not diagnoses.",
+    "ctas": [
+      "Start free",
+      "Choose Starter",
+      "Choose Professional",
+      "Contact us"
+    ],
+    "featured": "Recommended"
   },
   "Pro": {
     "metaTitle": "Shared Health Context for Longevity Practices | xHeal",
